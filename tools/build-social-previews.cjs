@@ -8,11 +8,18 @@ const HEIGHT = 630;
 
 const cards = [
   {
+    output: "public/social/elgracia-launcher-preview.jpg",
+    image: "public/elgracia/forest-1280.webp",
+    kind: "article",
+    title: ["ELGRACIA", "THE IDLE", "LAUNCHER"],
+    alt: "Inside the Elgracia launcher",
+  },
+  {
     output: "public/social/elgracia-preview.jpg",
     image: "public/elgracia/camp-1280.webp",
     kind: "article",
     title: ["ELGRACIA", "BEHIND THE", "REALM"],
-    alt: "Connecting the Elgracia launcher, Armory and realm",
+    alt: "Connecting the Elgracia Armory, replays and realm",
   },
   {
     output: "public/social/elgracia-bots-preview.jpg",

@@ -25,7 +25,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Башня Смыслов в Изумрудном Сне">
   <meta property="article:published_time" content="2026-12-29T11:21:00+03:00">
-  <meta property="article:modified_time" content="2026-12-29T11:21:00+03:00">
+  <meta property="article:modified_time" content="2026-12-29T12:09:00+03:00">
   <meta property="article:author" content="https://haeniken.com/">
   <meta property="article:section" content="Игровой ИИ">
   <meta name="twitter:card" content="summary_large_image">
@@ -36,7 +36,7 @@
   <title>Почему маг в Elgracia передумал за 34 миллисекунды? — Sergey Haeniken</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/articles.min.css?v=20261229a">
-  <link rel="stylesheet" href="/articles/elgracia/series.min.css?v=20261229a">
+  <link rel="stylesheet" href="/articles/elgracia/series.min.css?v=20261229b">
   <noscript><link rel="stylesheet" href="/rocket.min.css?v=20260728d"></noscript>
   <script type="application/ld+json">
   {
@@ -46,7 +46,7 @@
     "description": "Чему меня научил неудачный эксперимент с нейросетью в дуэлях WoW. Как по записям боёв мы разбирали решения ботов и проверяли собственные выводы вместе с Codex.",
     "inLanguage": "ru",
     "datePublished": "2026-12-29T11:21:00+03:00",
-    "dateModified": "2026-12-29T11:21:00+03:00",
+    "dateModified": "2026-12-29T12:09:00+03:00",
     "mainEntityOfPage": "https://haeniken.com/articles/elgracia-bots/",
     "image": "https://haeniken.com/assets/social/elgracia-bots-preview.jpg",
     "keywords": ["Elgracia", "Game AI", "PlayerBots", "WoW", "Codex", "C++", "PvP"],
@@ -89,10 +89,10 @@
     <header class="article-hero">
       <img class="eg-cover" src="/assets/elgracia/tower-1280.webp" srcset="/assets/elgracia/tower-640.webp 640w, /assets/elgracia/tower-1280.webp 1280w" sizes="(max-width: 650px) 100vw, 70vw" width="1280" height="720" fetchpriority="high" alt="">
       <div class="article-hero-inner">
-        <p class="eyebrow reveal"><span class="status-light"></span>Elgracia · <span class="lang lang-ru">Игровой ИИ</span><span class="lang lang-en">Game AI</span></p>
+        <p class="eyebrow reveal"><span class="status-light"></span>Elgracia · <span class="lang lang-ru">Разработчик игрового ИИ и ML-инженер</span><span class="lang lang-en">Game AI and machine learning engineer</span></p>
         <h1 class="reveal"><span class="lang lang-ru">Маг передумал<br><em>за 34 мс.</em></span><span class="lang lang-en">The mage<br>changed his mind<br><em>in 34 ms.</em></span></h1>
         <p class="article-deck reveal"><span class="lang lang-ru">Чему меня научил неудачный эксперимент с нейросетью в дуэлях WoW. Как по записям боёв мы разбирали решения ботов и проверяли собственные выводы вместе с Codex.</span><span class="lang lang-en">What a failed attempt to train a neural network in WoW duels taught me about game AI, battleground replays and checking our own conclusions with Codex.</span></p>
-        <div class="article-meta reveal"><span>Sergey Haeniken</span><span>C++ · Python · PvP · Game AI · Codex</span></div>
+        <div class="article-meta reveal"><span>Sergey Haeniken</span><span>C++ · PyTorch · CUDA · PPO · Codex</span></div>
       </div>
     </header>
 
@@ -102,23 +102,92 @@
 
         <p>Я бы на месте мага, возможно, сделал то же самое. Если разбойник вот-вот собьёт заклинание, можно оборвать его самому, спровоцировать противника потратить «Пинок» впустую и спокойно начать заново. В PvP это обычная уловка. Занятно другое. У нас была проверка того, как хорошо маг сохраняет безопасные заклинания. Она показывала сто процентов.</p>
 
-        <h2>Две нейросети в одной истории</h2>
+        <h2>Кто играл за мага</h2>
 
-        <p>В основе ElgraciaCore лежит AzerothCore. За ботов в нашей сборке отвечает доработанный модуль PlayerBots. В начале декабря я попробовал научить ботов играть в WoW. В буквальном смысле. На отдельных игровых мирах шли дуэли магов и разбойников, мы собирали опыт, обновляли веса модели и снова выпускали её против соперника с привычной алгоритмической логикой. У меня была возможность зайти и посмотреть, чему они научились. Оттуда и возник довольно назойливый вопрос про мага. Почему он всё время начинает что-то читать и тут же передумывает?</p>
+        <p>В начале декабря я мог зайти в WoW и посмотреть, как играют две мои нейросети. Одна играла за огненного мага, вторая за разбойника. Иногда я задерживался у этой пары дольше, чем собирался. Разбойник заходил за спину, оглушал, уходил в невидимость. У мага раз за разом вспыхивала и тут же гасла полоска заклинания. Сколько можно передумывать?</p>
 
-        <p>Параллельно я работал с другой нейросетью, в Codex. Вместе мы разбирали журнал, меняли C++ и Python, ставили эксперименты. История с обучением на дуэлях заняла несколько очень плотных дней. В какой-то момент я её свернул. А способ разбираться в поведении персонажей при помощи второй сети с тех пор сильно изменился.</p>
+        <p>У нас уже были боты. ElgraciaCore выросло из AzerothCore, а за поведение персонажей отвечает доработанный модуль PlayerBots. Я хотел выяснить, сможет ли ученик обыграть того самого бота, у которого выучил первые приёмы. С написанием кода и разбором боёв мне помогал Codex. Раз в долю секунды решать, что нажмёт маг, предстояло маленькой сети, которую мы учили с нуля.</p>
 
-        <p>Сначала я всерьёз прикидывал, при каком проценте побед уже можно ставить обучаемых ботов друг против друга. У разбойника в одной из серий получилось 130 побед из 200, потом 116, потом 127. У алгоритма, с которого учили, в сопоставимых условиях было 125. Я смотрел на разбойника и вполне узнавал в его действиях игру. Потом переводил камеру на мага.</p>
+        <p>Началось всё со скромного предложения. Расставим по площадкам десять-двадцать одинаковых пар. Сбросим здоровье и способности, вернём обоих на исходные точки, повторим. Я, например, хотел посмотреть, что будет, если разбойник сейчас снимет с себя контроль тринкетом. А если прибережёт его на потом?</p>
 
-        <p>На своих трёх проверках тот выиграл 21, 17 и 22 дуэли из двухсот. Его учитель побеждал в 88. Прежде чем оставлять это хозяйство работать ещё на ночь, стоило разобраться, что вообще мог сделать ученик.</p>
+        <p>Пара, за которой я наблюдал, была показательной. Её бои мы сразу исключили из обучения и зачёта. В остальных дуэлях ученик встречался с противником под управлением обычного алгоритма. Я поставил условие для перехода к тренировкам друг с другом. Пусть сначала обе сети выиграют у алгоритма больше 90% обычных проверочных дуэлей, каждая хотя бы на сотне боёв. Как выяснилось, я сильно забегал вперёд.</p>
+
+        <p>В одной из поздних серий разбойник выиграл 130 боёв из двухсот. В следующих двух набрал 116 и 127. Для сравнения мы посадили на его место учителя, тот выиграл 125. У мага в своих трёх сериях получилось 21, 17 и 22 победы. Его учитель одержал 88. Чтобы понять, как мы до этого дошли, придётся вернуться к первым урокам.</p>
+
+        <h2>Что видел ученик</h2>
+
+        <p>Я могу спросить у сервера, где сейчас стоит невидимый разбойник. Маг этого знать не может. Даже без координат можно нечаянно выдать соперника. Стоит, например, показать магу, сколько времени прошло с тех пор, как тот втайне от него подлечился. Приходилось разбирать по одному всё, что мы собирались сообщить сети.</p>
+
+        <p>К концу эксперимента на входе было 3 444 числа. Тут и расстояние до видимого противника, и оставшееся время заклинания, и недавнее прошлое. Чтобы заметить, как разбойник сокращает дистанцию, маг получал ещё несколько снимков с отставанием в 200, 600 и 1 000 миллисекунд. Мы обсуждали, не добавить ли сети память подлиннее, даже прикинули, как встроить рекуррентный слой GRU. Хорошо, что сначала заглянули в сами числа.</p>
+
+        <p>В одном месте я обнаружил странную связь между моим «Огненным шаром» и чужой «Ледяной глыбой». При подготовке данных в ячейку 174 записывалось, произношу ли я «Огненный шар». Чуть ниже по коду туда же попадало оставшееся время «Глыбы» противника. Мы отвели каждому своё место. Вот только объяснить этим весь проигрыш мага у меня оснований нет.</p>
+
+        <p>Сама сеть довольно скромная. Два скрытых слоя по 64 нейрона. Примерно раз в 200 миллисекунд она оценивала 80 вариантов действия. Ядро отсекало недоступные, из остальных мы выбирали с учётом вероятностей. В бою всё это считал C++. Обучение шло на Python в PyTorch с CUDA, на домашней GTX 1660 Ti. Мы давали обеим реализациям одни и те же ситуации и сверяли вероятности. Если в игре маг выбрал действие с шансом в два процента, а при разборе Python насчитал двадцать, дальше мы будем учить совсем другого мага.</p>
+
+        <h2>Как потерять «Пинок» среди четверти миллиона примеров</h2>
+
+        <p>Первым делом я попросил обычных ботов показать, как они играют. Для каждого решения записывали, что в этот момент было видно персонажу и что он сделал. По этим парам сеть училась подражать учителю. Этот этап называется behavior cloning. Потом ученик выходил на дуэль сам. Теперь уже можно было по её исходу судить, какие из собственных решений ему стоит принимать чаще.</p>
+
+        <p>Для этого мы выбрали PPO. Одна часть сети прикидывала, насколько хороши дела у мага в текущей позиции. Другая выбирала действие. Если дальше бой складывался удачнее ожидаемого, при обучении вероятность выбранного действия можно было немного поднять. Мне нравилось, что при таком подходе я мог оставить магу право удивить меня. Представьте, что я вместо этого плачу ему по очку за каждое заклинание. В шести показательных боях я насчитал 96 применений «Живой бомбы» и ни одного «Превращения». Зарабатывал бы он прекрасно.</p>
+
+        <p>Поначалу маг угадывал 76,71% решений учителя на отложенных примерах. Впечатление от этой цифры сильно меняется, если заглянуть в учебные записи. В четырёх случаях из пяти учитель ждал или продолжал начатое. И правильно делал. Попробуйте раз в пятую долю секунды отдавать новый приказ персонажу, который ест, бежит или читает заклинание.</p>
+
+        <p>Я взял два набора по 80 знакомых разбойнику ситуаций. В первом учитель применял «Расправу», во втором «Пинок». Первую кнопку ученик выбрал в 72 случаях из 80. Вторую ни разу. Можно поспорить, стоило ли сбивать каждое из этих заклинаний. Но почему он не повторил за учителем вообще ни одного прерывания?</p>
+
+        <p>Во время самостоятельных тренировок мы подмешивали ученику напоминания. До 128 случайных примеров из записей учителя. Мы уже умели придавать редкому действию больший вес внутри такой порции. Оставалась одна мелочь. Оно должно было туда попасть.</p>
+
+        <figure class="eg-panel eg-sample">
+          <figcaption>Попадёт ли в урок хотя бы один «Пинок»?</figcaption>
+          <label>Сколько примеров взять наугад<input type="range" min="32" max="4096" step="32" value="128"></label>
+          <div class="eg-metrics" aria-live="polite"><div>Примеров<b>128</b></div><div>Без «Пинка»<b>90,3%</b></div><div>Без «Стрелы ледяного огня»<b>97,1%</b></div></div>
+          <div class="eg-likelihood">Шанс встретить способность хотя бы раз</div>
+          <div class="eg-line"><span>«Пинок»</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9.7" height="6"/></svg><b>9.7%</b></div>
+          <div class="eg-line"><span>«Стрела ледяного огня»</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="2.9" height="6"/></svg><b>2.9%</b></div>
+          <small>Два отдельных набора. У разбойника 196 «Пинков» на 246 008 решений, у мага 58 «Стрел» на 250 885. Здесь каждый пример выбирается независимо, с возможными повторами. Ползунок меняет расчёт, исходная порция содержала до 128 примеров.</small>
+          <details><summary>Как посчитать на примере «Пинка»</summary><p>Шанс промахнуться за один раз равен 1 − 196 / 246 008. Чтобы промахнуться 128 раз подряд, нужно возвести эту величину в степень 128. Даже если взять 4 096 примеров, в них могут повториться одни и те же несколько боёв.</p></details>
+        </figure>
+
+        <p>При следующем запуске мы сначала выбирали, чему посвятить пример. В 20% случаев брали сохранение действия, в 25% движение, в 55% применение способности. И уже внутри группы выбирали конкретный приём. Так мы собирали уроки и напоминания. В самом бою никаких квот на кнопки не было.</p>
+
+        <h2>Дуэль закончилась до первого хода</h2>
+
+        <p>Утром 9 декабря перестали обновляться веса. У 29 пар я увидел в журнале одну и ту же последовательность. Бой заказан. Бой окончен. Между ними ни одного решения. Три такие пары держали в ожидании обе сети.</p>
+
+        <p>Оказалось, в очереди у бота мог остаться повторный вызов на дуэль. Он срабатывал уже после окончания боя. Сборщик тем временем назначал этой же паре следующее упражнение и принимал чужой результат. С тех пор вместе с приглашением на дуэль путешествовал номер упражнения. Перед самым стартом ядро сверяло его у обоих участников. Результат принимали, только если игра подтвердила начало именно этого боя. Первые 400 дуэлей после правки прошли без зависаний.</p>
+
+        <p>К вечеру 9 декабря от моих двадцати пар мы дошли до трёх миров по 500 пар в каждом. За одиннадцать минут сборщик разобрал 4 223 годных эпизода и отбросил два испорченных. Видеокарта в среднем была занята на 19%. Значительную часть работы занимала сама игра. Чтобы получить от мага одно решение, надо ещё дать трём тысячам персонажей возможность подраться.</p>
+
+        <p>На следующий день, когда мы изменили подбор примеров, решили начать с чистого листа. Уменьшили число пар, отложили старые записи и веса. Трижды прогнали по 966 пар, собрали 2 898 дуэлей и коротких упражнений. Каждая сеть прошла 16 учебных эпох. Для первого обновления методом PPO понадобилось ещё по 500 эпизодов на каждого ученика. У мага набралось 55 880 шагов, у разбойника 58 454.</p>
+
+        <h2>Одно заклинание из 174</h2>
+
+        <p>Теперь у меня был маг, который очень хорошо выучил ещё одну редкую кнопку. Отмену собственного заклинания.</p>
+
+        <p>В записях учителя на 10 716 продолжений приходилось 480 отмен. Когда мы дали редким действиям больше места, заодно стали гораздо чаще показывать магу, как бросить начатое. В 34 боях я насчитал 174 начатых заклинания. До конца дошло одно. В 90 случаях маг явно отменил заклинание сам, ещё в 31 сдвинулся с места. На долю разбойника с его «Пинком» пришлось семь.</p>
+
+        <p>На этот раз мы отвели 35% примеров ситуациям, когда маг уже что-то произносит. Внутри этой группы оставили привычное учителю соотношение продолжений, уловок и срочных реакций. Первую попытку переучить мага я забраковал. На безопасных примерах средняя вероятность продолжить выросла с 62,33 до 94,96%. Порог заранее поставили в 95%. Четыре сотых процентного пункта очень хотелось округлить.</p>
+
+        <p>В конце мы отдельно подстроили ту часть сети, которая выбирает действие. На тех же 386 безопасных примерах получили чуть больше 96%. Выпустили мага на двадцать дуэлей. Он закончил три заклинания из 57.</p>
+
+        <p>У одного из них оставалось меньше двух десятых секунды. Последняя команда была «продолжай». Следующая запись пришла уже от ядра. <code>SPELL_FAILED_UNIT_NOT_INFRONT</code>. Противник успел забежать за спину.</p>
+
+        <p>Пока я занимался вероятностями, маг стоял лицом не в ту сторону. На C++ мы научили его доворачиваться вслед за видимой целью, если он стоит на месте и может повернуться. Отдавать команду на движение было нельзя, я уже знал, чем это кончится. В следующих двадцати боях мы увидели 11 завершений из 80 и ни одной такой ошибки. Бои были разные, так что приписывать повороту все восемь дополнительных заклинаний я бы не стал. Ещё для 19 прерываний мы тогда вообще не нашли причины.</p>
+
+        <h2>Сколько времени летит заклинание</h2>
+
+        <p>У меня был вполне конкретный план на разбойника. Превратить его в овцу, отойти подальше и запустить в него «Стрелу ледяного огня». За время действия «Превращения» нужно успеть отбежать, остановиться, произнести заклинание и дождаться, пока оно долетит. Чем дальше я отбегаю, тем больше времени съедает последний пункт.</p>
+
+        <p>Мы разыграли ещё 384 коротких эпизода. Половину начинали с возможности применить «Дыхание дракона», чтобы выиграть время на «Превращение». В остальных маг мог воспользоваться сработавшим эффектом, например мгновенно запустить «Огненную глыбу». Иногда выгоднее придержать её. Урон по овце раньше времени вернёт разбойника в бой.</p>
+
+        <p>Мы отложили для проверки 135 ситуаций, в которых пора было начинать «Стрелу». До урока маг ставил её на первое место в 14,1% случаев, после в 87,4%. Заодно я заглянул в соседний отчёт. Там у разбойника уже была видна защита от заклинаний. Из 108 таких примеров маг прежде выбирал «Огненную глыбу» четыре раза, теперь семь. Похоже, я опять слишком хорошо объяснил, когда нажимать кнопку.</p>
 
         <h2>Можно ли научиться нажимать отсутствующую кнопку</h2>
 
-        <p>Мы пробовали разную степень самостоятельности. На одном из этапов сеть выбирала тактику, например давить или восстанавливаться. Конкретную последовательность действий исполнял уже знакомый боту алгоритм. Идея мне до сих пор нравится. Чтобы понять, когда выгодно отступить, не обязательно заново учиться пользоваться бинтом.</p>
+        <p>Раз уж у обычного бота получалось довести задуманное до конца, почему бы не оставить ему исполнение? Мы отдали четыре свободных выхода сети под четыре намерения. Взять противника под контроль, надавить, восстановиться или защититься. Теперь можно было держаться одного плана до восьми секунд. При опасности бот пересматривал решение раньше. Пока он следовал плану, мы перестали засчитывать каждый его шаг как новый выбор сети.</p>
 
-        <p>Но кто-то заранее решал, какие варианты вообще предложить модели. Оказалось, что под контролем противника на первых этапах обучения маг в ряде случаев не мог выбрать «Скачок» и «Ледяную глыбу», хотя правила игры позволяли это сделать. Свободы у него стало бы больше на следующем этапе. Чтобы туда попасть, ему предстояло научиться побеждать без двух своих защитных способностей.</p>
+        <p>Я собирался понемногу возвращать ученику свободу. После двух успешных проверок разных версий дать ему самому выбирать перемещение, ещё через две открыть все кнопки. Тут и выяснилось, что на ранних этапах оглушённому магу иногда не предлагали «Скачок» и «Ледяную глыбу», хотя игра позволяла их нажать. Чтобы заслужить право спасаться, он должен был сначала научиться побеждать без двух своих защитных способностей.</p>
 
-        <p>С заклинаниями получилась ещё более аккуратная ловушка. Взяли все 56 контрольных состояний, в которых маг уже что-то произносил и мог спокойно закончить. Во всех до единого после фильтра оставались два варианта. Условно «подождать» и «продолжить». Проверка складывала вероятности обоих.</p>
+        <p>Теперь вернёмся к тем ста процентам в начале статьи. Это уже другая проверка, на этапе с передачей управления. Взяли все 56 контрольных состояний, где маг уже произносил заклинание и мог спокойно закончить. Во всех до единого после отбора остались два варианта. Условно «подождать» и «продолжить». Проверка складывала вероятности обоих.</p>
 
         <figure class="eg-panel eg-cast">
           <figcaption>Проверка на 56 примерах</figcaption>
@@ -128,13 +197,13 @@
 
         <p>Можете поставить на место сети генератор случайных чисел. Если ему доступны только эти два ответа, сумма всё равно будет равна единице. А оба ответа отдавали управление обычному исполнителю, который имел полное право передумать. В том самом эпизоде он и решил обмануть разбойника.</p>
 
-        <p>Пришлось поставить запись в журнал непосредственно перед собственной отменой. Какое заклинание идёт, сколько времени осталось, зачем прерываем. Удобно было бы взять все оборванные заклинания и штрафовать за каждое. Тогда мага довольно быстро научили бы стоять и дочитывать заклинание в ситуации, когда ему пора спасаться.</p>
+        <p>С теми 34 миллисекундами нам повезло. В журнале сохранились и выбор сети, и уловка учителя. Для следующих боёв добавили запись прямо перед отменой. Что маг произносит, сколько осталось, почему решил прерваться. Если бы я просто штрафовал мага за каждую отмену, то со временем отучил бы его и обманывать разбойника.</p>
 
         <p>В следующем разборе я спросил, почему маг упускает мгновенную «Огненную глыбу». В шестнадцати специально подобранных боях нашлось 244 кадра с нужным эффектом. Применить заклинание по механике игры можно было в десяти. То маг оглушён, то сам сидит в глыбе, то после предыдущего действия ещё нельзя нажать следующее. Несколько кадров подряд вполне могли относиться к одной возможности.</p>
 
         <h2>Как наблюдатель вмешался в дуэль</h2>
 
-        <p>Перед очередным обучением мы устроили скучный на вид опыт. Попросили привычный алгоритм провести двести дуэлей. Затем дали тому же алгоритму сыграть через прослойку, которую написали для сети. Если просто передавать ему управление, заметной разницы быть не должно.</p>
+        <p>А что, если убрать сеть совсем? Попросили привычный алгоритм провести двести дуэлей. Затем дали тому же алгоритму сыграть через прослойку, которую написали для сети. Та передавала ему управление. Я рассчитывал увидеть примерно одинаковые результаты.</p>
 
         <p>Маг выиграл 80 раз в первом случае и 57 во втором. Потеря 11,5 процентного пункта при нашем пределе в десять. Эту сборку к обучению не допустили.</p>
 
@@ -142,7 +211,7 @@
 
         <p>Обновление оставили в игровом цикле. Наблюдателю досталось уже принятое решение. Я не знаю, сколько именно из тех 23 дуэлей стоило нам любопытство. Случайные события в бою не были полностью изолированы. Зато с тех пор перед любым экспериментом с ботами мне хочется поставить рядом такого же бота с выключенным экспериментом и сначала проверить, что с ним всё в порядке.</p>
 
-        <p>К вечеру 10 декабря я решил остановиться. Отдельные учебные миры и обучение мы убрали. Я не получил устойчивого выигрыша, который оправдывал бы дальнейшее усложнение. В руках остался инструмент, с которым можно задать про любой бой удивительно много неприятных вопросов. Через неделю он пригодился в Низине Арати.</p>
+        <p>Вечером 10 декабря я остановил обучение. Мы убрали учебные миры, модели и код, который подключал их к игре. Устойчиво обыгрывать учителя они так и не научились. Исправления в обычных ботах остались. И осталась привычка искать в журнале сразу две вещи. Что бот решил и что он в конце концов сделал. Вскоре за ответом пришлось следить сразу за тридцатью персонажами.</p>
 
         <h2>За четыре секунды передумала почти вся команда</h2>
 
@@ -161,9 +230,9 @@
           <small>Столбцы показывают число быстрых возвратов приказа на каждой группе карт. Позиции игроков зафиксированы. Переключите правило и сравните обе группы.</small>
         </figure>
 
-        <p>На первых двенадцати картах я бы по числу возвратов с запасом выбрал удвоенный порог. Заодно потерял бы два совпадения приказа с началом захвата. На последних трёх порядок поменялся. И здесь есть подвох посерьёзнее размера выборки. Мы пересчитывали приказы на записанных позициях. Стоило бы отправить отряд другой дорогой, и через полминуты он увидел бы других защитников. Да и сами эти три матча мы уже успели посмотреть до опыта.</p>
+        <p>На первых двенадцати картах я бы выбрал удвоенный порог. Возвратов меньше всего, хотя дважды приказ уже расходится с началом захвата там, где раньше совпадал. Переключитесь на подтверждение убыли защитников. На последних трёх картах этот вариант обходит удвоенный порог. Все три мы уже видели до опыта, поэтому для независимой проверки понадобились бы свежие бои.</p>
 
-        <p>Поэтому в том выпуске я оставил порог в покое. А из 238 быстрых возвратов в реальных боях почти половина, 115, пришлась на один матч. Теперь у меня есть отличный кандидат для отдельного просмотра.</p>
+        <p>Есть и другое ограничение. На записи все всадники едут по старым маршрутам, какое бы правило вы ни выбрали. Отправьте отряд в настоящем бою другой дорогой, и через полминуты он увидит уже других защитников. Я оставил порог в покое и выбрал матч для следующего просмотра. На него одного пришлись 115 из 238 быстрых возвратов в разобранных боях.</p>
 
         <h2>Как я перестал пересказывать предыдущую ночь</h2>
 
@@ -171,9 +240,9 @@
 
         <p>У журнала за ночь бывает смена файла. После перезапуска мир снова выдаёт номера матчей с начала. Бот может войти и уступить место другому ещё до старта. А пока мы обсуждали вчерашний код, на сервере вышла следующая версия. Пришлось научиться оставлять следующему собеседнику довольно точную записку.</p>
 
-        <p>Я разделил работу на четыре режима. При первом знакомстве с системой выясняем, что вообще умеем измерять. В обычной итерации берём свежую серию и проверяем обещание предыдущей. В расширенной идём за одним поведением через несколько выпусков и подсистем. Периодически устраиваем большую ревизию, когда я прошу сначала составить своё мнение по коду и боям, а уже потом читать наши старые выводы.</p>
+        <p>Поэтому у каждого разбора теперь есть точка отсчёта. Для обычной итерации я открываю последнюю запись и смотрю, что мы обещали проверить в следующей серии. Если меня интересует один упрямый жрец, могу проследить за его привычками через несколько выпусков. А время от времени прошу Codex отложить наши выводы и самостоятельно пройти от боёв к коду. Мне любопытно, придёт ли он к тому же объяснению без подсказки.</p>
 
-        <p>В последний раз чисто провести такую ревизию не вышло. При просмотре списка материалов были видны заголовки, а два помощника упомянули номера прежних проблем. Так и записали. Заодно проверка поймала, что в одном из сравнений мы приписали серии 4,37 возврата в минуту. Число настоящее, только от соседней серии. В нужной было 216 возвратов за 3 180 секунд командного выбора. Получается 4,08.</p>
+        <p>В прошлый раз провести такую проверку вслепую не получилось. В списке файлов виднелись заголовки старых разборов, а два помощника успели сослаться на прежние находки. Зато всплыла ошибка в моём сравнении. Я приписал серии 4,37 возврата в минуту. Число настоящее, только от соседней серии. В нужной было 216 возвратов за 3 180 секунд командного выбора. Получается 4,08.</p>
 
         <figure class="eg-panel eg-history">
           <figcaption>История ElgraciaCore</figcaption>
@@ -182,7 +251,7 @@
           <small>С 1 ноября до утра 29 декабря — 333 коммита, включая слияния. Оранжевым выделены 122, затронувшие модуль ботов. Даты авторские. <a href="https://elgracia.ru/about#core-history-title">Дерево изменений ↗</a></small>
         </figure>
 
-        <p>В конце работы остаётся короткая запись о версии, составе ботов, границах обработанного журнала и первом ещё не разобранном бое. Отдельно живут замеры, описание устройства ИИ, список нерешённых вопросов и план следующей проверки. Мне особенно нравится место, куда попадает гипотеза до изменения кода. Утром очень легко объяснить, что именно такого результата и ждал.</p>
+        <p>Когда мы заканчиваем, в записи остаются версия игры, состав участников и границы разобранного журнала вплоть до первого боя, который мы ещё не смотрели. Самую интересную строчку я стараюсь заполнить до правки кода. По чему завтра утром я пойму, что ошибся?</p>
 
         <h2>Шесть ярдов до лечения</h2>
 
@@ -195,43 +264,112 @@
         <p>Здесь я обычно закрываю один диалог и открываю другой. В новом разговоре можно дать нейросети конкретную работу. Найти, кого мы всё-таки вылечили на границе дальности. Если забыть эту половину вопроса, добиться нуля лишних выходов из облика довольно просто. Достаточно вообще перестать помогать.</p>
       </div>
       <div class="article-language lang lang-en" lang="en">
-        <p class="article-lead">The mage had 601 milliseconds left on a Polymorph cast. A rogue stood seven yards away. The neural network decided to keep casting. Thirty-four milliseconds later, the mage cancelled the spell of his own accord.</p>
+        <p class="article-lead">The mage had 601 milliseconds left on a Polymorph cast. A rogue stood seven yards away. The neural network decided to keep casting. Just 34 milliseconds later, the mage cancelled the spell himself.</p>
 
-        <p>In his shoes I might well have done the same. If a rogue is about to interrupt you, you can stop casting just in time to make them waste their Kick, then start again in peace. It’s a familiar PvP trick. What caught my eye was that we had a test for how often the mage stuck with a spell when it was safe to finish casting. He was scoring a hundred per cent.</p>
+        <p>In his shoes I might well have done the same. If a rogue is about to interrupt you, you can stop casting just in time to make him waste his Kick, then start again in peace. It’s a familiar PvP trick. What caught my eye was that we had a test for how often the mage stuck with a spell when it was safe to finish casting. He was scoring a hundred per cent.</p>
 
-        <h2>Two neural networks in one story</h2>
+        <h2>Who was playing the mage?</h2>
 
-        <p>ElgraciaCore is based on AzerothCore. Our build uses a modified version of the PlayerBots module. In early December I tried teaching bots to play WoW. Quite literally. We had mages and rogues duelling on separate realms. We collected experience, updated the model’s weights and sent it back out against an opponent running the bots’ usual rule-based logic. I could log in and watch what they’d learnt. That’s where a rather persistent question about the mage came from. Why does he keep starting to cast something and immediately changing his mind?</p>
+        <p>In early December I could log in to WoW and watch my two neural networks duel. One played a Fire Mage, the other a rogue. Sometimes I’d stay to watch them a good deal longer than I’d meant to. The rogue would slip behind the mage, stun him, vanish. The mage’s cast bar kept flashing up and disappearing again. How many times can you change your mind?</p>
 
-        <p>Meanwhile I was working with another neural network in Codex. Together we went through the logs, edited C++ and Python and ran experiments. I spent several hectic days training bots on duels before I decided to shelve the experiment. The way I use the second network to investigate what characters get up to has changed quite a bit since then.</p>
+        <p>We already had bots. ElgraciaCore grew out of AzerothCore, and a modified version of the PlayerBots module handles character behaviour. I wanted to find out whether a pupil could beat the very bot that had taught it its first moves. Codex helped me write the code and go through the combat logs. Deciding which button the mage should press every fraction of a second was the job of a small network we trained from scratch.</p>
 
-        <p>At first I was giving serious thought to what win rate would be good enough to start pitting the learning bots against one another. The rogue won 130 duels out of 200 in one run, then 116, then 127. The algorithm we’d used as a teacher won 125 under comparable conditions. Watching the rogue, I could recognise the game I knew in the way he played. Then I’d swing the camera round to the mage.</p>
+        <p>The original plan was modest enough. Take ten or twenty identical pairs, give each pair a patch of ground and let them duel. Restore their health, reset their cooldowns, send them back to their starting positions and repeat. Say the rogue uses his trinket now to break free of crowd control. What happens if he saves it for later?</p>
 
-        <p>In his three test runs he won 21, 17 and 22 duels out of 200. His teacher won 88. Before I left the whole contraption running for another night, it seemed worth finding out what the pupil could actually do.</p>
+        <p>I’d set aside one pair just so I could watch them play. We left their fights out of both training and scoring from the start. In the other duels the pupil faced an opponent running the usual rule-based AI. I’d set one condition for the two networks to start training against each other. First, each had to beat the rule-based opponent in more than 90% of its regular test duels, with at least a hundred fights apiece. As it turned out, I was getting a long way ahead of myself.</p>
+
+        <p>In one of the later rounds of testing, the rogue won 130 duels out of two hundred. In the next two he won 116 and 127. His teacher won 125 under comparable conditions. The mage managed 21, 17 and 22 wins in his three rounds of two hundred. His teacher won 88. To see how we got there, let’s go back to those first lessons.</p>
+
+        <h2>What the pupil could see</h2>
+
+        <p>I can ask the server exactly where a rogue in stealth is standing. The mage has no way of knowing. Even if I leave out the coordinates, I can still give something away by accident. Suppose I tell the mage how long it’s been since the rogue healed himself out of sight. We had to go through everything we planned to tell the network, one item at a time.</p>
+
+        <p>By the end of the experiment we were feeding the network 3,444 numbers at a time. They included the distance to a visible opponent, the time left on a cast and a little recent history. To help the mage spot a rogue closing in, we gave him snapshots from 200, 600 and 1,000 milliseconds earlier. We talked about giving the network a longer memory and even worked out how we might fit in a recurrent layer called a GRU. I’m glad we looked at the numbers first.</p>
+
+        <p>One day I found a curious connection between my Fireball and somebody else’s Ice Block. As we assembled the input, we wrote a flag into slot 174 to say whether I was casting Fireball. A few lines further down, we wrote the time left on my opponent’s Ice Block into the very same slot. We gave them a slot each. I can’t blame all the mage’s losses on that one, tempting as it is.</p>
+
+        <p>The network itself was tiny. Two hidden layers of 64 neurons each. Roughly every 200 milliseconds it scored 80 possible actions. The game server filtered out the ones the character couldn’t take, then we drew one of the remaining actions according to its probability. C++ handled all of that during combat. I trained the networks at home on a GTX 1660 Ti using Python, PyTorch and CUDA. We fed both implementations identical situations and checked that the probabilities matched. If the mage picks a move with a two per cent chance in the game and Python puts it at twenty per cent when we go over the fight, we’re about to train a very different mage.</p>
+
+        <h2>How to lose a Kick in a quarter of a million examples</h2>
+
+        <p>First I asked the regular bots to show us how they played. For each decision we recorded what the character could see at that moment and what they did. The network learnt to imitate its teacher from those pairs. This stage is called behaviour cloning. Then the pupil went out to fight on its own. Now we could use the outcome of the duel to work out which of its own decisions it might want to make more often.</p>
+
+        <p>We used an algorithm called PPO for this part. One part of the network estimated how well the mage was doing in his current position. Another picked a move. If the fight went better than expected from there, training could nudge up the probability of picking that move. I liked the fact that the mage still had room to surprise me. Imagine I’d paid him a point for every spell he cast. In six exhibition matches I counted 96 casts of Living Bomb and not a single Polymorph. He’d have made a lovely living.</p>
+
+        <p>At first the mage predicted 76.71% of his teacher’s decisions correctly on examples we’d set aside for testing. That figure looks rather different once you open the training logs. Four times out of five the teacher waited or carried on doing what he’d started. Quite right, too. Try giving a character a fresh order every fifth of a second while he’s eating, running or casting a spell.</p>
+
+        <p>I took two sets of 80 situations the rogue had already seen in training. In the first, the teacher had used Mutilate. In the second, Kick. The pupil picked Mutilate in 72 cases out of 80. He never once picked Kick. We could argue about whether every one of those spells was worth interrupting. But why hadn’t he copied a single interrupt?</p>
+
+        <p>While the pupil was fighting on his own, we’d slip him little reminders of his lessons. Up to 128 examples drawn at random from the teacher’s records. We already gave rare moves extra weight within each batch. There was just one small catch. The move had to make it into the batch in the first place.</p>
+
+        <figure class="eg-panel eg-sample">
+          <figcaption>Will there be even one Kick in the lesson?</figcaption>
+          <label>Number of examples to draw at random<input type="range" min="32" max="4096" step="32" value="128"></label>
+          <div class="eg-metrics" aria-live="polite"><div>Examples<b>128</b></div><div>No Kick<b>90.3%</b></div><div>No Frostfire Bolt<b>97.1%</b></div></div>
+          <div class="eg-likelihood">Chance of seeing the ability at least once</div>
+          <div class="eg-line"><span>Kick</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9.7" height="6"/></svg><b>9.7%</b></div>
+          <div class="eg-line"><span>Frostfire Bolt</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="2.9" height="6"/></svg><b>2.9%</b></div>
+          <small>These are two separate datasets. The rogue chose Kick 196 times in 246,008 decisions. The mage chose Frostfire Bolt 58 times in 250,885 decisions. Each draw here is independent, so the same example can come up twice. The slider changes the calculation. Our original batches held up to 128 examples.</small>
+          <details><summary>How to work it out for Kick</summary><p>The chance of missing Kick on a single draw is 1 − 196 / 246,008. To miss it 128 times in a row, raise that number to the power of 128. Even a batch of 4,096 examples can keep showing you the same handful of fights.</p></details>
+        </figure>
+
+        <p>On the next run we chose the subject of each lesson first. We drew 20% of the examples from cases where the bot kept doing something, 25% from movement and 55% from ability use. Then we picked a specific move within the group. That’s how we assembled the lessons and reminders. The bots had no quotas to meet in combat.</p>
+
+        <h2>The duel that ended before the first move</h2>
+
+        <p>On the morning of 9 December the weights stopped updating. I found the same sequence in the logs for 29 pairs. Duel requested. Duel ended. In between, not a single decision. Three of those pairs were keeping both networks waiting.</p>
+
+        <p>A duplicate challenge could sit in a bot’s queue until the duel was over. Then it would start another fight. Meanwhile the process collecting the results had assigned the same pair their next exercise and was taking the result of the wrong duel. From then on, each challenge carried the exercise number with it. Just before the fight the server checked that number against both characters. We only accepted a result if the game had confirmed the start of that particular duel. The first 400 duels after the fix went through without a hitch.</p>
+
+        <p>By the evening of 9 December my twenty pairs had grown to 500 pairs on each of three realms. In eleven minutes the collector processed 4,223 valid episodes and discarded two faulty ones. The graphics card averaged 19% utilisation. Much of the work was in running the game itself. To get a decision out of a mage, you first have to give three thousand characters a chance to fight.</p>
+
+        <p>The next day, with the new way of picking examples, we decided to start afresh. We cut the number of pairs and put the old records and weights aside. Three passes with 966 pairs gave us 2,898 duels and short exercises. Each network trained for 16 epochs. For the first PPO update we collected another 500 episodes per pupil. That came to 55,880 steps for the mage and 58,454 for the rogue.</p>
+
+        <h2>One spell out of 174</h2>
+
+        <p>My mage had now learnt one other rare move remarkably well. Cancelling his own spells.</p>
+
+        <p>In the teacher’s records there were 10,716 decisions to keep casting and 480 to cancel. By making more room for rare moves, we’d also shown the mage how to quit halfway through a cast far more often. Across 34 fights I counted 174 spells started. He finished one. The mage explicitly cancelled 90 of them himself and interrupted another 31 by moving. The rogue’s Kick accounted for seven.</p>
+
+        <p>This time we reserved 35% of the examples for situations where the mage was already casting. Within that group we kept the teacher’s usual mix of decisions to keep casting, fake a cast or react to an emergency. I rejected the first attempt at retraining him. In situations where it was safe to keep casting, the average probability of doing so had risen from 62.33% to 94.96%. We’d set the threshold at 95% in advance. I was very tempted to round away those four hundredths of a percentage point.</p>
+
+        <p>Finally we tuned just the part of the network that picks the action. On the same 386 safe examples we got a little over 96%. We sent the mage out for twenty duels. He finished three spells out of 57.</p>
+
+        <p>One cast had less than two tenths of a second to go. The last instruction was ‘keep casting’. The next log entry came from the game server. <code>SPELL_FAILED_UNIT_NOT_INFRONT</code>. The rogue had slipped behind him.</p>
+
+        <p>While I’d been working on probabilities, the mage had been facing the wrong way. In C++ we taught him to turn to follow a visible target whenever he was standing still and free to turn. We couldn’t issue a movement command. I already knew how that would end. In the next twenty fights he finished 11 casts out of 80, and that particular error never came up. They were different fights, so I wouldn’t credit the turn with all eight extra spells. We still had 19 interruptions we couldn’t explain at all.</p>
+
+        <h2>How long does a spell take to fly?</h2>
+
+        <p>I had a very specific plan for dealing with the rogue. Turn him into a sheep, put some distance between us and send a Frostfire Bolt his way. Before Polymorph wears off, I have to run, stop, cast the spell and wait for it to reach him. The further I run, the longer that last part takes.</p>
+
+        <p>We played out another 384 short episodes. Half started with a chance to use Dragon’s Breath to buy time for Polymorph. In the others the mage could take advantage of a spell effect that had just triggered, such as a chance to cast Pyroblast instantly. Sometimes it pays to save it. Damage the sheep too early and you’ve let the rogue back into the fight.</p>
+
+        <p>We’d set aside 135 situations where it was time to start casting Frostfire Bolt. Before the lesson the mage ranked it first 14.1% of the time. Afterwards he ranked it first 87.4% of the time. Then I looked at the next report. In these examples the mage could already see that the rogue was protected against spells. Out of 108 such cases he’d previously ranked Pyroblast first four times. Now he did it seven times. Apparently I’d done another fine job of explaining when to press a button.</p>
 
         <h2>Can you learn to press a button that isn’t there?</h2>
 
-        <p>We tried giving the network different degrees of freedom. At one stage it chose a tactic, perhaps to keep up the pressure or take time to recover. The bot’s existing algorithm then carried out the individual actions. I still like the idea. To learn when it pays to retreat, you hardly need to learn how to use a bandage all over again.</p>
+        <p>The regular bot already knew how to follow a plan through. Why not let it do that part? We assigned four spare outputs on the network to four different plans. Control the opponent, apply pressure, recover or defend. The bot could now stick to a plan for up to eight seconds and reconsider sooner if it was in danger. While it followed the plan, we stopped counting every step as a fresh decision by the network.</p>
 
-        <p>But somebody had to decide in advance which options the model would get. It turned out that early in training, under certain kinds of crowd control, the mage couldn’t choose Blink or Ice Block even when the rules of the game allowed it. He’d have more freedom at the next stage. To get there, he first had to learn to win without two of his defensive abilities.</p>
+        <p>I meant to give the pupil his freedom back a little at a time. Once two successive versions had passed their tests, he could choose how to move. Two more passes and he’d get all his buttons back. Then we discovered that in the early stages a stunned mage sometimes couldn’t choose Blink or Ice Block even when the game allowed him to use them. To earn the right to save himself, he first had to learn to win without two of his defensive abilities.</p>
 
-        <p>The trap we’d set for ourselves with spellcasting was neater still. We took all 56 test cases where the mage was already casting and could safely finish. In every single case, two options survived the filter. Roughly speaking, ‘wait’ and ‘continue’. Our test added up the probabilities of choosing either of them.</p>
+        <p>Back to the hundred per cent at the start of this story. This was a different test, from the stage where we’d handed execution back to the regular bot. We took all 56 test cases where the mage was already casting and could safely finish. In every single case, two options survived the filter. Roughly speaking, ‘wait’ and ‘continue’. Our test added up the probabilities of choosing either of them.</p>
 
         <figure class="eg-panel eg-cast">
           <figcaption>The 56-case test</figcaption>
-          <label>Chance of choosing “continue” in this example<input type="range" min="0" max="100" value="60"></label><div class="eg-metrics" aria-live="polite"><div><span>Wait</span><b>40%</b></div><div><span>Continue</span><b>60%</b></div><div><span>Test score</span><b>100%</b></div></div>
-          <small>Change the distribution. Both choices hand control to the executor. The test stops before it sees what happens next.</small>
+          <label>Chance of choosing ‘continue’ in this example<input type="range" min="0" max="100" value="60"></label><div class="eg-metrics" aria-live="polite"><div><span>Wait</span><b>40%</b></div><div><span>Continue</span><b>60%</b></div><div><span>Test score</span><b>100%</b></div></div>
+          <small>Move the slider. Both choices hand control back to the regular bot. The test stops before it sees what the bot does next.</small>
         </figure>
 
-        <p>You could put a random number generator in place of the network. Give it only those two answers and the probabilities will still add up to one. And both answers handed control back to the usual execution code, which was perfectly entitled to change its mind. In that particular duel it decided to bait the rogue into using Kick.</p>
+        <p>You could put a random number generator in place of the network. Give it only those two answers and the probabilities will still add up to one. And both answers handed control back to the regular bot, which was perfectly entitled to change its mind. In that particular duel it decided to bait the rogue into using Kick.</p>
 
-        <p>We had to put a log entry right before the point where the mage cancelled his own cast. Which spell was he casting, how long did it have left and why was he stopping? It would have been convenient to take every interrupted cast and give the mage a penalty for each one. We’d soon have taught him to stand still and finish a cast when he ought to be running for his life.</p>
+        <p>We got lucky with those 34 milliseconds. The log showed both the network’s choice and the teacher’s feint. For future duels we added a log entry just before the mage cancelled a cast. Which spell was he casting, how long did it have left and why was he stopping? If I’d simply penalised him for every cancellation, I’d have taught him to give up tricking the rogue, too.</p>
 
         <p>Next I wanted to know why the mage was passing up chances to cast an instant Pyroblast. Across sixteen hand-picked fights we found 244 frames with the right buff active. The game rules allowed him to cast the spell in ten of them. Sometimes he was stunned, sometimes he was in Ice Block, sometimes the global cooldown from his last action was still ticking. And several consecutive frames could easily represent a single opportunity.</p>
 
         <h2>How the observer interfered in a duel</h2>
 
-        <p>Before the next training run we set up a rather dull-looking experiment. We asked the usual algorithm to fight two hundred duels. Then we let the same algorithm play through the layer we’d written for the network. If all we did was pass control straight through to it, we ought to see very little difference.</p>
+        <p>What if we took the network out altogether? We asked the regular bot to fight two hundred duels. Then we let the very same bot play through the layer we’d written for the network. The layer was supposed to hand control straight back to the bot. I expected much the same result.</p>
 
         <p>The mage won 80 times the first way and 57 the second. A drop of 11.5 percentage points, with our limit set at ten. We ruled that build out of training.</p>
 
@@ -239,11 +377,11 @@
 
         <p>We left the update in the game loop. The observer got to see the decision once the bot had made it. I don’t know how many of those 23 duels our curiosity cost us. We hadn’t fully controlled for random events in combat. Ever since then, whenever I run an experiment on a bot, I’ve wanted an identical bot alongside it with the experiment switched off, just to check that it’s all right first.</p>
 
-        <p>By the evening of 10 December I’d decided to stop. We took down the dedicated training realms and removed the training setup. I hadn’t seen a consistent gain that justified adding any more complexity. What I did have was a tool for asking a surprising number of awkward questions about any given fight. A week later it came in handy in Arathi Basin.</p>
+        <p>On the evening of 10 December I stopped training. We took down the training realms and removed the models and the code that hooked them up to the game. Neither network had learnt to beat its teacher consistently. We kept the fixes to the regular bots. I also kept the habit of looking for two things in the log. What did the bot decide to do? And what did it actually do? Before long I had to keep track of thirty characters at once to find out.</p>
 
         <h2>Nearly the whole team changed its mind in four seconds</h2>
 
-        <p>In Arathi Basin two teams of fifteen compete to capture bases. Imagine you’re riding towards one of them. Our scouts saw one defender there. Now they can see four. Twelve of us switch objectives. In the meantime the count at the next base has gone up from three enemies to six. Eleven of us switch back.</p>
+        <p>In Arathi Basin two teams of fifteen compete to capture bases. Imagine you’re riding towards one of them. Our scouts saw one defender there. Now they can see four. Twelve of us get a new objective. In the meantime the count at the next base has gone up from three enemies to six. Eleven of us get our old objective back.</p>
 
         <p>That’s four seconds of a test match on 26 December. Watching the <a href="https://elgracia.ru/statistics/battlegrounds">replay</a>, the first thing I wanted to check was how the bots even knew the defenders were there. We pulled up 6,685 reports of their presence. Every one of them had a witness. What looked much more suspicious was how the whole team seemed to react to the latest news as one.</p>
 
@@ -252,36 +390,36 @@
         <p>Still, I wanted to try a simple fix. What if we doubled the lead the other base needed in our scoring system before we’d change the plan? Or waited for confirmation when our scouts reported fewer defenders?</p>
 
         <figure class="eg-panel eg-orders">
-          <figcaption>Arathi · replaying the orders</figcaption>
+          <figcaption>Arathi Basin · recalculating orders</figcaption>
           <label>Rule for switching objectives<select><option>Original threshold</option><option>Confirm the drop in defenders</option><option>Double the threshold</option></select></label>
-          <div aria-live="polite"><div class="eg-line"><span>First 12 games</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6"/></svg><b>303</b></div><div class="eg-line"><span>Last 3 games</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="30" height="6"/></svg><b>91</b></div><div class="eg-match">Capture starts matching the order <b>89 / 92 · 23 / 23</b></div></div>
-          <small>Bars count quick order reversals in each set of games. Positions stay fixed. Change the rule and compare both groups.</small>
+          <div aria-live="polite"><div class="eg-line"><span>First 12 games</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6"/></svg><b>303</b></div><div class="eg-line"><span>Last 3 games</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="30" height="6"/></svg><b>91</b></div><div class="eg-match">Orders matching the start of a capture <b>89 / 92 · 23 / 23</b></div></div>
+          <small>The bars count quick reversals of orders in each set of games. The players’ positions stay fixed. Change the rule and compare the two sets.</small>
         </figure>
 
-        <p>Going by the number of reversals on the first twelve maps, I’d have picked the doubled threshold by a comfortable margin. I’d also have lost two cases where the order coincided with the start of a capture. On the last three maps the two options traded places. And there’s a bigger catch here than the size of the sample. We’d recalculated orders using recorded positions. Send a squad down a different road and half a minute later they’d be looking at different defenders. We’d also seen those three matches before we ran the experiment.</p>
+        <p>On the first twelve maps I’d have picked the doubled threshold. It gave us the fewest reversals, though we lost two cases where the order had matched the start of a capture. Now switch to confirming the drop in defenders. On the last three maps that option beats the doubled threshold. We’d seen all three games before the experiment, so we’d need fresh matches for an independent test.</p>
 
-        <p>So I left the threshold alone for that release. Of the 238 rapid reversals in actual matches, nearly half came from a single match. That’s 115 in one game. I’ve now got an excellent candidate for a closer look.</p>
+        <p>There’s another limitation. In the replay the riders follow their original routes whichever rule you pick. Send a squad down a different road in a real match and half a minute later they’ll see different defenders. I left the threshold alone and picked a match to look at next. That one game accounted for 115 of the 238 quick reversals in the matches we’d reviewed.</p>
 
-        <h2>How I stopped having to recount the previous night</h2>
+        <h2>How I stopped explaining what happened the night before</h2>
 
         <p>One run of thirty matches gave us 750 individual results and 959,730 observations of bots sampled at one-second intervals. There were only 543 distinct characters, many of whom played more than once. Start every conversation with an AI assistant by asking it to ‘look at the latest matches’ and pretty soon you’ll have two very thorough answers about two different sets of thirty matches.</p>
 
         <p>Logs can roll over to a new file overnight. After a restart the world server starts numbering matches from the beginning again. A bot can join and give up its place to another before the match even starts. And while we’ve been discussing yesterday’s code, the next version has gone live. I had to learn to leave a fairly precise note for whoever picked up the next conversation.</p>
 
-        <p>I split the work into four kinds of review. On a first encounter with the system we work out what we can actually measure. In a routine iteration we take a fresh set of matches and check whether the previous change delivered what we expected. In an extended investigation we follow a single behaviour across several releases and subsystems. Every so often I ask for a full review, starting with an independent reading of the code and the matches before anyone looks at our old conclusions.</p>
+        <p>So each review now has a starting point. On a routine pass I open the last note and see what we promised to check in the next set of matches. If I’m interested in one particularly stubborn priest, I can follow his habits across several releases. And every so often I ask Codex to set our conclusions aside and work its own way from the fights back to the code. I’m curious whether it’ll arrive at the same explanation without a hint.</p>
 
-        <p>Last time we couldn’t quite keep that review blind. The titles were visible in the list of material, and two assistants mentioned earlier issue numbers. We put that in the notes. The review also caught a comparison where we’d credited a run with 4.37 reversals a minute. The figure was perfectly genuine. It belonged to the neighbouring run. The one we wanted had 216 reversals in 3,180 seconds of team decision-making. That works out at 4.08.</p>
+        <p>Last time we couldn’t quite keep that review blind. The titles of earlier reviews were visible in the file list and two assistants had already mentioned previous findings. But we did catch a mistake in my comparison. I’d credited one run with 4.37 reversals a minute. The figure was perfectly genuine. It belonged to the neighbouring run. The one we wanted had 216 reversals in 3,180 seconds of team decision-making. That works out at 4.08.</p>
 
         <figure class="eg-panel eg-history">
           <figcaption>ElgraciaCore history</figcaption>
           <svg class="eg-chart" viewBox="0 0 590 106" aria-hidden="true"><rect x="201" y="90" width="7" height="10" fill="#73d5da"/><rect x="211" y="30" width="7" height="70" fill="#73d5da"/><rect x="251" y="94" width="7" height="6" fill="#73d5da"/><rect x="291" y="70" width="7" height="30" fill="#73d5da"/><rect x="321" y="88" width="7" height="12" fill="#73d5da"/><rect x="331" y="80" width="7" height="20" fill="#73d5da"/><rect x="341" y="92" width="7" height="8" fill="#73d5da"/><rect x="351" y="88" width="7" height="12" fill="#73d5da"/><rect x="361" y="54" width="7" height="46" fill="#73d5da"/><rect x="421" y="92" width="7" height="8" fill="#73d5da"/><rect x="441" y="48" width="7" height="52" fill="#73d5da"/><rect x="471" y="14" width="7" height="86" fill="#73d5da"/><rect x="481" y="96" width="7" height="4" fill="#73d5da"/><rect x="491" y="62" width="7" height="38" fill="#73d5da"/><rect x="501" y="34" width="7" height="66" fill="#73d5da"/><rect x="511" y="6" width="7" height="94" fill="#73d5da"/><rect x="521" y="66" width="7" height="34" fill="#73d5da"/><rect x="531" y="92" width="7" height="8" fill="#73d5da"/><rect x="541" y="96" width="7" height="4" fill="#73d5da"/><rect x="551" y="84" width="7" height="16" fill="#73d5da"/><rect x="561" y="80" width="7" height="20" fill="#73d5da"/><rect x="571" y="86" width="7" height="14" fill="#73d5da"/><rect x="581" y="92" width="7" height="8" fill="#73d5da"/><rect x="291" y="94" width="7" height="6" fill="#ff7657"/><rect x="321" y="98" width="7" height="2" fill="#ff7657"/><rect x="351" y="94" width="7" height="6" fill="#ff7657"/><rect x="361" y="96" width="7" height="4" fill="#ff7657"/><rect x="421" y="98" width="7" height="2" fill="#ff7657"/><rect x="441" y="94" width="7" height="6" fill="#ff7657"/><rect x="471" y="38" width="7" height="62" fill="#ff7657"/><rect x="481" y="98" width="7" height="2" fill="#ff7657"/><rect x="491" y="86" width="7" height="14" fill="#ff7657"/><rect x="501" y="82" width="7" height="18" fill="#ff7657"/><rect x="511" y="44" width="7" height="56" fill="#ff7657"/><rect x="521" y="82" width="7" height="18" fill="#ff7657"/><rect x="531" y="98" width="7" height="2" fill="#ff7657"/><rect x="541" y="96" width="7" height="4" fill="#ff7657"/><rect x="551" y="84" width="7" height="16" fill="#ff7657"/><rect x="561" y="86" width="7" height="14" fill="#ff7657"/><rect x="571" y="90" width="7" height="10" fill="#ff7657"/><rect x="581" y="98" width="7" height="2" fill="#ff7657"/><path d="M0 0v103" transform="translate(515 0)" stroke="white" stroke-width="2"/></svg>
           <label>1 November to 29 December 2026<input type="range" min="0" max="58" value="51"></label><div class="eg-metrics" aria-live="polite"><div><span>Date</span><b>22 Dec</b></div><div><span>Commits</span><b>47</b></div><div><span>Touching PlayerBots</span><b>28</b></div></div>
-          <small>The 29 December morning snapshot includes 333 commits in this interval, including merges. Orange marks the 122 that touched the bot module. Dates are author dates. <a href="https://elgracia.ru/about#core-history-title">Explore the change tree ↗</a></small>
+          <small>From 1 November to the morning of 29 December we made 333 commits, including merges. Orange marks the 122 that touched the bot module. The chart uses Git author dates. <a href="https://elgracia.ru/about#core-history-title">Explore the change tree ↗</a></small>
         </figure>
 
-        <p>By the end there’s a short note recording the version, which bots took part, exactly how much of the log we covered and the first match we haven’t looked at yet. We keep the measurements, a description of how the AI works, the open questions and the plan for the next check separately. My favourite part is the place where we write down the hypothesis before changing the code. It’s very easy the next morning to explain how that was exactly the result you’d expected.</p>
+        <p>By the time we finish, the note records the game version, who took part and exactly which stretch of the log we covered, right down to the first match we haven’t looked at yet. I try to fill in the most interesting line before I touch the code. What would tell me tomorrow morning that I was wrong?</p>
 
-        <h2>A priest just out of range</h2>
+        <h2>Six yards short of a heal</h2>
 
         <p>Here’s what one of those notes looked like on 29 December. A priest in Shadowform is about to heal an ally on the way to the Blacksmith. To cast this spell he’ll have to drop Shadowform. We measure the distance to his ally every three seconds. First 60.2 yards, then 50.5, then 46.8. The base range of Renew is forty yards. Is there any point in dropping Shadowform yet?</p>
 
@@ -294,10 +432,12 @@
     </article>
     <section class="eg-more">
       <h2><span class="lang lang-ru">Ещё об Эльграции</span><span class="lang lang-en">More on Elgracia</span></h2>
-      <a class="lang lang-ru" href="/articles/elgracia-maps/">Почему в Изумрудном Сне трава росла по линейке? <span aria-hidden="true">→</span></a>
-      <a class="lang lang-en" href="/en/articles/elgracia-maps/">Why grass grew in a straight line in the Emerald Dream <span aria-hidden="true">→</span></a>
       <a class="lang lang-ru" href="/articles/elgracia/">Куда делись 680 здоровья в Оружейной Elgracia? <span aria-hidden="true">→</span></a>
       <a class="lang lang-en" href="/en/articles/elgracia/">Where did 680 health go in the Elgracia Armory? <span aria-hidden="true">→</span></a>
+      <a class="lang lang-ru" href="/articles/elgracia-maps/">Почему в Изумрудном Сне трава росла по линейке? <span aria-hidden="true">→</span></a>
+      <a class="lang lang-en" href="/en/articles/elgracia-maps/">Why grass grew in a straight line in the Emerald Dream <span aria-hidden="true">→</span></a>
+      <a class="lang lang-ru" href="/articles/elgracia-launcher/">Куда ушли 50 секунд, пока лаунчер Elgracia ничего не делал? <span aria-hidden="true">→</span></a>
+      <a class="lang lang-en" href="/en/articles/elgracia-launcher/">Where did 50 seconds go while the Elgracia launcher sat idle? <span aria-hidden="true">→</span></a>
     </section>
   </main>
 
@@ -317,7 +457,7 @@
     </span>
   </button>
   <script src="/script.min.js?v=20260803a" defer></script>
-  <script src="/articles/elgracia/series.min.js?v=20261229a" defer></script>
+  <script src="/articles/elgracia/series.min.js?v=20261229b" defer></script>
   <script src="/telemetry.min.js?v=20260803b" defer></script>
 </body>
 </html>

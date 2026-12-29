@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru" data-language="ru" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="description" content="За минуту в трее лаунчер Elgracia потратил 50 секунд процессорного времени. Как я искал причину в Rust и во что обошлась одна реплика в WoW.">
+  <meta name="author" content="Sergey Haeniken">
+  <link rel="canonical" href="https://haeniken.com/articles/elgracia-launcher/">
+  <link rel="alternate" hreflang="ru" href="https://haeniken.com/articles/elgracia-launcher/">
+  <link rel="alternate" hreflang="en" href="https://haeniken.com/en/articles/elgracia/">
+  <link rel="alternate" hreflang="x-default" href="https://haeniken.com/articles/elgracia-launcher/">
+  <meta property="og:title" content="Куда ушли 50 секунд, пока лаунчер Elgracia ничего не делал?">
+  <meta property="og:description" content="За минуту в трее лаунчер Elgracia потратил 50 секунд процессорного времени. Как я искал причину в Rust и во что обошлась одна реплика в WoW.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://haeniken.com/articles/elgracia-launcher/">
+  <meta property="og:site_name" content="Sergey Haeniken">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://haeniken.com/assets/social/elgracia-launcher-preview.jpg">
+  <meta property="og:image:secure_url" content="https://haeniken.com/assets/social/elgracia-launcher-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Лесная панорама лаунчера Elgracia">
+  <meta property="article:published_time" content="2026-12-29T12:09:00+03:00">
+  <meta property="article:modified_time" content="2026-12-29T12:09:00+03:00">
+  <meta property="article:author" content="https://haeniken.com/">
+  <meta property="article:section" content="Клиент и эксплуатация">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Куда ушли 50 секунд, пока лаунчер Elgracia ничего не делал?">
+  <meta name="twitter:description" content="За минуту в трее лаунчер Elgracia потратил 50 секунд процессорного времени. Как я искал причину в Rust и во что обошлась одна реплика в WoW.">
+  <meta name="twitter:image" content="https://haeniken.com/assets/social/elgracia-launcher-preview.jpg">
+  <meta name="twitter:image:alt" content="Лесная панорама лаунчера Elgracia">
+  <title>Куда ушли 50 секунд, пока лаунчер Elgracia ничего не делал?</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/articles.min.css?v=20261229a">
+  <link rel="stylesheet" href="/articles/elgracia/series.min.css?v=20261229b">
+  <noscript><link rel="stylesheet" href="/rocket.min.css?v=20260728d"></noscript>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Куда ушли 50 секунд, пока лаунчер Elgracia ничего не делал?",
+    "description": "За минуту в трее лаунчер Elgracia потратил 50 секунд процессорного времени. Как я искал причину в Rust и во что обошлась одна реплика в WoW.",
+    "inLanguage": "ru",
+    "datePublished": "2026-12-29T12:09:00+03:00",
+    "dateModified": "2026-12-29T12:09:00+03:00",
+    "mainEntityOfPage": "https://haeniken.com/articles/elgracia-launcher/",
+    "image": "https://haeniken.com/assets/social/elgracia-launcher-preview.jpg",
+    "keywords": ["Elgracia", "WoW", "Rust", "egui", "HAProxy", "Windows"],
+    "articleSection": "Клиент и эксплуатация",
+    "author": {
+      "@type": "Person",
+      "name": "Sergey Haeniken",
+      "url": "https://haeniken.com/",
+      "sameAs": [
+        "https://github.com/Haeniken",
+        "https://orcid.org/0009-0005-5804-5011"
+      ]
+    },
+    "about": {"@type": "Thing", "name": "Elgracia", "url": "https://elgracia.ru/"}
+  }
+  </script>
+</head>
+<body class="article-page eg-page eg-forest">
+  <a class="skip-link" href="#article">К статье</a>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header article-site-header">
+    <a class="brand lang lang-ru" href="/"><span class="brand-mark">H</span><span>HA<span class="brand-e">E</span>NIKEN<span class="brand-dot">.</span></span></a>
+    <a class="brand lang lang-en" href="/en/"><span class="brand-mark">H</span><span>HA<span class="brand-e">E</span>NIKEN<span class="brand-dot">.</span></span></a>
+    <nav class="nav article-nav" id="article-navigation" aria-label="Навигация статьи">
+      <a class="lang lang-ru" href="/">Главная</a><a class="lang lang-en" href="/en/">Home</a>
+      <a class="lang lang-ru" href="/articles/">Публикации</a><a class="lang lang-en" href="/en/articles/">Publications</a>
+    </nav>
+    <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="article-navigation">
+      <span class="menu-toggle-label"><span class="lang lang-ru">Меню</span><span class="lang lang-en">Menu</span></span>
+      <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+    <div class="header-actions">
+      <a class="language-toggle lang lang-ru" href="/en/articles/elgracia-launcher/" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="language-toggle lang lang-en" href="/articles/elgracia-launcher/" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+    </div>
+  </header>
+
+  <main id="article">
+    <header class="article-hero">
+      <img class="eg-cover" src="/assets/elgracia/forest-1280.webp" srcset="/assets/elgracia/forest-640.webp 640w, /assets/elgracia/forest-1280.webp 1280w" sizes="(max-width: 650px) 100vw, 70vw" width="1280" height="720" fetchpriority="high" alt="">
+      <div class="article-hero-inner">
+        <p class="eyebrow reveal"><span class="status-light"></span>Elgracia · <span class="lang lang-ru">Разработчик клиентского ПО и инженер по эксплуатации</span><span class="lang lang-en">Client software and operations engineer</span></p>
+        <h1 class="reveal"><span class="lang lang-ru">Куда ушли<br><em>50 секунд?</em></span><span class="lang lang-en">Where did those<br><em>50 seconds go?</em></span></h1>
+        <p class="article-deck reveal"><span class="lang lang-ru">За минуту в трее лаунчер Elgracia потратил 50 секунд процессорного времени. Как я искал причину в Rust и во что обошлась одна реплика в WoW.</span><span class="lang lang-en">In a minute in the system tray the Elgracia launcher used 50 seconds of CPU time. Tracking it down in Rust, and the cost of changing one voice line in WoW.</span></p>
+        <div class="article-meta reveal"><span>Sergey Haeniken</span><span>Rust · egui · Windows · HAProxy</span></div>
+      </div>
+    </header>
+
+    <article class="technical-article">
+      <div class="article-language lang lang-ru" lang="ru">
+        <p class="article-lead">Я закрыл окно лаунчера, подождал минуту и заглянул в счётчик процессорного времени. За шестьдесят секунд программа успела поработать пятьдесят с половиной. Она ничего не скачивала. В трее у часов стоял наш маленький значок.</p>
+
+        <p>Особенно обидно было за проверку, которую я уже проделал. Свернул окно, убедился, что нагрузка исчезла, и со спокойной совестью пошёл дальше. Теперь предстояло выяснить, какую из двух кнопок в правом верхнем углу я тогда нажал.</p>
+
+        <p>Я написал <a href="https://elgracia.ru/news/launcher">лаунчер Elgracia</a> на Rust для Windows. У него есть несколько довольно заметных занятий. Он умеет поставить WoW в пустую папку, подключить уже установленную игру, обновить её и заодно самого себя. Мне хотелось ещё, чтобы его можно было однажды открыть и забыть. Судя по счётчику, забыть про него пока удалось только мне.</p>
+
+        <figure class="eg-photo">
+          <img src="/assets/elgracia/window-1280.webp" srcset="/assets/elgracia/window-640.webp 640w, /assets/elgracia/window-1280.webp 1280w" sizes="(max-width: 860px) 90vw, 780px" width="1280" height="850" loading="lazy" decoding="async" alt="Окно лаунчера Elgracia в Windows">
+          <figcaption>Сборка для замера нагрузки в Windows. Лес на заднем плане движется, пока окно активно.</figcaption>
+        </figure>
+
+        <h2>Два способа убрать окно</h2>
+
+        <p>Нажимаю на минус. Окно сворачивается на панель задач. За шесть секунд счётчик не сдвинулся с места. Возвращаю окно, нажимаю на крестик. По умолчанию у нас это означает «убрать в трей». Теперь лаунчер занимает почти целое логическое ядро в ожидании случая что-нибудь нарисовать.</p>
+
+        <p>У лаунчера свой интерфейс на egui и OpenGL. Пока окно открыто, там есть на что посмотреть. В лесу движется вода, летают светлячки, над землёй стелется туман. Через сорок секунд пейзаж сменяется. Первым делом я, конечно, заподозрил светлячков.</p>
+
+        <p>В старой версии библиотеки eframe после запроса на перерисовку цикл обработки событий переходил в режим <code>ControlFlow::Poll</code>. Программа снова и снова проверяла, не пора ли рисовать. А у Windows было мало причин присылать ответ для невидимого окна. Я мог поставить проверку видимости в самую первую строчку функции рисования и сразу из неё выйти. Вот только до этой строчки ещё надо добраться.</p>
+
+        <p>Попробовали просто усыпить цикл. На контрольном прогоне из двенадцати сообщений в очереди остались непрочитанными одиннадцать. С таким лаунчером я рисковал однажды выйти из игры и обнаружить, что он до сих пор ждёт, когда я из неё выйду.</p>
+
+        <p>Обновили eframe с 0.32.3 до 0.38.1 и вынесли обработку сообщений и меню трея в отдельный этап <code>App::logic</code>. Теперь можно принять сообщение о готовности патча, изменить состояние кнопки «Играть» в меню у часов и спокойно пропустить отрисовку главного окна.</p>
+
+        <figure class="eg-panel eg-tray">
+          <figcaption>Минута в трее</figcaption>
+          <div class="eg-metrics" aria-live="polite"><div><span>0.2.30</span><b>50,531 с</b></div><div><span>Кандидат</span><b>0,375 с</b></div><div><span>Повтор</span><b>0,344 с</b></div></div>
+          <small>Процессорное время за 60 секунд в Windows после самообновления. В каждом прогоне пропущены первые шесть секунд. Загрузки и раздача выключены, манифест локальный.</small>
+        </figure>
+
+        <p>В первом столбце результат выпущенной версии. Рядом два прогона пробной сборки с тем же номером, ещё до последних сетевых правок. Пятьдесят с половиной секунд за минуту означают примерно 84% одного логического ядра. На машине с шестью потоками на общем графике они уместятся примерно в 14%. Если смотреть только туда, легко решить, что программа занята чем-то умеренно полезным.</p>
+
+        <p>При повторной проверке мы каждые 800 миллисекунд отправляли события о ходе загрузки и состоянии игры. Пока окно было скрыто, счётчик вызовов рисования стоял на месте. Через сотню миллисекунд после отправки часть сообщений ещё могла ждать своей очереди. В обоих прогонах до конца дошли все двенадцать.</p>
+
+        <h2>Сколько раз за секунду меняется размер игры</h2>
+
+        <p>Раз уж мы завели счётчик, я открыл окно установки клиента. Оно сообщает, сколько предстоит скачать и сколько свободного места понадобится на диске. Я ничего не трогал. За десять секунд программа составила один и тот же план установки 596 раз.</p>
+
+        <p>Внутри каждого такого расчёта мы заново разбирали встроенное описание базового клиента. В нём 342 264 байта JSON. Я могу выпустить ещё одну версию лаунчера с другим описанием, но в уже запущенном экземпляре этот кусок данных за время между двумя кадрами вряд ли успеет измениться.</p>
+
+        <p>Сейчас Rust разбирает описание один раз при первом обращении через <code>LazyLock</code>. План пересчитываем, когда приходит новый список файлов или игрок меняет состав установки. Свободное место на диске вполне может закончиться и без нашего участия. Его по-прежнему проверяем при выборе папки, периодически в открытом окне и ещё раз перед установкой. В том же десятисекундном опыте мы обошлись одним расчётом плана.</p>
+
+        <p>Светлячкам, впрочем, тоже досталось. Прежде я заранее готовил все четыре панорамы. Теперь держу одну, за полсекунды до перехода готовлю следующую, а после перехода отпускаю предыдущую. Когда игрок переключается на другое приложение, движение замирает. У этого решения есть заметный побочный эффект. Если оставить лес на втором мониторе и печатать на первом, вода в лесу остановится, хотя вам её прекрасно видно.</p>
+
+        <h2>Из-за одной реплики</h2>
+
+        <p>Есть хороший способ ошибиться с той самой цифрой в окне установки. Посчитать, сколько весит игра, и решить, что примерно столько же придётся скачать. В декабре мы положили рядом две установки русского клиента и сравнили семнадцать архивов MPQ. У тринадцати разошлись контрольные суммы.</p>
+
+        <p>MPQ можно представить себе как большой чемодан с описью. Даже если все вещи на месте, достаточно переложить их в другом порядке, чтобы при побайтовом сравнении получить два разных чемодана. Мы распаковали архивы, сверили имена и посчитали SHA-256 отдельных ресурсов. В восьми архивах различались только служебные записи. Я добавил в лаунчер ровно эти восемь проверенных вариантов упаковки. У человека с такой установкой мы могли оставить на месте больше десяти гигабайт.</p>
+
+        <p>Больше всего мне понравился архив с русской озвучкой. В одной установке 269 445 963 байта. В другой 269 445 964. Я полез смотреть, что там за байт.</p>
+
+        <p>У одного из противников при вступлении в бой звучит реплика. Среди всех распакованных записей этого архива отличалась только она. Разница в длине двух архивов была ровно один байт. Сколько байтов внутри успело поменяться, вычитанием уже не узнать.</p>
+
+        <p>Для пяти знакомых нам вариантов я заранее подготовил докачки с помощью <code>fast_rsync</code>. Внутри лежат недостающие данные и указания, какие участки взять из старого архива. Для озвучки хватило 101 312 байт. Посмотрите в расчёте ниже, как изменится объём загрузки, если у игрока не окажется архива с озвучкой.</p>
+
+        <figure class="eg-panel eg-repair">
+          <figcaption>Сколько придётся скачать?</figcaption>
+          <div class="eg-key"><span>Скачать</span><span>Экономия</span></div>
+          <div class="eg-archive" data-full="1401729059" data-delta="5085465">
+            <label for="eg-file-ru-0">patch-2.MPQ<span>5,1 МБ</span></label>
+            <select id="eg-file-ru-0" disabled><option>Старая копия</option><option>Нет файла</option><option>Уже готов</option></select>
+            <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><rect width="0.3628" height="1"/></svg>
+          </div>
+          <div class="eg-archive" data-full="4004713057" data-delta="87174877">
+            <label for="eg-file-ru-1">patch.MPQ<span>87,2 МБ</span></label>
+            <select id="eg-file-ru-1" disabled><option>Старая копия</option><option>Нет файла</option><option>Уже готов</option></select>
+            <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><rect width="2.1768" height="1"/></svg>
+          </div>
+          <div class="eg-archive" data-full="12137897" data-delta="10901083">
+            <label for="eg-file-ru-2">base-ruRU.MPQ<span>10,9 МБ</span></label>
+            <select id="eg-file-ru-2" disabled><option>Старая копия</option><option>Нет файла</option><option>Уже готов</option></select>
+            <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><rect width="89.8103" height="1"/></svg>
+          </div>
+          <div class="eg-archive" data-full="269445964" data-delta="101312">
+            <label for="eg-file-ru-3">Озвучка<span>101,3 кБ</span></label>
+            <select id="eg-file-ru-3" disabled><option>Старая копия</option><option>Нет файла</option><option>Уже готов</option></select>
+            <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><rect width="0.0376" height="1"/></svg>
+          </div>
+          <div class="eg-archive" data-full="613794676" data-delta="285071565">
+            <label for="eg-file-ru-4">patch-ruRU.MPQ<span>285,1 МБ</span></label>
+            <select id="eg-file-ru-4" disabled><option>Старая копия</option><option>Нет файла</option><option>Уже готов</option></select>
+            <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><rect width="46.4441" height="1"/></svg>
+          </div>
+          <label class="eg-rate" for="eg-rate-ru">Скорость<b aria-hidden="true">100 Мбит/с</b></label>
+          <input id="eg-rate-ru" type="range" min="5" max="500" step="5" value="100" disabled>
+          <div class="eg-repair-total" aria-live="polite" aria-atomic="true">
+            <span>По плану</span><b>388,3 МБ</b><b>31 с</b>
+            <span>Заново</span><b>6,3 ГБ</b><b>8 мин 24 с</b>
+            <strong>Экономия 5,9 ГБ (93,8%)</strong>
+          </div>
+          <small>Каждая полоса — один архив целиком. Для известной версии берём размер докачки, для отсутствующего файла — весь архив. Сравниваем с полной загрузкой этих пяти файлов при постоянной скорости. Без кеша, совпавших блоков, служебного трафика и времени на сборку.</small>
+        </figure>
+
+        <p>Для всей пятёрки получилось 388 334 302 байта вместо 6 301 820 653. Эти цифры я взял из размеров подготовленных файлов. У конкретного игрока часть работы могла быть уже сделана. Прежде чем брать докачку, лаунчер смотрит, сколько ещё осталось получить обычными блоками. Если так выходит дешевле, можно обойтись без неё.</p>
+
+        <p>Восстановление по докачке начинается с проверки SHA-256 исходного архива. Затем отдельно сверяем SHA-256 докачки. Оба файла открываем для чтения, результат пишем в кеш, следим, чтобы он уложился в отведённый размер, и считаем контрольную сумму всего нового архива. Рабочий файл остаётся на месте, пока мы не убедимся, что получили именно то, за чем пришли.</p>
+
+        <h2>Тот же файл заглавными буквами</h2>
+
+        <p>В какой-то момент у нас получился лаунчер, который мог бесконечно устанавливать патч и проверять, установился ли он. Разбираясь, как такое возможно, я выписал два имени. В списке остатков базового клиента, которые полагалось убрать, значился <code>patch-ruRU-D.MPQ</code>. В свежем списке нужных HD-файлов лежал <code>patch-ruRU-D.mpq</code>.</p>
+
+        <p>Для программы, сравнивающей две строки, это разные имена. В обычной папке Windows я мог открыть один и тот же файл по любому из них. Так уборка после установки и установка получили прямо противоположные распоряжения насчёт одного архива.</p>
+
+        <p>В версии 0.2.28 мы стали сравнивать такие пути без учёта регистра. Файл из действующего подписанного выпуска получает преимущество перед списком на удаление. Заодно я поменял ответ на вопрос «а что делать, если после установки остались изменения?». Теперь лаунчер останавливается и показывает, с какими именно файлами у него не сошёлся план. Этой подсказки мне очень не хватало в начале истории.</p>
+
+        <h2>А если выключить компьютер вот здесь?</h2>
+
+        <p>У человека, который дал мне папку со своей игрой, могут быть собственные патчи, настройки графики и привычный сервер. Я хочу, чтобы по кнопке возврата он получил свой клиент со всеми этими особенностями. Поэтому при первом переключении сохраняем исходные файлы, которые собираемся заменить. Дальше у двух версий игры свои меняющиеся настройки, а первоначальный снимок лежит отдельно.</p>
+
+        <p>Один из моих любимых тестов устроен довольно грубо. Во временной папке я изображаю по очереди две версии игры. В файл настроек первой пишу слово <code>standard</code>, второй — <code>elgracia</code>. Прошу вернуть стандартную версию. И ровно там, где лаунчер собирается создать временный файл для замены исполняемой программы, заранее создаю каталог с тем же именем.</p>
+
+        <p>К моменту ошибки настройки уже вернулись на место. Исполняемый файл ещё старый. При повторной попытке очень легко первым делом сохранить «текущие настройки Эльграции». Только что мы своими руками положили туда настройки стандартной игры.</p>
+
+        <p>Теперь перед первым перемещением записываем, что убираем файлы уходящей версии. Закончив, ещё до первой копии отмечаем, что приступили к восстановлению выбранной. Если программа встретила эту вторую отметку при запуске, она знает, что этап сохранения уже прошёл. В тесте я убираю каталог, заново читаю состояние с диска и переключаюсь туда и обратно. У каждой версии игры в настройках должно остаться своё слово.</p>
+
+        <h2>Последний мегабайт</h2>
+
+        <p>Для очередного патча Elgracia у нас есть подписанный список файлов с размерами и контрольными суммами. Открытый ключ для проверки подписи Ed25519 встроен в лаунчер. Так я могу отдельно проверить, кто выпустил список, и сверить с ним данные, пришедшие с любого из разрешённых для файла источников. Исполняемые файлы и DLL берём только по HTTPS со своего сервера обновлений. Игровыми архивами игроки могут делиться друг с другом через встроенный BitTorrent.</p>
+
+        <p>Обычный патч мы проверяем блоками по четыре мебибайта. Подходящие куски ищем в уже установленной игре и в прерванной загрузке. В одном из декабрьских выпусков был архив на 605 089 137 байт. Представьте, что вам недостаёт только последнего блока. За этим хвостом в 1 109 361 байт я бы предпочёл сходить один раз по HTTP.</p>
+
+        <p>В запросе <code>Range</code> указываем, откуда и докуда читать. У сервера на этот счёт бывает своё мнение. Он может вежливо ответить, что всё в порядке, и прислать архив с первого байта. Для докачки проверяем границы возвращённого диапазона, длину и хеш. Если от пиров больше двенадцати секунд нет новых данных, перед переходом на HTTP ещё раз смотрим, что они успели записать. Последний кусочек мог попасть на диск раньше, чем до нас дошло сообщение о нём.</p>
+
+        <p>Во время игры я приостанавливаю отдачу. Принимать файлы можно и дальше. Они ждут в кеше, и только когда всё скачано и проверено, есть смысл попросить игрока закрыть WoW. Перед самой заменой проверяем ещё раз, не успел ли он снова зайти в игру.</p>
+
+        <h2>Кому теперь принадлежит клавиатура</h2>
+
+        <p>Осталось обновить сам лаунчер. Копия старой программы дожидается, когда завершится основной процесс, заменяет исполняемый файл и запускает новую версию. Вместе с этой работой ей достаётся одно из четырёх состояний окна. Оно могло быть активным, оставаться на заднем плане, свернуться на панель задач или спрятаться в трей.</p>
+
+        <p>Допустим, в начале обновления окно было активным. За время перезапуска я успел переключиться в мессенджер и начал отвечать другу. Кому достанется вторая половина фразы?</p>
+
+        <p>Перед передачей управления мы просим Windows сообщить время последнего ввода. Какие клавиши я нажимал, программе знать незачем. Если к моменту запуска метка изменилась и на переднем плане уже есть окно, лаунчер остаётся в фоне.</p>
+
+        <p>26 декабря мы оставили отдельную копию 0.2.30 в трее и дали ей самой скачать выпущенную 0.2.31. До перезапуска прошло 14,6 секунды. Ещё 34 секунды мы следили за окном. Оно так и не появилось поверх остальных и ни разу не забрало фокус.</p>
+
+        <p>Казалось бы, теперь можно нажать «Играть» и забыть про лаунчер. Но когда персонаж замирает посреди поля, мне как человеку, который написал программу для фоновой передачи нескольких гигабайт, хочется первым делом узнать, что в эту минуту происходит с сетью.</p>
+
+        <h2>Три входа в один мир</h2>
+
+        <p>В конце декабря я разбирался с подвисаниями. В списке миров у нас есть «Россия», «Россия-2» и «Германия». Можно войти через один узел, выбрать другой и найти там всех своих персонажей. Для клиента это разные строчки в знакомом меню. В ядре они ведут в один мир.</p>
+
+        <p>На двух российских входах за HAProxy работают отдельные обратные SSH-туннели. Основной идёт по IPv6, резервный по IPv4. На немецком участке подошло прямое TCP-соединение. Игроку для этого достаточно IPv4. Обычная проверка доступности порта здесь мало что говорит. Туннель может принять соединение и не дождаться ответа от игры. Поэтому прокси ждёт начало приветствия игрового мира.</p>
+
+        <figure class="eg-panel eg-route">
+          <figcaption>До первого ответа мира</figcaption>
+          <div class="eg-line"><span>Россия</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="41" height="6"/></svg><b>57,5</b></div><div class="eg-line"><span>Россия-2</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="41.3" height="6"/></svg><b>57,8</b></div><div class="eg-line"><span>Германия</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="93.7" height="6"/></svg><b>131,2</b></div>
+          <details><summary>Что произойдёт при отказе основного туннеля?</summary>
+            <p>На российских входах штатный интервал проверки основного пути составляет пять секунд. После первого отказа повторяем проверку через секунду. Второй отказ переводит новые соединения на резерв. При немедленных отказах обнаружение занимает примерно от одной до шести секунд, при ожидании ответа дольше. Для возврата нужны две удачные проверки. Уже открытое соединение перенести нельзя, при обрыве игрок заходит заново.</p>
+          </details>
+          <small>Медиана в миллисекундах от начала TCP-подключения до приветствия мира. Одна точка наблюдения, декабрь 2026 года. Игровой пинг измеряется иначе.</small>
+        </figure>
+
+        <p>Тут пригодилась старая привычка со времён дежурств. Когда замеряешь маршруты, чередуй их. Если потратить первые десять минут на один, а следующие десять на другой, можно принять закончившуюся фоновую загрузку за преимущество немецкой связи.</p>
+
+        <p>Я сделал по 180 попыток на маршрут через проводное подключение. В первых 120 на каждом российском входе случилось по одному тайм-ауту. Несколько скачков за секунду совпали на всех трёх направлениях. При этом на игровых SSH-соединениях счётчики повторных передач не выросли. В следующей серии я добавил замер до домашнего шлюза и посмотрел на исходящий трафик своего компьютера.</p>
+
+        <p>Всплески совпали с активной отдачей. Когда она была ниже 10 Мбит/с, прошли все 114 контрольных подключений. Точного места, где вставала очередь, я тогда не установил. Зато теперь, увидев в обсуждении фразу «у меня лагает Германия», я знаю, какой график хочу видеть рядом с графиком сервера.</p>
+      </div>
+      <div class="article-language lang lang-en" lang="en">
+        <p class="article-lead">I closed the launcher window, waited a minute and checked the CPU time counter. In sixty seconds the program had managed to clock up fifty and a half seconds of work. It wasn’t downloading anything. Our little icon sat next to the clock in the system tray.</p>
+
+        <p>What bothered me most was that I’d already tested this. I’d minimised the window, watched the CPU load drop away and moved on with a clear conscience. Now I had to work out which of the two buttons in the top right corner I’d pressed that day.</p>
+
+        <p>I wrote the <a href="https://elgracia.ru/news/launcher">Elgracia launcher</a> in Rust for Windows. It has a few fairly conspicuous jobs. It can install WoW in an empty folder, pick up an existing installation, update the game and update itself while it’s at it. I also wanted to be able to open it once and forget about it. Judging by the counter, I was the only one who’d forgotten.</p>
+
+        <figure class="eg-photo">
+          <img src="/assets/elgracia/window-1280.webp" srcset="/assets/elgracia/window-640.webp 640w, /assets/elgracia/window-1280.webp 1280w" sizes="(max-width: 860px) 90vw, 780px" width="1280" height="850" loading="lazy" decoding="async" alt="Окно лаунчера Elgracia в Windows">
+          <figcaption>The Windows build used for profiling. The forest in the background moves while the window has focus.</figcaption>
+        </figure>
+
+        <h2>Two ways to put a window away</h2>
+
+        <p>I click the minus sign. The window minimises to the taskbar. Six seconds go by without the counter moving. I bring the window back and click the cross. Our default for that button is to hide the window in the system tray. Suddenly the launcher has almost an entire logical core busy waiting for a chance to draw something.</p>
+
+        <p>The launcher has a custom interface built with egui and OpenGL. There’s quite a bit to see when the window is open. Water ripples in the forest, fireflies drift about and mist creeps along the ground. Every forty seconds the scene changes. Naturally, my first suspects were the fireflies.</p>
+
+        <p>In the old version of eframe, a redraw request put the event loop into <code>ControlFlow::Poll</code> mode. The program kept checking whether it was time to draw yet. Windows had very little reason to respond to a request to repaint an invisible window. You can put an early return on the very first line of your drawing function. The program still has to get as far as that line.</p>
+
+        <p>We tried simply putting the loop to sleep. In a controlled test, eleven out of twelve messages sat unread in the queue. I could see myself quitting the game one day and finding the launcher still waiting for me to quit.</p>
+
+        <p>We upgraded eframe from 0.32.3 to 0.38.1 and moved message handling and the tray menu into a separate stage, <code>App::logic</code>. Now the launcher can take a message saying the patch is ready, update the Play button in the menu beside the clock and skip drawing the main window altogether.</p>
+
+        <figure class="eg-panel eg-tray">
+          <figcaption>One minute in the system tray</figcaption>
+          <div class="eg-metrics" aria-live="polite"><div><span>0.2.30</span><b>50.531 s</b></div><div><span>Candidate</span><b>0.375 s</b></div><div><span>Repeat</span><b>0.344 s</b></div></div>
+          <small>CPU time over 60 seconds on Windows after a self-update. The first six seconds of each run were excluded. Downloads and sharing were disabled, using a local manifest.</small>
+        </figure>
+
+        <p>The first column shows the public release. The other two are separate runs of a candidate build with the same version number, before the final networking changes. Fifty and a half seconds of CPU time in a minute works out at about 84% of one logical core. On a machine with six hardware threads that comes to roughly 14% on the overall CPU graph. Look only at that graph and it’s easy to imagine the program is doing something moderately useful.</p>
+
+        <p>When we repeated the queue test we sent updates on download progress and the state of the game every 800 milliseconds. The draw counter stayed put while the window was hidden. A hundred milliseconds after we sent a message it could still be waiting its turn. All twelve made it through in both runs.</p>
+
+        <h2>How many times a second does a game change size?</h2>
+
+        <p>Now that we had a counter, I opened the installer window. It tells you how much you’ll need to download and how much free space you’ll need on disk. I left it alone. In ten seconds the program drew up exactly the same installation plan 596 times.</p>
+
+        <p>Every one of those calculations involved parsing the list of base client files embedded in the launcher. That’s 342,264 bytes of JSON. I can release another version of the launcher with a different list, but the odds of that particular chunk of data changing between frames in a running program are fairly slim.</p>
+
+        <p>Now Rust parses the list once, on first use, with <code>LazyLock</code>. We recalculate the plan when a new manifest arrives or the player changes what they want to install. Free disk space, on the other hand, can disappear without any help from us. We still check it when you choose a folder, periodically while the window is open and again just before installation. In the same ten-second test we got by with one calculation.</p>
+
+        <p>The fireflies didn’t get off entirely scot-free. I used to prepare all four panoramas up front. Now I keep one in memory, prepare the next one half a second before the transition starts and let go of the old one when it ends. When the player switches to another application the scene stops moving. There’s one quite visible side effect. Leave the forest on your second monitor and start typing on the first, and the water in the forest will freeze even though you can see it perfectly well.</p>
+
+        <h2>All for one line of dialogue</h2>
+
+        <p>One reliable way to get that figure in the installer window wrong is to add up the size of the game and assume that’s roughly how much you’ll have to download. In December we put two installations of the Russian client side by side and compared seventeen MPQ archives. Thirteen had different checksums.</p>
+
+        <p>Think of an MPQ as a big suitcase with a packing list. You can leave every item in it and just pack them in a different order. Compare the suitcases byte for byte and you’ll find two different suitcases. We unpacked the archives, checked the names and computed a SHA-256 hash for each resource. In eight archives the only differences were in the archive metadata. I added those eight specific, verified variants to the list the launcher accepts. For players with that installation we could leave more than ten gigabytes right where they were.</p>
+
+        <p>My favourite was the archive containing the Russian voice tracks. One copy was 269,445,963 bytes long. The other was 269,445,964. I went looking for that byte.</p>
+
+        <p>One of the enemies has a line he delivers as he enters combat. Of all the unpacked files in that archive, only that recording differed. The two archives differed in length by exactly one byte. Subtracting their sizes tells you very little about how many bytes changed inside.</p>
+
+        <p>For the five versions we’d identified I prepared small updates called deltas in advance using <code>fast_rsync</code>. A delta tells the launcher which stretches of the old archive to copy and supplies the missing data. For the voice tracks, 101,312 bytes did the job. Try the calculation below and see how much the player would have to download if the voice archive were missing.</p>
+
+        <figure class="eg-panel eg-repair">
+          <figcaption>How much do I need to download?</figcaption>
+          <div class="eg-key"><span>Download</span><span>Saved</span></div>
+          <div class="eg-archive" data-full="1401729059" data-delta="5085465">
+            <label for="eg-file-en-0">patch-2.MPQ<span>5.1 MB</span></label>
+            <select id="eg-file-en-0" disabled><option>Older copy</option><option>Missing</option><option>Up to date</option></select>
+            <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><rect width="0.3628" height="1"/></svg>
+          </div>
+          <div class="eg-archive" data-full="4004713057" data-delta="87174877">
+            <label for="eg-file-en-1">patch.MPQ<span>87.2 MB</span></label>
+            <select id="eg-file-en-1" disabled><option>Older copy</option><option>Missing</option><option>Up to date</option></select>
+            <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><rect width="2.1768" height="1"/></svg>
+          </div>
+          <div class="eg-archive" data-full="12137897" data-delta="10901083">
+            <label for="eg-file-en-2">base-ruRU.MPQ<span>10.9 MB</span></label>
+            <select id="eg-file-en-2" disabled><option>Older copy</option><option>Missing</option><option>Up to date</option></select>
+            <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><rect width="89.8103" height="1"/></svg>
+          </div>
+          <div class="eg-archive" data-full="269445964" data-delta="101312">
+            <label for="eg-file-en-3">Voice tracks<span>101.3 kB</span></label>
+            <select id="eg-file-en-3" disabled><option>Older copy</option><option>Missing</option><option>Up to date</option></select>
+            <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><rect width="0.0376" height="1"/></svg>
+          </div>
+          <div class="eg-archive" data-full="613794676" data-delta="285071565">
+            <label for="eg-file-en-4">patch-ruRU.MPQ<span>285.1 MB</span></label>
+            <select id="eg-file-en-4" disabled><option>Older copy</option><option>Missing</option><option>Up to date</option></select>
+            <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><rect width="46.4441" height="1"/></svg>
+          </div>
+          <label class="eg-rate" for="eg-rate-en">Speed<b aria-hidden="true">100 Mbps</b></label>
+          <input id="eg-rate-en" type="range" min="5" max="500" step="5" value="100" disabled>
+          <div class="eg-repair-total" aria-live="polite" aria-atomic="true">
+            <span>Your plan</span><b>388.3 MB</b><b>31 s</b>
+            <span>All five</span><b>6.3 GB</b><b>8 min 24 s</b>
+            <strong>You save 5.9 GB (93.8%)</strong>
+          </div>
+          <small>Each bar represents one whole archive. A known older copy needs only a delta. A missing file needs the whole archive. We compare this with downloading all five files from scratch at a constant speed. Estimates exclude cached data, matching blocks, network overhead and time spent rebuilding files.</small>
+        </figure>
+
+        <p>For all five archives the total came to 388,334,302 bytes, down from 6,301,820,653. I took those figures from the sizes of the files we’d prepared. On a particular player’s machine, some of the work might already be done. Before it fetches a delta, the launcher checks how much it would still have to download using ordinary blocks. If that works out cheaper, we can skip the delta.</p>
+
+        <p>A delta repair starts by checking the SHA-256 hash of the original archive. Next we verify the SHA-256 hash of the delta separately. We open both files for reading, write the result to the cache, make sure it fits the allotted space and compute the checksum of the entire new archive. The file the player uses stays in place until we’re sure we’ve got exactly what we came for.</p>
+
+        <h2>The same file in capital letters</h2>
+
+        <p>At one point we had a launcher that could go on installing a patch and checking whether it had installed it for ever. Trying to work out how that was possible, I wrote down two filenames. On the list of leftovers to remove from the base client was <code>patch-ruRU-D.MPQ</code>. On the new list of HD files we needed was <code>patch-ruRU-D.mpq</code>.</p>
+
+        <p>To a program comparing two strings those are different names. In a typical Windows folder I could open the very same file under either name. The installer and the clean-up routine had received exactly opposite instructions about one archive.</p>
+
+        <p>In version 0.2.28 we made those path comparisons case-insensitive. A file in the current signed release takes precedence over the removal list. I also changed what happens if the plan still shows changes after installation. The launcher now stops and tells you exactly which files it couldn’t reconcile. I could have done with that clue at the start of this story.</p>
+
+        <h2>What if I switch the computer off right here?</h2>
+
+        <p>Someone who trusts me with their game folder may have their own patches, graphics settings and a favourite server. When they click the button to switch back, I want them to get their own client back, quirks and all. So the first time we switch, we save the original files we’re about to replace. From then on the two versions of the game each have settings that can change, while the initial snapshot stays separate.</p>
+
+        <p>One of my favourite tests is quite crude. I use one temporary folder to stand in for two versions of the game in turn. I write the word <code>standard</code> into the settings file for the first one and <code>elgracia</code> for the second. I ask the launcher to restore the standard version. Right where it’s going to create a temporary file to replace the executable, I’ve already made a directory with the same name.</p>
+
+        <p>By the time the operation fails, the settings are back in place. The executable is still the old one. On a second attempt it would be very easy to begin by saving the ‘current Elgracia settings’. We’ve just put the standard game’s settings in that spot ourselves.</p>
+
+        <p>Now, before moving the first file, we record on disk that we’re putting away the outgoing version. Once that’s done, before copying anything back, we record that we’ve started restoring the chosen version. If the launcher finds that second marker on startup, it knows it’s already finished saving. In the test I remove the directory, read the state back from disk and switch back and forth. Each settings file should still contain its own word.</p>
+
+        <h2>The last megabyte</h2>
+
+        <p>For each Elgracia patch we have a signed list of files with their sizes and checksums. The launcher has the public key for verifying the Ed25519 signature built in. I can check who issued the list and then use it to verify the data from any of the sources we allow for that file. Executables and DLLs come solely from our own update server over HTTPS. Players can share game archives with one another over the built-in BitTorrent client.</p>
+
+        <p>We check a regular patch in blocks of four mebibytes. We look for matching pieces in the installed game and in any interrupted download. One of the December releases included an archive of 605,089,137 bytes. Imagine you’re missing only the last block. For those last 1,109,361 bytes I’d prefer to make a single HTTP request.</p>
+
+        <p>The <code>Range</code> header specifies exactly where to start reading and where to stop. The server sometimes has ideas of its own. It can politely tell you everything is fine and send the archive from the very first byte. When resuming a download, we check the boundaries of the range we got back, its length and its hash. If no new data comes in from peers for more than twelve seconds, we check what they’ve managed to write before falling back to HTTP. The last piece may have reached disk before the message telling us about it.</p>
+
+        <p>While the game is running I pause uploads. Downloads can carry on. The files wait in the cache, and only once we’ve downloaded and verified everything does it make sense to ask the player to close WoW. Just before replacing the files we check again in case they’ve already fired the game back up.</p>
+
+        <h2>Who gets the keyboard now?</h2>
+
+        <p>That leaves the launcher itself to update. A copy of the old program waits for the main process to exit, replaces the executable and starts the new version. Along with the job it inherits one of four window states. The window could have been active, in the background, minimised to the taskbar or hidden in the system tray.</p>
+
+        <p>Suppose the window was active at the start of the update. During the restart I switched to a messaging app and started replying to a friend. Which program gets the second half of my sentence?</p>
+
+        <p>Just before handing over, we ask Windows for the time of the last input. The program has no need to know which keys I pressed. If the timestamp has changed by the time the new version starts and there’s already a window in the foreground, the launcher stays in the background.</p>
+
+        <p>On 26 December we left a separate copy of 0.2.30 in the system tray and let it download the public release of 0.2.31 on its own. The restart took 14.6 seconds. We watched the window for another 34 seconds. It never came to the front or took focus.</p>
+
+        <p>You’d think you could click Play now and forget all about the launcher. But when a character freezes in the middle of a field and I’m the one who wrote the program that moves several gigabytes in the background, the first thing I want to know is what’s happening on the network that very minute.</p>
+
+        <h2>Three ways into one world</h2>
+
+        <p>In late December I was investigating intermittent freezes. Our realm list has entries for Russia, Russia 2 and Germany. You can log in through one, switch to another and find all your characters there. The client gives you separate entries in a familiar menu. In the core they all lead to the same world.</p>
+
+        <p>Each Russian entry point has its own reverse SSH tunnels behind HAProxy. The primary tunnel runs over IPv6 and the backup over IPv4. A direct TCP connection worked well for the German leg. All the player needs is IPv4. A routine port check tells you very little here. A tunnel can accept a connection and never get a reply from the game. So the proxy waits for the opening bytes of the world server’s greeting.</p>
+
+        <figure class="eg-panel eg-route">
+          <figcaption>Time to the first world response</figcaption>
+          <div class="eg-line"><span>Russia</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="41" height="6"/></svg><b>57.5</b></div><div class="eg-line"><span>Russia 2</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="41.3" height="6"/></svg><b>57.8</b></div><div class="eg-line"><span>Germany</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="93.7" height="6"/></svg><b>131.2</b></div>
+          <details><summary>What happens if the primary tunnel fails?</summary>
+            <p>The primary path on each Russian route is normally checked every five seconds. A failed check triggers a retry after one second. A second failure switches new connections to the backup. Detection takes roughly one to six seconds for immediate failures and longer for timeouts. Two successful checks restore the primary path. Existing connections cannot migrate. Anyone disconnected has to log back in.</p>
+          </details>
+          <small>Median milliseconds from starting TCP to receiving the world greeting. One vantage point, December 2026. In-game latency is a separate measurement.</small>
+        </figure>
+
+        <p>An old habit from my days on call came in handy here. When you measure routes, alternate between them. Spend ten minutes on one and the next ten on another and you might give the German connection credit for a background download finishing.</p>
+
+        <p>I made 180 attempts per route over a wired connection. In the first 120, each Russian entry point timed out once. Several spikes of over a second hit all three routes at the same time. Meanwhile, the retransmission counters on the game’s SSH connections hadn’t budged. In the next round I added a measurement to my home gateway and took a look at the outgoing traffic on my computer.</p>
+
+        <p>The spikes coincided with heavy uploads. When the upload rate was below 10 Mbit/s, all 114 test connections went through. I never pinned down exactly where the queue was building up that day. But now whenever someone says ‘Germany’s lagging for me’, I know which graph I’d like to see alongside the server’s.</p>
+      </div>
+    </article>
+    <section class="eg-more">
+      <h2><span class="lang lang-ru">Ещё об Эльграции</span><span class="lang lang-en">More on Elgracia</span></h2>
+      <a class="lang lang-ru" href="/articles/elgracia/">Куда делись 680 здоровья в Оружейной Elgracia? <span aria-hidden="true">→</span></a>
+      <a class="lang lang-en" href="/en/articles/elgracia/">Where did 680 health go in the Elgracia Armory? <span aria-hidden="true">→</span></a>
+      <a class="lang lang-ru" href="/articles/elgracia-bots/">Почему маг в Elgracia передумал за 34 миллисекунды? <span aria-hidden="true">→</span></a>
+      <a class="lang lang-en" href="/en/articles/elgracia-bots/">Why an Elgracia mage changed his mind in 34 milliseconds <span aria-hidden="true">→</span></a>
+      <a class="lang lang-ru" href="/articles/elgracia-maps/">Почему в Изумрудном Сне трава росла по линейке? <span aria-hidden="true">→</span></a>
+      <a class="lang lang-en" href="/en/articles/elgracia-maps/">Why grass grew in a straight line in the Emerald Dream <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand lang lang-ru" href="/"><span class="brand-mark">H</span><span>HA<span class="brand-e">E</span>NIKEN<span class="brand-dot">.</span></span></a>
+    <a class="brand lang lang-en" href="/en/"><span class="brand-mark">H</span><span>HA<span class="brand-e">E</span>NIKEN<span class="brand-dot">.</span></span></a>
+    <p>© <span data-year>2026</span> Sergey Haeniken</p>
+    <p><span class="lang lang-ru">Санкт-Петербург</span><span class="lang lang-en">Saint Petersburg</span></p>
+  </footer>
+  <button class="return-to-top" type="button" data-return-to-top data-label-ru="Наверх" data-label-en="Back to top" aria-label="Наверх">
+    <span class="energia-buran" aria-hidden="true">
+      <i class="energia-core"><b class="energia-band"></b><b class="energia-mark">ЭНЕРГИЯ</b></i>
+      <i class="energia-booster energia-booster-back-left"></i><i class="energia-booster energia-booster-back-right"></i>
+      <i class="energia-booster energia-booster-left"></i><i class="energia-booster energia-booster-right"></i>
+      <i class="energia-nozzles"></i><i class="buran-orbiter"><b class="buran-tile-line"></b><b class="buran-mark">Б</b><b class="buran-tail"></b></i>
+      <i class="energia-exhaust-glow"></i><i class="energia-plume energia-plume-outer"></i><i class="energia-plume energia-plume-core"></i>
+    </span>
+  </button>
+  <script src="/script.min.js?v=20260803a" defer></script>
+  <script src="/articles/elgracia/series.min.js?v=20261229b" defer></script>
+  <script src="/telemetry.min.js?v=20260803b" defer></script>
+</body>
+</html>

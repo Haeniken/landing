@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07111f">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="description" content="Четыре сумки, три входа в один мир и лаунчер, который не спал. Как мы связали персонажа в WoW с Оружейной, реплеями и Кузницей Elgracia.">
+  <meta name="description" content="В игре у персонажа на 680 здоровья больше, чем на сайте. Как устроены Оружейная и повторы боёв в Elgracia и откуда у воина скорость 350 ярдов в секунду.">
   <meta name="author" content="Sergey Haeniken">
   <link rel="canonical" href="https://haeniken.com/articles/elgracia/">
   <link rel="alternate" hreflang="ru" href="https://haeniken.com/articles/elgracia/">
   <link rel="alternate" hreflang="en" href="https://haeniken.com/en/articles/elgracia/">
   <link rel="alternate" hreflang="x-default" href="https://haeniken.com/articles/elgracia/">
   <meta property="og:title" content="Куда делись 680 здоровья в Оружейной Elgracia?">
-  <meta property="og:description" content="Четыре сумки, три входа в один мир и лаунчер, который не спал. Как мы связали персонажа в WoW с Оружейной, реплеями и Кузницей Elgracia.">
+  <meta property="og:description" content="В игре у персонажа на 680 здоровья больше, чем на сайте. Как устроены Оружейная и повторы боёв в Elgracia и откуда у воина скорость 350 ярдов в секунду.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://haeniken.com/articles/elgracia/">
   <meta property="og:site_name" content="Sergey Haeniken">
@@ -25,31 +25,31 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Ночной Астранаар в Elgracia">
   <meta property="article:published_time" content="2026-12-29T11:21:00+03:00">
-  <meta property="article:modified_time" content="2026-12-29T11:21:00+03:00">
+  <meta property="article:modified_time" content="2026-12-29T12:09:00+03:00">
   <meta property="article:author" content="https://haeniken.com/">
   <meta property="article:section" content="Разработка игровых сервисов">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Куда делись 680 здоровья в Оружейной Elgracia?">
-  <meta name="twitter:description" content="Четыре сумки, три входа в один мир и лаунчер, который не спал. Как мы связали персонажа в WoW с Оружейной, реплеями и Кузницей Elgracia.">
+  <meta name="twitter:description" content="В игре у персонажа на 680 здоровья больше, чем на сайте. Как устроены Оружейная и повторы боёв в Elgracia и откуда у воина скорость 350 ярдов в секунду.">
   <meta name="twitter:image" content="https://haeniken.com/assets/social/elgracia-preview.jpg">
   <meta name="twitter:image:alt" content="Ночной Астранаар в Elgracia">
   <title>Куда делись 680 здоровья в Оружейной Elgracia? — Sergey Haeniken</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/articles.min.css?v=20261229a">
-  <link rel="stylesheet" href="/articles/elgracia/series.min.css?v=20261229a">
+  <link rel="stylesheet" href="/articles/elgracia/series.min.css?v=20261229b">
   <noscript><link rel="stylesheet" href="/rocket.min.css?v=20260728d"></noscript>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "Куда делись 680 здоровья в Оружейной Elgracia?",
-    "description": "Четыре сумки, три входа в один мир и лаунчер, который не спал. Как мы связали персонажа в WoW с Оружейной, реплеями и Кузницей Elgracia.",
+    "description": "В игре у персонажа на 680 здоровья больше, чем на сайте. Как устроены Оружейная и повторы боёв в Elgracia и откуда у воина скорость 350 ярдов в секунду.",
     "inLanguage": "ru",
     "datePublished": "2026-12-29T11:21:00+03:00",
-    "dateModified": "2026-12-29T11:21:00+03:00",
+    "dateModified": "2026-12-29T12:09:00+03:00",
     "mainEntityOfPage": "https://haeniken.com/articles/elgracia/",
     "image": "https://haeniken.com/assets/social/elgracia-preview.jpg",
-    "keywords": ["Elgracia", "WoW", "Rust", "Armory", "HAProxy", "Redis", "C++", "Forge"],
+    "keywords": ["Elgracia", "WoW", "Armory", "Redis", "C++", "Forge", "PHP", "Go"],
     "articleSection": "Разработка игровых сервисов",
     "author": {
       "@type": "Person",
@@ -89,10 +89,10 @@
     <header class="article-hero">
       <img class="eg-cover" src="/assets/elgracia/camp-1280.webp" srcset="/assets/elgracia/camp-640.webp 640w, /assets/elgracia/camp-1280.webp 1280w" sizes="(max-width: 650px) 100vw, 70vw" width="1280" height="720" fetchpriority="high" alt="">
       <div class="article-hero-inner">
-        <p class="eyebrow reveal"><span class="status-light"></span>Elgracia · <span class="lang lang-ru">Разработка игровых сервисов</span><span class="lang lang-en">Game services</span></p>
+        <p class="eyebrow reveal"><span class="status-light"></span>Elgracia · <span class="lang lang-ru">Архитектор и разработчик сервисов</span><span class="lang lang-en">Systems architect and backend engineer</span></p>
         <h1 class="reveal"><span class="lang lang-ru">Куда делись<br><em>680 здоровья?</em></span><span class="lang lang-en">Where did those<br><em>680 points go?</em></span></h1>
-        <p class="article-deck reveal"><span class="lang lang-ru">Четыре сумки, три входа в один мир и лаунчер, который не спал. Как мы связали персонажа в WoW с Оружейной, реплеями и Кузницей Elgracia.</span><span class="lang lang-en">Four bags, three routes to one realm and a launcher that never slept. How we connected a WoW character to the Elgracia Armory, battleground replays and Forge.</span></p>
-        <div class="article-meta reveal"><span>Sergey Haeniken</span><span>Rust · C++ · PHP · Go · Redis · HAProxy</span></div>
+        <p class="article-deck reveal"><span class="lang lang-ru">В игре у персонажа на 680 здоровья больше, чем на сайте. Как устроены Оружейная и повторы боёв в Elgracia и откуда у воина скорость 350 ярдов в секунду.</span><span class="lang lang-en">A character has 680 more health in the game than on the website. Inside the Elgracia Armory and a battleground replay where a warrior covers 350 yards in a second.</span></p>
+        <div class="article-meta reveal"><span>Sergey Haeniken</span><span>C++ · PHP · Go · Redis · MySQL</span></div>
       </div>
     </header>
 
@@ -106,17 +106,11 @@
 
         <h2>Четыре одинаковых предмета</h2>
 
-        <p>Сумки. Мы сделали улучшенные сумки, каждая даёт по 17 выносливости. Я настолько привык считать их местом для вещей, что в списке экипировки они оказались довольно неожиданной находкой.</p>
-
-        <figure class="eg-panel eg-bags">
-          <figcaption>Примерка в Оружейной</figcaption>
-          <div class="eg-icons"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 18V9h18v9M9 15h42l4 15v20l-5 5H10l-5-5V30Z M6 27l16 7m16 0 16-7M24 28h12v12H24Z"/></svg><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 18V9h18v9M9 15h42l4 15v20l-5 5H10l-5-5V30Z M6 27l16 7m16 0 16-7M24 28h12v12H24Z"/></svg><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 18V9h18v9M9 15h42l4 15v20l-5 5H10l-5-5V30Z M6 27l16 7m16 0 16-7M24 28h12v12H24Z"/></svg><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 18V9h18v9M9 15h42l4 15v20l-5 5H10l-5-5V30Z M6 27l16 7m16 0 16-7M24 28h12v12H24Z"/></svg></div><label>Сколько сумок учесть<input type="range" min="0" max="4" value="0"></label><div class="eg-metrics" aria-live="polite"><div><span>Выносливость</span><b>1719</b></div><div><span>Здоровье</span><b>23973</b></div><div><span>Не хватает</span><b>680</b></div></div>
-          <small>Сдвигайте ползунок. Каждая сумка в этом примере даёт 17 выносливости и 170 здоровья. В игре было 24 653 здоровья.</small>
-        </figure>
+        <p>Сумки. Одна из наших улучшенных сумок даёт 17 выносливости. Четыре дают ровно 68, а у моего персонажа это ещё 680 здоровья. Я успел проверить даже камни в экипировке, прежде чем вспомнил про четыре ячейки внизу экрана.</p>
 
         <p>Эльграция появилась в 2011 году. В прошлый раз я занимался ею с 2014-го до конца 2019-го. В профиле на этом сайте от тех лет остались несколько строк про Linux, базы данных и разбор аварийных дампов. А я, пожалуй, лучше всего помню, как быстро приходилось разбираться в C++, когда сервер падал и люди ждали, пока он поднимется.</p>
 
-        <p>Сейчас мы <a href="https://elgracia.ru/about">возвращаемся к Эльграции</a>. Пока идёт тестирование, у меня есть довольно редкая возможность побыть по очереди автором изменения, первым недовольным игроком и человеком, которому потом с этим жить на сервере. За ноябрь и декабрь я успел побывать во всех трёх ролях даже из-за сумок.</p>
+        <p>Сейчас мы <a href="https://elgracia.ru/about">возвращаемся к Эльграции</a>. Пока идёт тестирование, я часто сам оказываюсь первым игроком, которому что-то не нравится. В случае с сумками мне оставалось ещё уговорить разработчика разобраться. С этим повезло. Мы с ним сидели в одном кресле.</p>
 
         <h2>Сколько раз приходится одевать одного персонажа</h2>
 
@@ -126,19 +120,19 @@
 
         <p>Поэтому при сохранении персонажа ядро записывает и то, что в итоге видно. В браузере я собираю модель из общих частей по этому списку. В подсказке у предмета остаются его настоящие свойства, с камнями и чарами. В тесте на те самые четыре сумки есть отдельная проверка, что после их удаления средний уровень вещей остался прежним.</p>
 
-        <p>С характеристиками пришлось зайти дальше. Посчитать их на PHP по списку вещей заманчиво, пока не доберёшься до пассивных способностей и порядка применения бонусов. Я вынес расчёт в отдельный процесс на C++ с игровой логикой ядра. Он получает подготовленные данные персонажа и может отработать без подключения к миру, сети и базе. Для сравнения зафиксировал условия. Персонаж здоров, вне боя, в обычном облике, без временных усилений. Сравнивать страницу с друидом, который только что превратился в медведя, по-прежнему занятие неблагодарное.</p>
+        <p>Характеристики тоже хотелось один раз посчитать прямо на сайте. Пройтись на PHP по списку вещей, сложить бонусы. Звучит заманчиво, пока не доберёшься до пассивных способностей и порядка применения бонусов. Я вынес расчёт в отдельный процесс на C++ с игровой логикой ядра. Он получает подготовленные данные персонажа и может отработать без подключения к миру, сети и базе. Для сравнения зафиксировал условия. Персонаж здоров, вне боя, в обычном облике, без временных усилений. Сравнивать страницу с друидом, который только что превратился в медведя, по-прежнему занятие неблагодарное.</p>
 
         <p>У этого решения есть цена. При изменении игровых правил приходится пересматривать и версию расчётчика. Зато я могу дать двум сборкам одного и того же персонажа и положить результаты рядом. С живым игроком такой эксперимент проделать гораздо сложнее. Он уже успел переодеться и улетел по своим делам.</p>
 
         <h2>Чья это вещь</h2>
 
-        <p>Есть и обратная задача. На <a href="https://elgracia.ru/start">странице начала игры</a> можно посмотреть, как устроен выбор специализации. На восьмидесятом уровне игрок выбирает ветку и, скажем, PvP. Сервер расставляет таланты, устанавливает символы и выдаёт комплект. Десять классов, по три ветки, два режима. Шестьдесят вариантов мы прогнали через Lua из собранного клиентского архива.</p>
+        <p>А вот как вещи попадают на персонажа. На <a href="https://elgracia.ru/start">странице начала игры</a> можно посмотреть, как устроен выбор специализации. На восьмидесятом уровне игрок выбирает ветку и, скажем, PvP. Сервер расставляет таланты, устанавливает символы и выдаёт комплект. Десять классов, по три ветки, два режима. Шестьдесят вариантов мы прогнали через Lua из собранного клиентского архива.</p>
 
         <p>Трудное место в этой кнопке начинается со второго нажатия. Допустим, у меня уже есть два одинаковых кинжала. Один я получил от сервера, другой добыл сам. В первый я успел поставить дорогой камень. Какой из них можно взять для следующего комплекта? А если персонажу нужны оба?</p>
 
         <p>Модуль запоминает выданный экземпляр по его уникальному номеру. Если вещь лежит в сумке, используем её снова, вместе с моими изменениями. Если я положил её в банк, придётся забрать. Когда для старого снаряжения не хватает места, часть вещей приходит по игровой почте. Запись о выдаче, смена вещей, письма, таланты и символы попадают в одну транзакцию. Иначе после неудачного сохранения пришлось бы выяснять, какая половина переодевания пережила перезапуск.</p>
 
-        <p>Когда я в декабре попробовал собрать всё, из чего состоит Эльграция, у меня получилось 20 репозиториев. В четырнадцати живут отдельные модули. В остальных шести — ядро, лаунчер, основной сайт, Кузница и два аддона. Часть модулей мы дорабатываем на базе открытых проектов. Некоторые изменения живут прямо в дереве ядра. Граница между ними становится особенно хорошо видна, когда ради одной кнопки в клиенте нужно гарантировать сохранность вещей на сервере.</p>
+        <p>В декабре я пересчитал наши проекты в Git. Получилось 20 репозиториев. В четырнадцати живут отдельные модули. В остальных шести — ядро, лаунчер, основной сайт, Кузница и два аддона. Часть модулей мы дорабатываем на базе открытых проектов. Некоторые изменения живут прямо в дереве ядра. У одной кнопки выбора комплекта, например, есть своя история и в клиенте, и в модуле, и в коде сохранения персонажа.</p>
 
         <p>Утром 29 декабря я заглянул в <a href="https://elgracia.ru/about#core-history-title">историю ElgraciaCore</a>. На тот момент в ней было 363 коммита нашей команды. Мы затронули 2 783 файла, добавили 2 236 752 строки и удалили 138 790. К одним и тем же файлам возвращались по нескольку раз. Вместе с повторами получилось 4 841 изменение файлов.</p>
 
@@ -156,58 +150,68 @@
 
         <p>С <a href="https://elgracia.ru/statistics/battlegrounds">повторами полей боя</a> я поначалу сделал очень удобную для себя вещь. Вывел на карту все маршруты за матч. Сразу видно, где застревают боты, по какой дороге чаще идут к флагу, где собирается толпа. Потом попробовал посмотреть начало боя глазами игрока. Уже на старте было видно, куда побежит противник.</p>
 
-        <p>Для разбора матча целиком у меня осталась тепловая карта. У выбранного персонажа теперь тянется короткий след за последние тридцать секунд. В месте гибели линия обрывается. Пропущен кадр или две соседние позиции отстоят друг от друга хотя бы на 45 ярдов в трёхмерном пространстве — тоже обрыв. Иначе после воскрешения мы очень убедительно рисуем пробежку через гору на кладбище.</p>
+        <p>Для просмотра всего матча я оставил тепловую карту. А за выбранным персонажем потянулся след длиной в тридцать секунд. На этом можно было бы закончить, если бы один из воинов не научился преодолевать 350 ярдов за секунду.</p>
+
+        <p>Я сохранил здесь бой в Низине Арати за 28 декабря. Шкала начинается с первого записанного кадра. Нажмите «У лесопилки» и пустите запись. Воин теряет здоровье и погибает на отметке 02:24. Ещё шесть секунд он лежит на том же месте. На следующем кадре оказывается возле Конюшни. А здоровье у него всё ещё на нуле.</p>
+
+        <figure class="eg-panel eg-replay" id="replay-ru">
+          <figcaption>350 ярдов за секунду</figcaption>
+          <div class="eg-score"><span>Альянс <b>0</b></span><span>Орда <b>0</b></span></div>
+          <div class="eg-field">
+            <svg viewBox="0 0 640 720" aria-hidden="true">
+              <defs>
+                <pattern id="grid-ru" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#264052" stroke-width="1.5"/></pattern>
+                <radialGradient id="glow-ru"><stop offset="0" stop-color="#214554"/><stop offset="1" stop-color="#0b1c2b"/></radialGradient>
+              </defs>
+              <rect width="640" height="720" fill="url(#glow-ru)"/>
+              <rect width="640" height="720" fill="url(#grid-ru)"/>
+              <g class="eg-bases"><g transform="translate(120 213)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Конюшня</text></g><g transform="translate(273 403)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Кузница</text></g><g transform="translate(446 574)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Ферма</text></g><g transform="translate(171 524)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Лесопилка</text></g><g transform="translate(472 233)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Шахта</text></g></g>
+              <g class="eg-units"></g>
+              <path class="eg-track"/>
+              <path class="eg-jump"/>
+              <g class="eg-focus" visibility="hidden"><circle r="20"/><circle r="7"/></g>
+            </svg>
+            <div class="eg-console">
+              <div class="eg-clock"><b>02:30</b><span> / 21:25</span></div>
+              <label>Время боя<input type="range" min="0" max="1285" value="150" disabled></label>
+              <div class="eg-transport">
+                <button type="button" disabled>−1 с</button><button type="button" disabled>Пуск</button><button type="button" disabled>+1 с</button>
+              </div>
+              <label>За кем следить<select disabled><option>Воин · Альянс 01</option></select></label>
+              <label><input type="checkbox" checked disabled> Соединять все точки</label>
+              <div class="eg-readings"><span>Здоровье <b>0%</b></span><span>За секунду <b>350.1</b></span></div>
+              <div class="eg-verdict" role="status">Загружаю запись…</div>
+            </div>
+          </div>
+          <div class="eg-scenes">
+            <button type="button" disabled>02:14 · У лесопилки</button>
+            <button type="button" disabled>02:24 · Гибель</button>
+            <button type="button" disabled>02:30 · Скачок</button>
+            <button type="button" disabled>03:01 · Воскрешение</button>
+          </div>
+          <small>Низина Арати, 28 декабря 2026 года. Полная запись позиций, здоровья и счёта за 21 минуту 25 секунд. Один квадрат сетки равен 40 ярдам. Круги обозначают Альянс, ромбы — Орду. Белое кольцо отмечает выбранного участника. Имена заменены номерами. Кнопки эпизодов возвращают к воину.</small>
+          <noscript>Для управления повтором включите JavaScript. Ключевые события описаны в тексте.</noscript>
+        </figure>
+
+        <p>На отметке 02:30 снимите галочку «Соединять все точки». Пунктир исчезнет, а след воина у лесопилки ещё некоторое время будет виден. В 03:01 он воскресает уже на кладбище. С линии на карте можно было заключить, что он добежал туда сам. В записи есть только две позиции мёртвого персонажа.</p>
+
+        <p>Здесь здорово помогает третья координата. Лесопилка стоит на высоте, кладбище у Конюшни гораздо ниже. Между этими кадрами высота изменилась на 68 ярдов. Если смотреть строго сверху, такой перепад легко пропустить. В плеере на сайте я соединяю соседние точки, только когда персонаж жив на обоих кадрах и в трёхмерном пространстве между ними меньше 45 ярдов. Нет одного из кадров, нет и линии.</p>
+
+        <p>А как рисовать движение между секундами? В начале секунды браузер один раз вычисляет отрезки для участников. Дальше с каждым кадром он сдвигает отметки вдоль них и понемногу укорачивает старый конец следа. Если с начала секунды прошла четверть, на другом конце линии нужно убрать ту же четверть. Иначе при плавном движении за спиной у персонажа раз в секунду отваливается кусок дороги. В примере выше я оставил шаг в одну секунду, чтобы можно было рассмотреть исходные точки.</p>
 
         <p>Мой любимый способ смотреть такой бой — начать с конца чьей-нибудь полоски здоровья. Нажатие на эпизод гибели возвращает на десять секунд назад. Видно, когда пошёл урон, сколько пришло лечения. За две секунды до гибели можно посмотреть, сколько противников выбрали персонажа целью и далеко ли ближайший живой лекарь. Теперь хочется спросить, почему тот не лечил. И вот здесь хорошо бы развернуть камеру. Между ними могла стоять стена.</p>
 
-        <h2>Три входа в один мир</h2>
-
-        <p>У игрока, который замер посреди поля, может быть и вполне земная проблема. В конце декабря я разбирался с подвисаниями. В списке миров у нас есть «Россия», «Россия-2» и «Германия». Можно войти через один узел, выбрать другой и найти там всех своих персонажей. Для клиента это разные строчки в знакомом меню. В ядре они ведут в один мир.</p>
-
-        <p>На двух российских входах за HAProxy работают отдельные обратные SSH-туннели. Основной идёт по IPv6, резервный по IPv4. На немецком участке подошло прямое TCP-соединение. Игроку для этого достаточно IPv4. Обычная проверка доступности порта здесь мало что говорит. Туннель может принять соединение и не дождаться ответа от игры. Поэтому прокси ждёт начало приветствия игрового мира.</p>
-
-        <figure class="eg-panel eg-route">
-          <figcaption>До первого ответа мира</figcaption>
-          <div class="eg-line"><span>Россия</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="41" height="6"/></svg><b>57,5</b></div><div class="eg-line"><span>Россия-2</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="41.3" height="6"/></svg><b>57,8</b></div><div class="eg-line"><span>Германия</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="93.7" height="6"/></svg><b>131,2</b></div>
-          <details><summary>Что произойдёт при отказе основного туннеля?</summary>
-            <p>На российских входах штатный интервал проверки основного пути составляет пять секунд. После первого отказа повторяем проверку через секунду. Второй отказ переводит новые соединения на резерв. При немедленных отказах обнаружение занимает примерно от одной до шести секунд, при ожидании ответа дольше. Для возврата нужны две удачные проверки. Уже открытое соединение перенести нельзя, при обрыве игрок заходит заново.</p>
-          </details>
-          <small>Медиана в миллисекундах от начала TCP-подключения до приветствия мира. Одна точка наблюдения, декабрь 2026 года. Игровой пинг измеряется иначе.</small>
-        </figure>
-
-        <p>Тут пригодилась старая привычка со времён дежурств. Когда замеряешь маршруты, чередуй их. Если потратить первые десять минут на один, а следующие десять на другой, можно принять закончившуюся фоновую загрузку за преимущество немецкой связи.</p>
-
-        <p>Я сделал по 180 попыток на маршрут через проводное подключение. В первых 120 на каждом российском входе случилось по одному тайм-ауту. Несколько скачков за секунду совпали на всех трёх направлениях. При этом на игровых SSH-соединениях счётчики повторных передач не выросли. В следующей серии я добавил замер до домашнего шлюза и посмотрел на исходящий трафик своего компьютера.</p>
-
-        <p>Всплески совпали с активной отдачей. Когда она была ниже 10 Мбит/с, прошли все 114 контрольных подключений. Точного места, где вставала очередь, я тогда не установил. Зато теперь, увидев в обсуждении фразу «у меня лагает Германия», я знаю, какой график хочу видеть рядом с графиком сервера.</p>
-
-        <h2>Что делает лаунчер, пока его никто не видит</h2>
-
-        <p>На том же компьютере живёт ещё одна наша программа. Лаунчер я написал на Rust. Одна из самых приятных цифр за декабрь получилась при сравнении двух установок клиента. У тринадцати архивов MPQ различались контрольные суммы. Мы распаковали их и сравнили содержимое. У восьми различия свелись к служебным записям. Занесли в список допустимых ровно эти проверенные варианты. Минус десять с лишним гигабайт повторного скачивания.</p>
-
-        <p>В одном из оставшихся архивов отличалась одна реплика, которую произносит противник, когда вступает в бой. Ради неё хватило 101 312 байт докачки. На все пять архивов вышло 388 МБ вместо 6,3 ГБ. Лаунчер проверяет исходный файл, отдельно полученную разницу и полный собранный архив. Действующий файл заменяется последним.</p>
-
-        <p>А потом я посмотрел, сколько процессорного времени занимает лаунчер, когда вообще ничего не качает.</p>
-
-        <figure class="eg-panel eg-tray">
-          <figcaption>Минута в трее</figcaption>
-          <div class="eg-metrics" aria-live="polite"><div><span>0.2.30</span><b>50,531 с</b></div><div><span>Кандидат</span><b>0,375 с</b></div><div><span>Повтор</span><b>0,344 с</b></div></div>
-          <small>Процессорное время за 60 секунд в Windows после самообновления. В каждом прогоне пропущены первые шесть секунд. Загрузки и раздача выключены, манифест локальный.</small>
-        </figure>
-
-        <p>Долгое время эту ошибку можно было пропускать, честно проверяя свёрнутое окно. При сворачивании на панель задач счётчик стоял. При скрытии в трей цикл обработки событий продолжал опрашивать систему в ожидании перерисовки. У Windows не было особых причин перерисовывать невидимое окно.</p>
-
-        <p>Попробовали просто ждать. В контрольном опыте в очереди остались непрочитанными одиннадцать сообщений из двенадцати. Очень экономная программа, с которой почти невозможно связаться. В итоге обработку сообщений и меню трея перенесли в отдельный этап <code>App::logic</code>. Рисование теперь спокойно можно пропустить. Заодно обнаружилось, что открытое окно установки за десять секунд 596 раз строило один и тот же план файлов. После привязки к изменению состава файлов и манифеста хватило одного раза.</p>
-
-        <p>В отдельном испытании выпущенная версия сама обновилась из трея до 0.2.31 за 14,6 секунды. Окно так и не появилось поверх остальных. Для <a href="https://elgracia.ru/news/launcher">лаунчера</a> это, пожалуй, и есть хороший финал рабочего дня.</p>
-
-        <h2>Что остаётся после исправления</h2>
+        <h2>Одно обращение на восемь запросов</h2>
 
         <p>Если игрок пишет в <a href="https://forge.elgracia.ru/bugs">Кузницу</a> про недостающее здоровье, я хочу сохранить исходные слова игрока. Особенно если человек указал две цифры и приложил снимок. Стоит переписать заголовок под первую догадку разработчика, и через неделю все будут уверены, что с самого начала речь шла о сумках.</p>
 
-        <p>В нашем трекере задач есть отдельный датированный ответ игроку и внутренний комментарий с результатом проверки и всеми связанными изменениями. Открытые задачи из <a href="https://forge.elgracia.ru/roadmap">дорожной карты</a> попадают на основной сайт. При работе с нейросетью я попросил закрепить в процедуре закрытия задачи одну мелочь. Если исправление разошлось по нескольким проектам, ссылки нужно оставить на каждую часть. Через месяц мне пригодится и тот тест, который запрещает рисовать сумку на персонаже.</p>
+        <p>Для этого у нас есть свой трекер задач. Написан на Go, хранит обращения в MySQL. Игроку я могу отдельно ответить, что случилось с его персонажем. Для команды оставить комментарий с результатом проверки. Публичные планы из <a href="https://forge.elgracia.ru/roadmap">Кузницы</a> попадают на основной сайт.</p>
 
-        <p>С лекарем из реплея всё оказалось сложнее. Я мог поставить бой на паузу, открыть код и узнать, кого он собирался лечить. Между этим решением и прибавкой на полоске здоровья успевало произойти столько всего, что в итоге мы завели отдельную историю исследований. Началась она с мага, которому до конца заклинания оставалась чуть больше половины секунды.</p>
+        <p>Когда я подключил к Кузнице ИИ-помощника, возник довольно прозаический вопрос. Он отправил задачу, связь оборвалась, ответа нет. Заводить ещё одну? А вдруг первая уже записалась?</p>
+
+        <p>В тесте мы отправляем восемь одинаковых запросов одновременно. У каждого один и тот же заранее выбранный номер операции. Первый занимает его в базе. Остальные ждут, пока закончится транзакция, и получают ссылку на ту же задачу. Если под тем же номером пришёл уже другой текст, возвращаем ошибку. Иначе можно было бы написать про лекаря из реплея и получить в ответ «мы уже занимаемся вашими сумками».</p>
+
+        <p>С сумками мне повезло. Я точно знал, сколько здоровья должно быть у моего персонажа. С тем лекарем всё сложнее. Я вижу, когда он выбрал цель, и могу открыть код, который принял решение. Дойдёт ли лечение до союзника? Мы с удивлением обнаружили, сколько всего успевает случиться за <a href="/articles/elgracia-bots/">34 миллисекунды</a>.</p>
       </div>
       <div class="article-language lang lang-en" lang="en">
         <p class="article-lead">On the website my character had 23,973 health. I opened the character sheet in the game and saw 24,653. I could, of course, have closed it again. A gap of 680 points is hardly worth worrying about on a well-equipped level 80 character. What bothered me was how neatly it divided by ten.</p>
@@ -218,17 +222,11 @@
 
         <h2>Four of a kind</h2>
 
-        <p>Bags. We’d made some upgraded bags, each worth 17 Stamina. I was so used to thinking of bags as somewhere to put gear that it came as a bit of a surprise to find them on the equipment list.</p>
-
-        <figure class="eg-panel eg-bags">
-          <figcaption>Try the bags in the Armory</figcaption>
-          <div class="eg-icons"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 18V9h18v9M9 15h42l4 15v20l-5 5H10l-5-5V30Z M6 27l16 7m16 0 16-7M24 28h12v12H24Z"/></svg><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 18V9h18v9M9 15h42l4 15v20l-5 5H10l-5-5V30Z M6 27l16 7m16 0 16-7M24 28h12v12H24Z"/></svg><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 18V9h18v9M9 15h42l4 15v20l-5 5H10l-5-5V30Z M6 27l16 7m16 0 16-7M24 28h12v12H24Z"/></svg><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 18V9h18v9M9 15h42l4 15v20l-5 5H10l-5-5V30Z M6 27l16 7m16 0 16-7M24 28h12v12H24Z"/></svg></div><label>Bags included<input type="range" min="0" max="4" value="0"></label><div class="eg-metrics" aria-live="polite"><div><span>Stamina</span><b>1719</b></div><div><span>Health</span><b>23973</b></div><div><span>Missing</span><b>680</b></div></div>
-          <small>Move the slider. Each bag in this example adds 17 Stamina and 170 health. The in-game total was 24,653.</small>
-        </figure>
+        <p>Bags. Each of our upgraded bags adds 17 Stamina. Four of them give you exactly 68, worth another 680 health on my character. I’d worked my way through the gear right down to the gems before I thought to look at the four slots at the bottom of the screen.</p>
 
         <p>Elgracia dates back to 2011. My previous stint on the project ran from 2014 to the end of 2019. A few lines about Linux, databases and crash dumps in my profile on this site are all that’s left of those years here. What I remember most vividly is how quickly you had to get to grips with C++ when the server went down and people were waiting for it to come back up.</p>
 
-        <p>Now we’re <a href="https://elgracia.ru/about">coming back to Elgracia</a>. While we’re testing, I get the rather rare opportunity to take turns being the person who made a change, the first player to complain about it and the person who then has to live with it on the server. Over November and December, the bags alone gave me a go at all three.</p>
+        <p>Now we’re <a href="https://elgracia.ru/about">bringing Elgracia back</a>. While we’re testing, I’m often the first player with a complaint. With the bags, all I had to do was persuade the developer to look into it. Fortunately, we were sitting in the same chair.</p>
 
         <h2>How many times do you have to dress one character?</h2>
 
@@ -268,58 +266,68 @@
 
         <p>When I first worked on <a href="https://elgracia.ru/statistics/battlegrounds">battleground replays</a>, I built something I found enormously useful. I plotted everyone’s route for the entire match on the map. At a glance I could see where bots got stuck, which road they favoured on the way to the flag and where crowds gathered. Then I tried watching the opening of a match through a player’s eyes. Right there at the start I could see where the enemy was going to run.</p>
 
-        <p>I kept a heat map for looking at the match as a whole. The selected character now leaves a short trail covering the past thirty seconds. The line breaks where the character dies. It also breaks if a frame is missing or if two consecutive positions are at least 45 yards apart in three dimensions. Otherwise, when someone comes back to life, we draw a very convincing run straight through a mountain to the graveyard.</p>
+        <p>I kept a heat map for the whole match and gave the selected character a thirty-second trail. That would have been the end of it if a warrior hadn’t learnt to cover 350 yards in a second.</p>
+
+        <p>I saved this Arathi Basin match on 28 December. The clock here starts at the first recorded frame. Choose “At the mill” and press Play. The warrior loses health and dies at 02:24. He stays put for another six seconds. Then he turns up near the Stables, still at zero health.</p>
+
+        <figure class="eg-panel eg-replay" id="replay-en">
+          <figcaption>350 yards in a second</figcaption>
+          <div class="eg-score"><span>Alliance <b>0</b></span><span>Horde <b>0</b></span></div>
+          <div class="eg-field">
+            <svg viewBox="0 0 640 720" aria-hidden="true">
+              <defs>
+                <pattern id="grid-en" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#264052" stroke-width="1.5"/></pattern>
+                <radialGradient id="glow-en"><stop offset="0" stop-color="#214554"/><stop offset="1" stop-color="#0b1c2b"/></radialGradient>
+              </defs>
+              <rect width="640" height="720" fill="url(#glow-en)"/>
+              <rect width="640" height="720" fill="url(#grid-en)"/>
+              <g class="eg-bases"><g transform="translate(120 213)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Stables</text></g><g transform="translate(273 403)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Blacksmith</text></g><g transform="translate(446 574)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Farm</text></g><g transform="translate(171 524)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Lumber Mill</text></g><g transform="translate(472 233)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Gold Mine</text></g></g>
+              <g class="eg-units"></g>
+              <path class="eg-track"/>
+              <path class="eg-jump"/>
+              <g class="eg-focus" visibility="hidden"><circle r="20"/><circle r="7"/></g>
+            </svg>
+            <div class="eg-console">
+              <div class="eg-clock"><b>02:30</b><span> / 21:25</span></div>
+              <label>Match time<input type="range" min="0" max="1285" value="150" disabled></label>
+              <div class="eg-transport">
+                <button type="button" disabled>−1 s</button><button type="button" disabled>Play</button><button type="button" disabled>+1 s</button>
+              </div>
+              <label>Follow<select disabled><option>Warrior · Alliance 01</option></select></label>
+              <label><input type="checkbox" checked disabled> Join every position</label>
+              <div class="eg-readings"><span>Health <b>0%</b></span><span>Last second <b>350.1</b></span></div>
+              <div class="eg-verdict" role="status">Loading recording…</div>
+            </div>
+          </div>
+          <div class="eg-scenes">
+            <button type="button" disabled>02:14 · At the mill</button>
+            <button type="button" disabled>02:24 · Death</button>
+            <button type="button" disabled>02:30 · Jump</button>
+            <button type="button" disabled>03:01 · Revival</button>
+          </div>
+          <small>Arathi Basin, 28 December 2026. All 21 minutes and 25 seconds of positions, health and scores. Each grid square spans 40 yards. Circles mark the Alliance, diamonds the Horde. The white ring follows your selection. Numbers replace names. The scene buttons take you back to the warrior.</small>
+          <noscript>Enable JavaScript to control the replay. The article describes the key events.</noscript>
+        </figure>
+
+        <p>At 02:30, untick “Join every position”. The dashed line vanishes, but you can still see the warrior’s trail by the mill for a while. He comes back to life at the graveyard at 03:01. The line made it look as though he’d run there. What we actually recorded were two positions of a dead character.</p>
+
+        <p>This is where the third coordinate helps. The Lumber Mill stands high above the graveyard by the Stables. The difference in elevation between those two samples was 68 yards. That’s easy to miss from straight overhead. The site’s player only joins consecutive positions when the character is alive in both frames and the three-dimensional distance is under 45 yards. A missing frame breaks the line too.</p>
+
+        <p>What about movement between samples? At the start of each second the browser works out the segments for everyone on the map. With each frame it slides their markers along those segments and trims the old end of the trail. A quarter of a second in, it needs to trim a quarter of the oldest segment. Otherwise a whole chunk of road drops off behind a smoothly moving character once a second. I’ve kept the player above at one-second intervals so you can inspect the original samples.</p>
 
         <p>My favourite way to watch a match is to start where somebody’s health bar runs out. Click on a death and you go back ten seconds. You can see when the damage started coming in and how much healing got through. Two seconds before the character died, how many opponents had them targeted? How far away was the nearest living healer on their team? By now I’m itching to ask why the healer didn’t heal them. This is where I’d quite like to turn the camera round. There might have been a wall between them.</p>
 
-        <h2>Three ways into one world</h2>
-
-        <p>A player frozen in the middle of a field might have a fairly mundane problem. In late December I was investigating intermittent freezes. Our realm list has entries for Russia, Russia 2 and Germany. You can log in through one, switch to another and find all your characters there. The client gives you separate entries in a familiar menu. In the core they all lead to the same world.</p>
-
-        <p>Each Russian entry point has its own reverse SSH tunnels behind HAProxy. The primary tunnel runs over IPv6 and the backup over IPv4. A direct TCP connection worked well for the German leg. All the player needs is IPv4. A routine port check tells you very little here. A tunnel can accept a connection and never get a reply from the game. So the proxy waits for the opening bytes of the world server’s greeting.</p>
-
-        <figure class="eg-panel eg-route">
-          <figcaption>Time to the first world response</figcaption>
-          <div class="eg-line"><span>Russia</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="41" height="6"/></svg><b>57.5</b></div><div class="eg-line"><span>Russia 2</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="41.3" height="6"/></svg><b>57.8</b></div><div class="eg-line"><span>Germany</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="93.7" height="6"/></svg><b>131.2</b></div>
-          <details><summary>What happens if the primary tunnel fails?</summary>
-            <p>The primary path on each Russian route is normally checked every five seconds. A failed check triggers a retry after one second. A second failure switches new connections to the backup. Detection takes roughly one to six seconds for immediate failures and longer for timeouts. Two successful checks restore the primary path. Existing connections cannot migrate. Anyone disconnected has to log back in.</p>
-          </details>
-          <small>Median milliseconds from starting TCP to receiving the world greeting. One vantage point, December 2026. In-game latency is a separate measurement.</small>
-        </figure>
-
-        <p>An old habit from my days on call came in handy here. When you measure routes, alternate between them. Spend ten minutes on one and the next ten on another and you might give the German connection credit for a background download finishing.</p>
-
-        <p>I made 180 attempts per route over a wired connection. In the first 120, each Russian entry point timed out once. Several spikes of over a second hit all three routes at the same time. Meanwhile, the retransmission counters on the game’s SSH connections hadn’t budged. In the next round I added a measurement to my home gateway and took a look at the outgoing traffic on my computer.</p>
-
-        <p>The spikes coincided with heavy uploads. When the upload rate was below 10 Mbit/s, all 114 test connections went through. I never pinned down exactly where the queue was building up that day. But now whenever someone says ‘Germany’s lagging for me’, I know which graph I’d like to see alongside the server’s.</p>
-
-        <h2>What the launcher gets up to when nobody’s looking</h2>
-
-        <p>Another piece of our software lives on that same computer. I wrote the launcher in Rust. One of December’s most satisfying figures came out of a comparison of two client installations. Thirteen MPQ archives had different checksums. We unpacked them and compared the contents. In eight of them the only differences were in the archive metadata. We added those exact, verified variants to the list we accept. That saved over ten gigabytes of repeat downloads.</p>
-
-        <p>In one of the remaining archives, the only difference was a single voice line an enemy delivers as it enters combat. The download to fix that came to 101,312 bytes. Across all five archives we got it down to 388 MB from 6.3 GB. The launcher checks the original file, the downloaded delta and the entire rebuilt archive. Replacing the file in use is the very last step.</p>
-
-        <p>Then I took a look at how much CPU time the launcher was using when it wasn’t downloading anything at all.</p>
-
-        <figure class="eg-panel eg-tray">
-          <figcaption>One minute in the system tray</figcaption>
-          <div class="eg-metrics" aria-live="polite"><div><span>0.2.30</span><b>50.531 s</b></div><div><span>Candidate</span><b>0.375 s</b></div><div><span>Repeat</span><b>0.344 s</b></div></div>
-          <small>CPU time over 60 seconds on Windows after a self-update. The first six seconds of each run were excluded. Downloads and sharing were disabled, using a local manifest.</small>
-        </figure>
-
-        <p>You could have missed this bug for ages while diligently testing the minimised window. Minimise it to the taskbar and the counter stood still. Hide it in the system tray and the event loop kept polling the system, waiting for a repaint. Windows had very little reason to repaint an invisible window.</p>
-
-        <p>We tried simply waiting. In a controlled test, eleven out of twelve messages sat unread in the queue. An admirably economical program, almost impossible to get hold of. In the end we moved message handling and the tray menu into a separate stage, <code>App::logic</code>. Now we can safely skip drawing. Along the way we found that, left open for ten seconds, the installer window built exactly the same file plan 596 times. We tied the calculation to changes in the file list and the manifest. A single pass now did the job.</p>
-
-        <p>In a separate test the released launcher updated itself to 0.2.31 from the tray in 14.6 seconds. Its window never popped up over anything else. For a <a href="https://elgracia.ru/news/launcher">launcher</a>, I’d call that a good end to a day’s work.</p>
-
-        <h2>What survives the fix</h2>
+        <h2>Eight requests, one issue</h2>
 
         <p>If someone reports missing health in <a href="https://forge.elgracia.ru/bugs">Forge</a>, I want to keep the player’s original words. Especially if they’ve given us two numbers and a screenshot. Rewrite the title around the developer’s first hunch and a week later everyone will be convinced it was about bags all along.</p>
 
-        <p>We keep a separate, dated reply to the player and an internal comment with the results of our checks and links to all the changes involved. Open plans from the <a href="https://forge.elgracia.ru/roadmap">roadmap</a> feed through to the main site. While working with an AI assistant I asked it to put one small detail into the procedure for closing an issue. If a fix spans several projects, leave a link to every part of it. A month from now I’ll even want to find the test that stops us drawing a bag on a character.</p>
+        <p>Our issue tracker is written in Go and stores reports in MySQL. I can reply directly to the player about their character and leave a separate note for the team with the results of our checks. The public plans in <a href="https://forge.elgracia.ru/roadmap">Forge</a> appear on the main site.</p>
 
-        <p>The healer in the replay turned out to be a trickier case. I could pause the match, open the code and find out who the healer meant to heal. So much could happen between that decision and the health bar ticking up that we ended up keeping a separate record of our investigations. It began with a mage who had just over half a second left on a cast.</p>
+        <p>When I hooked up an AI assistant to Forge, a very ordinary problem came up. It sends a request to create an issue. The connection drops before it gets a reply. Should it try again? What if the issue is already there?</p>
+
+        <p>In one test we send eight identical requests at once. All carry the same operation ID, chosen in advance. The first request reserves it in the database. The others wait for the transaction to finish and get a link to the same issue. If the same ID comes back with a different description, we return an error. Imagine sending in a report about the healer in the replay and hearing back that we’re already looking into your bags.</p>
+
+        <p>I got lucky with the bags. I knew exactly how much health my character should have. The healer is trickier. I can see when he picked a target and open the code that made the decision. Will the heal reach his teammate? We were surprised at just how much can happen in <a href="/en/articles/elgracia-bots/">34 milliseconds</a>.</p>
       </div>
     </article>
     <section class="eg-more">
@@ -328,6 +336,8 @@
       <a class="lang lang-en" href="/en/articles/elgracia-bots/">Why an Elgracia mage changed his mind in 34 milliseconds <span aria-hidden="true">→</span></a>
       <a class="lang lang-ru" href="/articles/elgracia-maps/">Почему в Изумрудном Сне трава росла по линейке? <span aria-hidden="true">→</span></a>
       <a class="lang lang-en" href="/en/articles/elgracia-maps/">Why grass grew in a straight line in the Emerald Dream <span aria-hidden="true">→</span></a>
+      <a class="lang lang-ru" href="/articles/elgracia-launcher/">Куда ушли 50 секунд, пока лаунчер Elgracia ничего не делал? <span aria-hidden="true">→</span></a>
+      <a class="lang lang-en" href="/en/articles/elgracia-launcher/">Where did 50 seconds go while the Elgracia launcher sat idle? <span aria-hidden="true">→</span></a>
     </section>
   </main>
 
@@ -347,7 +357,7 @@
     </span>
   </button>
   <script src="/script.min.js?v=20260803a" defer></script>
-  <script src="/articles/elgracia/series.min.js?v=20261229a" defer></script>
+  <script src="/articles/elgracia/series.min.js?v=20261229b" defer></script>
   <script src="/telemetry.min.js?v=20260803b" defer></script>
 </body>
 </html>
