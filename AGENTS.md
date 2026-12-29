@@ -19,7 +19,7 @@
 - В разборах инцидентов не публикуйте реальные домены, имена узлов и баз, внутренние пути, номера объектов и точное число клиентских схем. Используйте условные имена и округлённые показатели без отдельной оговорки об анонимизации.
 - Отделяйте доказанную первопричину от оперативных действий. Ручной DDL, перезапуск или увеличение тайм-аута не представляйте как постоянное исправление, если итоговое изменение должно выйти в коде и миграции приложения.
 - Параметры наблюдения и отказоустойчивости описывайте через период проверки, число последовательных пропусков и итоговое время обнаружения. Не используйте формулировки вроде `с множителем 3` или `зависит от фазы таймера`, не объяснив фактическое поведение.
-- Английская версия должна быть полноценной и индексируемой по отдельным адресам `/en/`, `/en/articles/`, `/en/articles/astrosferum/`, `/en/articles/astrodome/`, `/en/articles/network-ha/`, `/en/articles/rabbithole-vpn/`, `/en/articles/turn-transport/`, `/en/articles/incident-504/` и `/en/lab/`.
+- Английская версия должна быть полноценной и индексируемой по отдельным адресам `/en/`, `/en/articles/`, `/en/articles/astrosferum/`, `/en/articles/astrodome/`, `/en/articles/network-ha/`, `/en/articles/rabbithole-vpn/`, `/en/articles/turn-transport/`, `/en/articles/incident-504/`, `/en/articles/elgracia/`, `/en/articles/elgracia-bots/`, `/en/articles/elgracia-maps/` и `/en/lab/`.
 - Английские страницы формируются подстановками в `deploy/alice-bg-haeniken.conf`. После правки заголовка, описания, метаданных, `alt`, `aria-label` или структурированных данных проверяйте и исходную строку, и соответствующий `sub_filter`.
 - На русской странице не должно быть видимого дублирования русских подписей английскими. В английской версии — наоборот.
 - В каталоге публикаций показывайте год каждой статьи в строке метаданных через семантический `<time datetime="YYYY">`; русская и английская карточки должны содержать одинаковую дату.
@@ -105,6 +105,8 @@ npx terser telemetry.js --compress passes=2 --mangle --format comments=false -o 
 npx terser lab/lab.js --compress passes=2 --mangle --format comments=false -o lab/lab.min.js
 npx clean-css-cli -O2 -o styles.min.css styles.css
 npx clean-css-cli -O2 -o articles.min.css articles.css
+npx clean-css-cli -O2 -o articles/elgracia/series.min.css articles/elgracia/series.css
+npx terser articles/elgracia/series.js --compress passes=2 --mangle --format comments=false -o articles/elgracia/series.min.js
 npx clean-css-cli -O2 -o rocket.min.css rocket.css
 npx clean-css-cli -O2 -o lab/lab.min.css lab/lab.css
 ```
@@ -122,7 +124,7 @@ node --check lab/lab.js
 node --check lab/lab.min.js
 npx @biomejs/biome lint script.js lab/lab.js
 npx eslint --no-config-lookup script.js lab/lab.js
-npx html-validate index.html lab/index.html articles/index.html articles/astrosferum/index.html articles/astrodome/index.html articles/network-ha/index.html articles/rabbithole-vpn/index.html articles/turn-transport/index.html articles/incident-504/index.html errors/*.html
+npx html-validate index.html lab/index.html articles/index.html articles/*/index.html errors/*.html
 
 cd leaderboard-api
 gofmt -w *.go
@@ -136,7 +138,7 @@ go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 
 - разберите все CSS-файлы валидатором;
 - проверьте XML карты сайта и каждый JSON-LD как JSON;
-- проверьте HTML через Nu Html Checker: декоративное видео без элементов управления не должно получать лишние нестандартные атрибуты или `tabindex`, а `<time>` с сокращённой видимой датой должен иметь валидный `datetime`;
+- проверьте HTML через Nu Html Checker, включая парные теги узлов SVG-фильтров: декоративное видео без элементов управления не должно получать лишние нестандартные атрибуты или `tabindex`, а `<time>` с сокращённой видимой датой должен иметь валидный `datetime`;
 - убедитесь, что все локальные `href`, `src` и `srcset` существуют;
 - выполните браузерный дымовой тест всех основных маршрутов в мобильном и настольном размерах;
 - проверьте отсутствие ошибок консоли, неуспешных запросов и горизонтального переполнения;

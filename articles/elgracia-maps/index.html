@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru" data-language="ru" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="description" content="Как мы строили Заречье в Elgracia, искали полосу внутри ячейки, собирали русские карты WoW и превращали опыт отладки в инструменты и скиллы для ИИ-агентов.">
+  <meta name="author" content="Sergey Haeniken">
+  <link rel="canonical" href="https://haeniken.com/articles/elgracia-maps/">
+  <link rel="alternate" hreflang="ru" href="https://haeniken.com/articles/elgracia-maps/">
+  <link rel="alternate" hreflang="en" href="https://haeniken.com/en/articles/elgracia-maps/">
+  <link rel="alternate" hreflang="x-default" href="https://haeniken.com/articles/elgracia-maps/">
+  <meta property="og:title" content="Почему в Изумрудном Сне трава росла по линейке?">
+  <meta property="og:description" content="Как мы строили Заречье в Elgracia, искали полосу внутри ячейки, собирали русские карты WoW и превращали опыт отладки в инструменты и скиллы для ИИ-агентов.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://haeniken.com/articles/elgracia-maps/">
+  <meta property="og:site_name" content="Sergey Haeniken">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://haeniken.com/assets/social/elgracia-maps-preview.jpg">
+  <meta property="og:image:secure_url" content="https://haeniken.com/assets/social/elgracia-maps-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Пруд и мосты у дворца в Заречье">
+  <meta property="article:published_time" content="2026-12-29T11:21:00+03:00">
+  <meta property="article:modified_time" content="2026-12-29T11:21:00+03:00">
+  <meta property="article:author" content="https://haeniken.com/">
+  <meta property="article:section" content="Разработка игрового мира">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Почему в Изумрудном Сне трава росла по линейке?">
+  <meta name="twitter:description" content="Как мы строили Заречье в Elgracia, искали полосу внутри ячейки, собирали русские карты WoW и превращали опыт отладки в инструменты и скиллы для ИИ-агентов.">
+  <meta name="twitter:image" content="https://haeniken.com/assets/social/elgracia-maps-preview.jpg">
+  <meta name="twitter:image:alt" content="Пруд и мосты у дворца в Заречье">
+  <title>Почему в Изумрудном Сне трава росла по линейке? — Sergey Haeniken</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/articles.min.css?v=20261229a">
+  <link rel="stylesheet" href="/articles/elgracia/series.min.css?v=20261229a">
+  <noscript><link rel="stylesheet" href="/rocket.min.css?v=20260728d"></noscript>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Почему в Изумрудном Сне трава росла по линейке?",
+    "description": "Как мы строили Заречье в Elgracia, искали полосу внутри ячейки, собирали русские карты WoW и превращали опыт отладки в инструменты и скиллы для ИИ-агентов.",
+    "inLanguage": "ru",
+    "datePublished": "2026-12-29T11:21:00+03:00",
+    "dateModified": "2026-12-29T11:21:00+03:00",
+    "mainEntityOfPage": "https://haeniken.com/articles/elgracia-maps/",
+    "image": "https://haeniken.com/assets/social/elgracia-maps-preview.jpg",
+    "keywords": ["Elgracia", "WoW", "Terrain", "Textures", "BLP", "MCP", "AI agents"],
+    "articleSection": "Разработка игрового мира",
+    "author": {
+      "@type": "Person",
+      "name": "Sergey Haeniken",
+      "url": "https://haeniken.com/",
+      "sameAs": [
+        "https://github.com/Haeniken",
+        "https://orcid.org/0009-0005-5804-5011"
+      ]
+    },
+    "about": {"@type": "Thing", "name": "Elgracia", "url": "https://elgracia.ru/"}
+  }
+  </script>
+</head>
+<body class="article-page eg-page eg-town">
+  <a class="skip-link" href="#article">К статье</a>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header article-site-header">
+    <a class="brand lang lang-ru" href="/"><span class="brand-mark">H</span><span>HA<span class="brand-e">E</span>NIKEN<span class="brand-dot">.</span></span></a>
+    <a class="brand lang lang-en" href="/en/"><span class="brand-mark">H</span><span>HA<span class="brand-e">E</span>NIKEN<span class="brand-dot">.</span></span></a>
+    <nav class="nav article-nav" id="article-navigation" aria-label="Навигация статьи">
+      <a class="lang lang-ru" href="/">Главная</a><a class="lang lang-en" href="/en/">Home</a>
+      <a class="lang lang-ru" href="/articles/">Публикации</a><a class="lang lang-en" href="/en/articles/">Publications</a>
+    </nav>
+    <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="article-navigation">
+      <span class="menu-toggle-label"><span class="lang lang-ru">Меню</span><span class="lang lang-en">Menu</span></span>
+      <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+    <div class="header-actions">
+      <a class="language-toggle lang lang-ru" href="/en/articles/elgracia-maps/" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="language-toggle lang lang-en" href="/articles/elgracia-maps/" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+    </div>
+  </header>
+
+  <main id="article">
+    <header class="article-hero">
+      <img class="eg-cover" src="/assets/elgracia/town-1280.webp" srcset="/assets/elgracia/town-640.webp 640w, /assets/elgracia/town-800.webp 800w, /assets/elgracia/town-1280.webp 1280w" sizes="(max-width: 650px) 100vw, 70vw" width="1280" height="720" fetchpriority="high" alt="">
+      <div class="article-hero-inner">
+        <p class="eyebrow reveal"><span class="status-light"></span>Elgracia · <span class="lang lang-ru">Разработка игрового мира</span><span class="lang lang-en">Game world design</span></p>
+        <h1 class="reveal"><span class="lang lang-ru">Трава росла<br><em>по линейке.</em></span><span class="lang lang-en">Grass in a<br><em>straight line.</em></span></h1>
+        <p class="article-deck reveal"><span class="lang lang-ru">Как мы строили Заречье в Elgracia, искали полосу внутри ячейки, собирали русские карты WoW и превращали опыт отладки в инструменты и скиллы для ИИ-агентов.</span><span class="lang lang-en">Building Zarechye in Elgracia, tracking a stripe through the grass, lettering WoW maps in Russian and turning debugging experience into tools and skills for AI agents.</span></p>
+        <div class="article-meta reveal"><span>Sergey Haeniken</span><span>WoW · ADT · BLP · Python · MCP</span></div>
+      </div>
+    </header>
+
+    <article class="technical-article">
+      <div class="article-language lang lang-ru" lang="ru">
+        <p class="article-lead">К тому моменту, когда я в очередной раз встал посреди Зеленеющих полей, у меня было письменное подтверждение, что с травой всё в порядке. Проверены 130 560 стыков. Превышений допустимого перепада нет. Прямо передо мной через склон шла полоса.</p>
+
+        <p>У меня сохранились координаты этого места и обе версии земли. Давайте покажу.</p>
+
+        <figure class="eg-panel eg-meadow">
+          <figcaption>Зеленеющие поля · 100 × 100 ярдов</figcaption>
+          <div class="eg-map">
+            <img src="/assets/elgracia/meadow-before.webp" alt="До правки. Жёлтая полоса старой травы в середине склона." width="192" height="192">
+            <img src="/assets/elgracia/meadow-after.webp" alt="После правки. На том же участке остались луговая трава и суглинок." width="192" height="192">
+            <svg viewBox="0 0 192 192" aria-hidden="true"><path d="M64 0v192M128 0v192M0 64h192M0 128h192"/><circle cx="102.5" cy="83.5" r="4"/></svg>
+          </div>
+          <div class="eg-scale"><span>До</span><span>После</span></div>
+          <label>Слева от черты видна новая версия<input type="range" min="0" max="100" value="25"></label>
+          <label><input type="checkbox"> Сетка ячеек</label>
+          <small>Схема по двум готовым архивам. Жёлтым показана старая трава, бирюзовым луговая, коричневым грунт. В отмеченной точке доля старой травы упала с 73,33% до нуля.</small>
+        </figure>
+
+        <p>Белое кольцо стоит там, откуда я прислал координаты. Включите сетку. Хорошо видно, как полоса идёт внутри ячейки. До края она вполне успевает закончиться. Можно сколько угодно повышать точность сравнения на границе и ни разу на неё не попасть.</p>
+
+        <h2>Откуда взялся этот луг</h2>
+
+        <p>В декабре мы строили в Изумрудном Сне город. В Заречье есть Великая библиотека, Большой торг, мастерские, пекарня. От Медной слободы дорога огибает корни ивы и уходит к каменоломне. А в Саду великанов под корнем липы висит в воздухе семя, окованное медными кольцами.</p>
+
+        <figure class="eg-photo">
+          <img loading="lazy" decoding="async" src="/assets/elgracia/town-1280.webp" srcset="/assets/elgracia/town-640.webp 640w, /assets/elgracia/town-800.webp 800w, /assets/elgracia/town-1280.webp 1280w" sizes="(max-width: 960px) 90vw, 880px" alt="Пруд с кувшинками, мосты и статуи перед дворцом в Заречье" width="1280" height="720">
+          <figcaption>Заречье, Изумрудный Сон. Кадр из клиента Elgracia. <a href="https://elgracia.ru/#gallery-title">Галерея мира ↗</a></figcaption>
+        </figure>
+
+        <p>Я люблю смотреть на первоначальный план города. В одном месте на нём стоит Дом переписчиков. К тому времени, когда мы добрались до дома, на этом месте уже стояла сама библиотека. За время стройки она выросла до трёх этажей с расстоянием между ними в тридцать ярдов. Пришлось вести дорогу восточнее и разворачивать обе мастерские к новой площади с мозаикой.</p>
+
+        <p>Делали всё это вместе с нейросетью. Можно довольно быстро придумать, как выглядит каменоломня. А потом мне хочется пройти по серпантину, увидеть над головой вагонетку и убедиться, что её подвес не разошёлся с тросом где-нибудь за поворотом. Мы проверили по 481 положению на каждом тросе. Для дороги промерили свободный коридор шириной 4,6 ярда. Эти числа возникали постепенно, по мере того как я начинал задавать к рисунку вопросы человека, которому здесь ходить.</p>
+
+        <p>В клиенте WoW декорации, поверхность, по которой можно пройти, и данные, по которым сервер строит маршрут, существуют довольно самостоятельной жизнью. Если у арки есть проём, мне интересно сначала посмотреть на него, потом пройти самому, а потом посмотреть, сумеет ли пройти следом за мной кто-нибудь из местных.</p>
+
+        <h2>Почему первая проверка была полезна</h2>
+
+        <p>Земля в этой части мира разбита на 256 файлов. В каждом по 16 на 16 ячеек. На ячейку можно положить до четырёх материалов и задать, в какой пропорции они проступают друг через друга. Где-нибудь рядом с дорогой это будут, к примеру, грунт, трава и камень.</p>
+
+        <p>У соседа те же текстуры вполне могут лежать в другом порядке. Если сравнивать первый слой с первым, можно долго исправлять стык между травой и камнем, хотя на местности с обеих сторон дорога. Мы сначала накладывали слои, а потом сравнивали итоговую долю каждого материала по имени. По 64 отсчёта вдоль каждой общей стороны.</p>
+
+        <p>Здесь маски хранятся по четыре бита на значение. От полной прозрачности до полной непрозрачности всего шестнадцать ступеней. После упаковки и повторного чтения доли немного меняются, особенно когда слоёв несколько. Для поиска грубых скачков мы дали им разойтись на десять процентных пунктов.</p>
+
+        <p>До первой правки этот порог превышали 9 177 стыков. На месте бывшей застройки, например, проступала яркая старая трава. А в дальнем углу карты у 190 ячеек вообще не было базового слоя. Взяли тот же песок, что лежал в остальных 66 ячейках этого участка. Заново упаковали карту, открыли получившийся архив и прогнали сравнение. Так у меня и появились те самые ноль ошибок и полоса посреди луга.</p>
+
+        <h2>Где нельзя сажать цветы</h2>
+
+        <p>В этом месте я бы с удовольствием рассказал, как мы подобрали хитрую формулу смешивания текстур. Гораздо полезнее оказалось посмотреть, что ещё в этом месте мира имеет такую же прямую границу. Совпало с линией, за которой мы запрещали расставлять цветы.</p>
+
+        <p>Смысл у такого запрета вполне практический. Мне хочется, чтобы цветы росли на склоне и оставляли свободным порог дома. Для этого хватит довольно крупной сетки. Но если этой же сеткой решать, какого цвета земля под цветами, на лугу проступает план посадок. Особенно хорошо его видно издали, когда сами цветы клиент уже перестал рисовать.</p>
+
+        <p>Мы разделили эти решения. Для каждой точки по её координатам в мире рассчитываем смесь травы и суглинка. К большим пятнам грунта добавляем мелкие, придаём краю неровность на разных масштабах. Рядом с застройкой по-прежнему можно отдельно убрать цветы. Высоты, вода, расстановка объектов и геометрия столкновений остались прежними.</p>
+
+        <p>И тут мне понадобился ответ на вопрос, который обычно задают на глаз. Насколько плавно на таком склоне одна почва должна переходить в другую?</p>
+
+        <figure class="eg-panel eg-width">
+          <figcaption>Ширина перехода между материалами</figcaption>
+          <div class="eg-line"><span>Элвинн</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="29.7" height="4"/><rect y="6" width="36.6" height="4"/></svg><b>2,97 · 3,66</b></div><div class="eg-line"><span>Западный Край</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="84.7" height="4"/><rect y="6" width="95.7" height="4"/></svg><b>8,47 · 9,57</b></div><div class="eg-line"><span>Мулгор</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="29.1" height="4"/><rect y="6" width="35.9" height="4"/></svg><b>2,91 · 3,59</b></div><div class="eg-line"><span>Степи</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="79.8" height="4"/><rect y="6" width="85.7" height="4"/></svg><b>7,98 · 8,57</b></div><div class="eg-line"><span>Изумрудный Сон</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="70.2" height="4"/><rect y="6" width="68.7" height="4"/></svg><b>7,02 · 6,87</b></div>
+          <small>Медианы в ярдах для двух участков в каждой локации. У всех полос одна шкала от нуля до десяти ярдов.</small>
+        </figure>
+
+        <p>Взяли восемь участков в Элвиннском лесу, Западном Крае, Мулгоре и Степях. Одинаково сгладили мелкую рябь и измерили, за сколько ярдов доля одного материала поднимается с 20 до 80 процентов. Для каждого участка взяли медиану. На двух наших получилось около семи ярдов. А дальше я всё равно хочу посмотреть на склон с высоты глаз персонажа. В этой проверке нет ни освещения, ни самих цветов.</p>
+
+        <p>На следующем проходе мы искали островки прежнего песка между мхом и травой. Тут нельзя попросить нейросеть «заменить весь песок». За скалой начинается каньон. Если пятно соединяется с внешним ландшафтом, лучше сначала его посмотреть. Нашлись два замкнутых участка, вместе тридцать ячеек. У части из них уже были заняты все четыре места под материалы. Тут пригодился освободившийся слой самого песка.</p>
+
+        <h2>Улица, которая перестала быть улицей</h2>
+
+        <p>Месяцем раньше я стоял в Штормграде и пытался сесть на маунта. Заодно странно вела себя миникарта. Сервер уверенно отвечал, что я на улице. Мы нашли запись нужного участка в таблице областей. Проверили даже память клиента. Запись была там.</p>
+
+        <p>В этот раз я предложил бы читателю довольно жестокие условия. Нужно починить таблицу из 22 551 записи. Заголовок трогать нельзя. Тексты тоже. Внутри самих записей запрещено менять хотя бы один байт.</p>
+
+        <details class="eg-puzzle">
+          <summary>Показать подсказку</summary>
+          <p>Представьте телефонную книгу, которую напечатали в порядке номеров телефонов. Попробуйте найти в ней свою фамилию, каждый раз отбрасывая половину страниц.</p>
+        </details>
+
+        <p>В процессе объединения таблиц мы отсортировали строки по номеру записи. Для большинства справочников это настолько привычный порядок, что его даже не замечаешь. А здесь игра искала область двоичным поиском сразу по трём полям. Какое здание, какой набор названий, какая группа внутри здания. Причём числа знаковые.</p>
+
+        <p>Мы повторили поиск клиента для каждого ключа. В первой версии он пропускал 20 857 записей. Расставили те же строки в нужном порядке, нашлись все. Поправили и сборку, иначе при ближайшем обновлении город опять оказался бы в помещении.</p>
+
+        <p>В игре заработали и миникарта, и призыв маунта. При повороте камеры часть геометрии всё ещё исчезала. Хорошо помню эту неприятную подробность. Когда две проблемы решились так красиво, очень хочется и третью закрыть вместе с ними.</p>
+
+        <h2>Второй раз я рисовал карту уже для игрока</h2>
+
+        <p>Есть ещё карта, которая открывается по клавише M. В Низине Арати надо было поставить русскую надпись на ленту. На старой русской карте начало подписи находилось примерно в точке 150, 62. На более подробной карте сама лента оказалась около 330, 34.</p>
+
+        <p>До этого мы находили разницу между русским и английским рисунками, забирали прямоугольники вокруг отличающихся букв и переносили на новую основу. Вместе с текстом переезжали старый фон и следы сжатия. Где-то за пределами прямоугольника оставался кусок английского слова. После повышения резкости швы становились особенно нарядными.</p>
+
+        <p>Оставалась надежда, что надписи удастся отделить по прозрачности. Сравнили русскую, английскую и немецкую версии 182 листов. На всех 2 184 плитках альфа-каналы совпали. Буквы были частью цветного рисунка.</p>
+
+        <p>В итоге порядок работы перевернули. Сначала собираем подходящий русский лист целиком, убираем штрихи старого заголовка, заново набираем текст и только потом режем на плитки. Вручную разметили 216 строк на шестидесяти листах. А пять поселений в Нагорье Арати пришлось специально оставить на отдельных слоях. Иначе игрок прочитал бы их названия до того, как открыл эти места.</p>
+
+        <p>Из готового архива мы собрали обратно 349 листов. Прогнали распознавание текста и просмотрели подозрительные места. Машина с некоторым упорством находила латиницу в слове «море». Я её понимаю. Сравните «море» и «mope». Во втором слове все четыре буквы латинские.</p>
+
+        <h2>Как я учил помощника сомневаться в отчёте</h2>
+
+        <p>В ноябре после очередной возни с освещением я попросил Codex записать, как мы ищем такие ошибки. И тут же уточнил, что хочу короткую подсказку. В следующем разговоре мне мог понадобиться один фонарь. Каждый раз заново читать историю всех фонарей Эльграции было бы перебором.</p>
+
+        <p>Так появились скиллы. У меня это короткие инструкции для агента со ссылками на подробности и готовые инструменты. В декабре я попросил разобрать сами наши диалоги и посмотреть, что мне приходится повторять чаще всего. Из общих указаний постепенно выделились работа с картами, светом, предметами, заданиями, лаунчером. В подсказке про стыки теперь отдельно сказано, что внутри ячейки может оставаться полоса.</p>
+
+        <p>Параллельно я настраивал оркестратор для нескольких ИИ-агентов. Начал с задания, ответ на которое мог проверить за минуту. Через MCP попросил Codex передать OpenCode короткую задачу без истории беседы. Прочитай правила проекта и назови пять главных требований. В одном из первых запусков получил справку по командной строке OpenCode. До чтения правил дело даже не дошло.</p>
+
+        <p>В удачном прогоне я уже смотрел, что получил помощник, сколько занял вызов, как учтены входные данные и кеш. Для меня самый полезный результат этих опытов — довольно узкий круг задач, которые я охотно отдаю второму агенту. Например, найди все места, где читают эту таблицу, верни файл, строку и короткий фрагмент. А вот решать, почему улица превратилась в помещение, удобнее там, где уже лежат и ответ сервера, и наблюдение из игры.</p>
+
+        <p>Если одно и то же действие приходится объяснять в третий раз, я обычно хочу получить программу. Скилл подскажет, когда её запустить и как читать результат. Сам обход архивов и сравнение сотен тысяч записей можно спокойно оставить коду. После сборки проверяем изменения, перед выпуском — весь комплект. Полный отчёт сохраняем. В разговор забираем конкретные расхождения и при необходимости возвращаемся к исходным данным.</p>
+
+        <h2>Последний пиксель</h2>
+
+        <p>В один из первых таких отчётов рядом попали текстура сосны из оформления дома в Астранааре и шесть широких загрузочных экранов. Что у них общего?</p>
+
+        <p>Пропорции. У сосны 512 на 256 пикселей, у экранов 2048 на 1024. Вместе с основной текстурой клиент получает всё более мелкие копии для показа на расстоянии. Делим обе стороны пополам, доходим до двух пикселей на один. И делим ещё раз.</p>
+
+        <p>Высоту теперь нужно оставить равной единице. У всех семи текстур запись про последний уровень указывала ровно за конец файла. Чтобы восстановить один пиксель, усреднили два предыдущих и добавили по одному блоку сжатого изображения. Шестнадцать байт на файл. Все 75 прежних уровней сверили побайтно. А на следующий день та же проверка помогла добраться ещё до 253 текстур в других архивах.</p>
+
+        <p>Видел ли кто-нибудь в игре отсутствие последнего пикселя у той сосны, я не знаю. Зато мне нравится, что теперь я могу принести в новый диалог с нейросетью две совершенно разные фразы. «Здесь неверно устроен файл» и «вот здесь, где я стою, мне не нравится трава». Для первой у нас уже есть проверка. Со второй, как выяснилось, может начаться ещё одна прогулка по всему миру.</p>
+      </div>
+      <div class="article-language lang lang-en" lang="en">
+        <p class="article-lead">By the time I found myself standing in the middle of the Verdant Fields yet again, I had it in writing that there was nothing wrong with the grass. We’d checked 130,560 seams. Every single one was within tolerance. Right in front of me, a stripe ran across the hillside.</p>
+
+        <p>I still have the coordinates and both versions of the terrain. Let me show you.</p>
+
+        <figure class="eg-panel eg-meadow">
+          <figcaption>Verdant Fields · 100 × 100 yards</figcaption>
+          <div class="eg-map">
+            <img src="/assets/elgracia/meadow-before.webp" alt="Before the fix, a yellow stripe of old grass runs down the centre." width="192" height="192">
+            <img src="/assets/elgracia/meadow-after.webp" alt="After the fix, meadow grass and loam cover the same spot." width="192" height="192">
+            <svg viewBox="0 0 192 192" aria-hidden="true"><path d="M64 0v192M128 0v192M0 64h192M0 128h192"/><circle cx="102.5" cy="83.5" r="4"/></svg>
+          </div>
+          <div class="eg-scale"><span>Before</span><span>After</span></div>
+          <label>The new version is left of the line<input type="range" min="0" max="100" value="25"></label>
+          <label><input type="checkbox"> Show cell boundaries</label>
+          <small>Diagram from two packaged builds. Old grass is yellow, meadow grass teal and soil brown. The old grass share at the marked spot fell from 73.33% to zero.</small>
+        </figure>
+
+        <p>The white ring marks the spot where I was standing when I sent the coordinates. Turn on the grid. You can see the stripe running through the middle of a cell. It comes to an end well before it reaches the edge. You could keep increasing the precision of your measurements along the boundary and never once touch it.</p>
+
+        <h2>Where the meadow came from</h2>
+
+        <p>In December we were building a town in the Emerald Dream. Zarechye has a Great Library, a Grand Market, workshops and a bakery. From the Copper Quarter the road winds round the roots of a willow and heads towards the quarry. And in the Garden of Giants, beneath the root of a lime tree, a seed bound in copper rings hangs in mid-air.</p>
+
+        <figure class="eg-photo">
+          <img loading="lazy" decoding="async" src="/assets/elgracia/town-1280.webp" srcset="/assets/elgracia/town-640.webp 640w, /assets/elgracia/town-800.webp 800w, /assets/elgracia/town-1280.webp 1280w" sizes="(max-width: 960px) 90vw, 880px" alt="A lily pond, bridges and statues outside the palace in Zarechye" width="1280" height="720">
+          <figcaption>Zarechye, Emerald Dream. Captured in the Elgracia client. <a href="https://elgracia.ru/#gallery-title">World gallery ↗</a></figcaption>
+        </figure>
+
+        <p>I love looking at the original town plan. There’s a spot marked Scribes’ Hall. By the time we got round to building it, the library itself was standing there. Over the course of construction it had grown to three storeys, thirty yards apart. We had to take the road further east and turn both workshops to face the new square with its mosaic.</p>
+
+        <p>I had an AI assistant working alongside me on all of this. It doesn’t take long to dream up a quarry. But then I want to walk up the winding road, look up at a mine cart overhead and make sure its hanger hasn’t parted company with the cable somewhere round the bend. We checked 481 positions along each cable. On the road we measured out a clear passage 4.6 yards wide. Those figures came along gradually as I started asking the sort of questions you ask of a drawing when you’re going to have to walk through it.</p>
+
+        <p>In WoW the scenery you see in the client, the surface you can walk on and the data the server uses to find a path all have lives of their own. When I see an archway, I like to take a look through it, walk through it myself and then see if one of the locals can follow me.</p>
+
+        <h2>What the first test got right</h2>
+
+        <p>The terrain in this part of the world is split across 256 files. Each contains a grid of 16 by 16 cells. A cell can hold up to four materials, and you can control how much of each shows through the others. Beside a road, for instance, you might have dirt, grass and stone.</p>
+
+        <p>The next cell along might have exactly the same textures in a different order. Compare the first layer in one with the first layer in the other and you can spend ages trying to mend a seam between grass and stone when all you can see on either side is road. We blended the layers first, then matched the materials by name and compared how much each contributed to the result. We took 64 samples along each shared edge.</p>
+
+        <p>The masks themselves use four bits per value. That gives you just sixteen steps from fully transparent to fully opaque. Pack the data and read it back and the proportions shift a little, especially with several layers. To pick out the really abrupt changes, we allowed a difference of ten percentage points.</p>
+
+        <p>Before our first round of fixes, 9,177 seams exceeded that threshold. Bright grass from the old landscape was showing through on a former building site, for instance. And in a far corner of the map, 190 cells had no base layer at all. We used the same sand as the other 66 cells in that tile. We packed the map again, opened the finished archive and ran the comparison. That’s how I came to have zero errors and a stripe across the middle of a meadow.</p>
+
+        <h2>Where the flowers can’t grow</h2>
+
+        <p>I’d love to tell you at this point about the ingenious formula we came up with for blending textures. What helped most was looking around that part of the world for something else with an equally straight edge. The stripe lined up with the boundary beyond which we’d told the generator to stop planting flowers.</p>
+
+        <p>There’s a practical reason for that rule. I want flowers on the hillside and a clear doorstep. A fairly coarse grid will do for that. But use the same grid to choose the colour of the ground under the flowers and you can see the planting plan laid out across the meadow. It’s particularly clear from a distance, once the client has stopped drawing the flowers themselves.</p>
+
+        <p>We separated the two decisions. At each point we use its world coordinates to calculate a blend of grass and loam. We mix smaller patches of soil in with the large ones and roughen the edges at several scales. We can still keep flowers away from buildings independently. We left the terrain heights, water, object placement and collision geometry alone.</p>
+
+        <p>Now I needed an answer to a question I’d usually settle by eye. How gradual should the transition from one type of ground to another be on a slope like this?</p>
+
+        <figure class="eg-panel eg-width">
+          <figcaption>Width of the transition between materials</figcaption>
+          <div class="eg-line"><span>Elwynn</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="29.7" height="4"/><rect y="6" width="36.6" height="4"/></svg><b>2.97 · 3.66</b></div><div class="eg-line"><span>Westfall</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="84.7" height="4"/><rect y="6" width="95.7" height="4"/></svg><b>8.47 · 9.57</b></div><div class="eg-line"><span>Mulgore</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="29.1" height="4"/><rect y="6" width="35.9" height="4"/></svg><b>2.91 · 3.59</b></div><div class="eg-line"><span>Barrens</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="79.8" height="4"/><rect y="6" width="85.7" height="4"/></svg><b>7.98 · 8.57</b></div><div class="eg-line"><span>Emerald Dream</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="70.2" height="4"/><rect y="6" width="68.7" height="4"/></svg><b>7.02 · 6.87</b></div>
+          <small>Median widths in yards for two sites in each zone. All bars use the same zero-to-ten-yard scale.</small>
+        </figure>
+
+        <p>We took eight sites across Elwynn Forest, Westfall, Mulgore and the Barrens. We smoothed out the fine ripples the same way at each site and measured how many yards it took for one material’s share of the blend to rise from 20 to 80 per cent. We took the median for each site. Our own two sites came in at about seven yards. After all that, I still want to look at the hillside from my character’s eye level. The test takes no account of the lighting or the flowers themselves.</p>
+
+        <p>On the next pass we went looking for little islands of the old sand between the moss and the grass. This is where you have to be careful about asking an AI assistant to ‘replace all the sand’. There’s a canyon just beyond the rock face. If a patch joins up with the surrounding landscape, I’d like to see it first. We found two isolated patches covering thirty cells between them. Some of those cells already had all four material slots occupied. Luckily, removing the sand itself freed up a slot.</p>
+
+        <h2>The street that went indoors</h2>
+
+        <p>A month earlier I was standing in Stormwind trying to summon my mount. The minimap was behaving oddly too. The server was quite sure I was outdoors. We found the entry for that part of town in the area table. We even checked the client’s memory. The entry was there.</p>
+
+        <p>This time I’d like to set you a fairly brutal puzzle. You have to fix a table of 22,551 records. You can’t touch the header. The text is off limits too. And you can’t change a single byte within any of the records.</p>
+
+        <details class="eg-puzzle">
+          <summary>Show a hint</summary>
+          <p>Imagine a phone book printed in telephone number order. Try to find your surname by discarding half the pages at a time.</p>
+        </details>
+
+        <p>When we merged the tables, we’d sorted the rows by record ID. It’s such a familiar order for a lookup table that you hardly notice it. Here the game was doing a binary search on a key made up of three fields. Which building, which name set, which group within the building. And all three numbers were signed.</p>
+
+        <p>We ran the client’s search for every key. In the first version it missed 20,857 records. We put the same rows in the right order and it found every one. We fixed the build process too, or the whole town would have gone back indoors with the next update.</p>
+
+        <p>Back in the game the minimap worked and I could summon my mount. Parts of the scenery still disappeared when I turned the camera. I remember that irritating detail very well. When two problems have such a tidy solution, it’s awfully tempting to tick off the third one while you’re there.</p>
+
+        <h2>The second map was for the player</h2>
+
+        <p>Then there’s the map you open by pressing M. In Arathi Basin we needed to fit a Russian label on a ribbon. On the old Russian map the lettering started at roughly (150, 62). On the more detailed map the ribbon itself was over at (330, 34).</p>
+
+        <p>Until then we’d been comparing the Russian and English artwork, drawing rectangles round the letters that differed and transferring those patches to the new map. Bits of the old background and compression artefacts came along for the ride. Outside the rectangle you’d sometimes find the tail end of an English word. Sharpening brought out the seams beautifully.</p>
+
+        <p>We still had some hope of isolating the lettering using transparency. We compared the Russian, English and German versions of 182 map sheets. The alpha channels matched across all 2,184 tiles. The letters were baked into the colour image.</p>
+
+        <p>In the end we reversed the order of work. First we assemble a suitable Russian sheet in full, remove the strokes of the old title and set the new type. Only then do we cut it into tiles. We marked up 216 lines of text by hand across sixty sheets. We took particular care to keep five settlements in the Arathi Highlands on separate layers. Otherwise players would have been able to read their names before discovering them.</p>
+
+        <p>We reassembled 349 sheets from the finished archive, ran them through optical character recognition and inspected the suspicious bits. The software kept insisting it had spotted Latin letters in the Russian word ‘море’, meaning ‘sea’. I can sympathise. Compare ‘море’ with ‘mope’. The first is all Cyrillic and sounds roughly like ‘MOH-ryeh’. The second is the English word ‘mope’, all four letters Latin. Even the Cyrillic ‘р’ looks just like a Latin ‘p’, though it sounds like an ‘r’.</p>
+
+        <h2>Teaching my assistant to question the report</h2>
+
+        <p>In November, after another bout of tinkering with the lighting, I asked Codex to write down how we tracked down bugs like these. I immediately added that I wanted a short note. I might only need to work on one lamp in the next conversation. Reading up on the history of every lamp in Elgracia each time would be a bit much.</p>
+
+        <p>That’s how I started writing skills. Mine are short instructions for an agent, with links to the details and tools it can use straight away. In December I asked the assistant to go through our conversations and see what I kept having to repeat. Gradually, maps, lighting, items, quests and the launcher each got their own set of instructions. The note on seams now mentions specifically that a stripe can still be hiding inside a cell.</p>
+
+        <p>At the same time I was setting up an orchestrator for several AI agents. I started with a task I could check in a minute. I asked Codex to use MCP to pass a short assignment to OpenCode without any of our conversation history. Read the project rules and tell me the five main requirements. One of the first runs came back with the command-line help for OpenCode. We hadn’t even got as far as reading the rules.</p>
+
+        <p>Once I had a successful run, I could look at what the other agent had received, how long the call had taken and how the system accounted for input and cache usage. The most useful thing I got out of those experiments was a fairly small set of jobs I’m happy to hand over to a second agent. Find every place that reads this table, for instance, and give me the file, line number and a short extract. Working out why a street has moved indoors is easier in the conversation where I already have the server’s reply and what I saw in the game.</p>
+
+        <p>By the third time I find myself explaining the same operation, what I usually want is a program. The skill tells the agent when to run it and how to read the result. I’m quite happy to leave trawling through archives and comparing hundreds of thousands of records to the code. After a build we check what’s changed. Before a release we check the whole lot. We keep the full report, bring the specific discrepancies into the conversation and go back to the original data when we need to.</p>
+
+        <h2>The last pixel</h2>
+
+        <p>One of the first reports put a pine tree texture from a house in Astranaar alongside six widescreen loading screens. What did they have in common?</p>
+
+        <p>Their proportions. The pine tree texture measures 512 by 256 pixels, the loading screens 2,048 by 1,024. Along with the main texture, the client gets a series of smaller copies to display at a distance. Halve both dimensions until you get to two pixels by one. Now halve them again.</p>
+
+        <p>The height has to stay at one. In all seven textures the entry for the last level pointed to the first byte beyond the end of the file. To recover that last pixel, we averaged the previous two and added a single block of compressed image data to each file. Sixteen bytes apiece. We checked all 75 existing levels byte for byte. The next day the same check led us to another 253 textures in other archives.</p>
+
+        <p>I’ve no idea whether anyone in the game ever noticed that last pixel missing from the pine tree. What I like is that I now have two quite different ways to start a conversation with an AI assistant. ‘There’s something wrong with the structure of this file.’ And ‘Right here, where I’m standing, I don’t like the grass.’ We already have a test for the first one. The second, as it turns out, might be the start of another walk around the world.</p>
+      </div>
+    </article>
+    <section class="eg-more">
+      <h2><span class="lang lang-ru">Ещё об Эльграции</span><span class="lang lang-en">More on Elgracia</span></h2>
+      <a class="lang lang-ru" href="/articles/elgracia/">Куда делись 680 здоровья в Оружейной Elgracia? <span aria-hidden="true">→</span></a>
+      <a class="lang lang-en" href="/en/articles/elgracia/">Where did 680 health go in the Elgracia Armory? <span aria-hidden="true">→</span></a>
+      <a class="lang lang-ru" href="/articles/elgracia-bots/">Почему маг в Elgracia передумал за 34 миллисекунды? <span aria-hidden="true">→</span></a>
+      <a class="lang lang-en" href="/en/articles/elgracia-bots/">Why an Elgracia mage changed his mind in 34 milliseconds <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand lang lang-ru" href="/"><span class="brand-mark">H</span><span>HA<span class="brand-e">E</span>NIKEN<span class="brand-dot">.</span></span></a>
+    <a class="brand lang lang-en" href="/en/"><span class="brand-mark">H</span><span>HA<span class="brand-e">E</span>NIKEN<span class="brand-dot">.</span></span></a>
+    <p>© <span data-year>2026</span> Sergey Haeniken</p>
+    <p><span class="lang lang-ru">Санкт-Петербург</span><span class="lang lang-en">Saint Petersburg</span></p>
+  </footer>
+  <button class="return-to-top" type="button" data-return-to-top data-label-ru="Наверх" data-label-en="Back to top" aria-label="Наверх">
+    <span class="energia-buran" aria-hidden="true">
+      <i class="energia-core"><b class="energia-band"></b><b class="energia-mark">ЭНЕРГИЯ</b></i>
+      <i class="energia-booster energia-booster-back-left"></i><i class="energia-booster energia-booster-back-right"></i>
+      <i class="energia-booster energia-booster-left"></i><i class="energia-booster energia-booster-right"></i>
+      <i class="energia-nozzles"></i><i class="buran-orbiter"><b class="buran-tile-line"></b><b class="buran-mark">Б</b><b class="buran-tail"></b></i>
+      <i class="energia-exhaust-glow"></i><i class="energia-plume energia-plume-outer"></i><i class="energia-plume energia-plume-core"></i>
+    </span>
+  </button>
+  <script src="/script.min.js?v=20260803a" defer></script>
+  <script src="/articles/elgracia/series.min.js?v=20261229a" defer></script>
+  <script src="/telemetry.min.js?v=20260803b" defer></script>
+</body>
+</html>

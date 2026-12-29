@@ -8,6 +8,27 @@ const HEIGHT = 630;
 
 const cards = [
   {
+    output: "public/social/elgracia-preview.jpg",
+    image: "public/elgracia/camp-1280.webp",
+    kind: "article",
+    title: ["ELGRACIA", "BEHIND THE", "REALM"],
+    alt: "Connecting the Elgracia launcher, Armory and realm",
+  },
+  {
+    output: "public/social/elgracia-bots-preview.jpg",
+    image: "public/elgracia/tower-1280.webp",
+    kind: "article",
+    title: ["ELGRACIA", "HOW BOTS", "DECIDE"],
+    alt: "Investigating game AI in Elgracia",
+  },
+  {
+    output: "public/social/elgracia-maps-preview.jpg",
+    image: "public/elgracia/town-1280.webp",
+    kind: "article",
+    title: ["ELGRACIA", "BUILDING", "THE WORLD"],
+    alt: "Building and testing the Elgracia world",
+  },
+  {
     output: "public/social/main-preview.jpg",
     image: "public/night-sky-original.jpg",
     kind: "main",

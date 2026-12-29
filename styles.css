@@ -935,3 +935,10 @@ footer > p:last-of-type { justify-self: end; }
   .service-health.is-ok .service-health-light,
   .service-health.is-ok .service-health-light::after { animation: none !important; opacity: 1; transform: none; }
 }
+
+/* Keep the featured Elgracia frame in proportion in both grid layouts. */
+#elgracia img { width: 100%; height: auto; }
+#elgracia .project-top { flex-wrap: wrap; gap: 8px; }
+#elgracia .project-code { width: 100%; }
+#elgracia p { color: #b6c4ce; }
+#elgracia .project-links + .project-links { margin-top: 12px; }

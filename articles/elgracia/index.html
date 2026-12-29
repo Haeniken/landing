@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru" data-language="ru" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="description" content="Четыре сумки, три входа в один мир и лаунчер, который не спал. Как мы связали персонажа в WoW с Оружейной, реплеями и Кузницей Elgracia.">
+  <meta name="author" content="Sergey Haeniken">
+  <link rel="canonical" href="https://haeniken.com/articles/elgracia/">
+  <link rel="alternate" hreflang="ru" href="https://haeniken.com/articles/elgracia/">
+  <link rel="alternate" hreflang="en" href="https://haeniken.com/en/articles/elgracia/">
+  <link rel="alternate" hreflang="x-default" href="https://haeniken.com/articles/elgracia/">
+  <meta property="og:title" content="Куда делись 680 здоровья в Оружейной Elgracia?">
+  <meta property="og:description" content="Четыре сумки, три входа в один мир и лаунчер, который не спал. Как мы связали персонажа в WoW с Оружейной, реплеями и Кузницей Elgracia.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://haeniken.com/articles/elgracia/">
+  <meta property="og:site_name" content="Sergey Haeniken">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://haeniken.com/assets/social/elgracia-preview.jpg">
+  <meta property="og:image:secure_url" content="https://haeniken.com/assets/social/elgracia-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ночной Астранаар в Elgracia">
+  <meta property="article:published_time" content="2026-12-29T11:21:00+03:00">
+  <meta property="article:modified_time" content="2026-12-29T11:21:00+03:00">
+  <meta property="article:author" content="https://haeniken.com/">
+  <meta property="article:section" content="Разработка игровых сервисов">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Куда делись 680 здоровья в Оружейной Elgracia?">
+  <meta name="twitter:description" content="Четыре сумки, три входа в один мир и лаунчер, который не спал. Как мы связали персонажа в WoW с Оружейной, реплеями и Кузницей Elgracia.">
+  <meta name="twitter:image" content="https://haeniken.com/assets/social/elgracia-preview.jpg">
+  <meta name="twitter:image:alt" content="Ночной Астранаар в Elgracia">
+  <title>Куда делись 680 здоровья в Оружейной Elgracia? — Sergey Haeniken</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/articles.min.css?v=20261229a">
+  <link rel="stylesheet" href="/articles/elgracia/series.min.css?v=20261229a">
+  <noscript><link rel="stylesheet" href="/rocket.min.css?v=20260728d"></noscript>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Куда делись 680 здоровья в Оружейной Elgracia?",
+    "description": "Четыре сумки, три входа в один мир и лаунчер, который не спал. Как мы связали персонажа в WoW с Оружейной, реплеями и Кузницей Elgracia.",
+    "inLanguage": "ru",
+    "datePublished": "2026-12-29T11:21:00+03:00",
+    "dateModified": "2026-12-29T11:21:00+03:00",
+    "mainEntityOfPage": "https://haeniken.com/articles/elgracia/",
+    "image": "https://haeniken.com/assets/social/elgracia-preview.jpg",
+    "keywords": ["Elgracia", "WoW", "Rust", "Armory", "HAProxy", "Redis", "C++", "Forge"],
+    "articleSection": "Разработка игровых сервисов",
+    "author": {
+      "@type": "Person",
+      "name": "Sergey Haeniken",
+      "url": "https://haeniken.com/",
+      "sameAs": [
+        "https://github.com/Haeniken",
+        "https://orcid.org/0009-0005-5804-5011"
+      ]
+    },
+    "about": {"@type": "Thing", "name": "Elgracia", "url": "https://elgracia.ru/"}
+  }
+  </script>
+</head>
+<body class="article-page eg-page eg-camp">
+  <a class="skip-link" href="#article">К статье</a>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header article-site-header">
+    <a class="brand lang lang-ru" href="/"><span class="brand-mark">H</span><span>HA<span class="brand-e">E</span>NIKEN<span class="brand-dot">.</span></span></a>
+    <a class="brand lang lang-en" href="/en/"><span class="brand-mark">H</span><span>HA<span class="brand-e">E</span>NIKEN<span class="brand-dot">.</span></span></a>
+    <nav class="nav article-nav" id="article-navigation" aria-label="Навигация статьи">
+      <a class="lang lang-ru" href="/">Главная</a><a class="lang lang-en" href="/en/">Home</a>
+      <a class="lang lang-ru" href="/articles/">Публикации</a><a class="lang lang-en" href="/en/articles/">Publications</a>
+    </nav>
+    <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="article-navigation">
+      <span class="menu-toggle-label"><span class="lang lang-ru">Меню</span><span class="lang lang-en">Menu</span></span>
+      <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+    <div class="header-actions">
+      <a class="language-toggle lang lang-ru" href="/en/articles/elgracia/" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="language-toggle lang lang-en" href="/articles/elgracia/" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+    </div>
+  </header>
+
+  <main id="article">
+    <header class="article-hero">
+      <img class="eg-cover" src="/assets/elgracia/camp-1280.webp" srcset="/assets/elgracia/camp-640.webp 640w, /assets/elgracia/camp-1280.webp 1280w" sizes="(max-width: 650px) 100vw, 70vw" width="1280" height="720" fetchpriority="high" alt="">
+      <div class="article-hero-inner">
+        <p class="eyebrow reveal"><span class="status-light"></span>Elgracia · <span class="lang lang-ru">Разработка игровых сервисов</span><span class="lang lang-en">Game services</span></p>
+        <h1 class="reveal"><span class="lang lang-ru">Куда делись<br><em>680 здоровья?</em></span><span class="lang lang-en">Where did those<br><em>680 points go?</em></span></h1>
+        <p class="article-deck reveal"><span class="lang lang-ru">Четыре сумки, три входа в один мир и лаунчер, который не спал. Как мы связали персонажа в WoW с Оружейной, реплеями и Кузницей Elgracia.</span><span class="lang lang-en">Four bags, three routes to one realm and a launcher that never slept. How we connected a WoW character to the Elgracia Armory, battleground replays and Forge.</span></p>
+        <div class="article-meta reveal"><span>Sergey Haeniken</span><span>Rust · C++ · PHP · Go · Redis · HAProxy</span></div>
+      </div>
+    </header>
+
+    <article class="technical-article">
+      <div class="article-language lang lang-ru" lang="ru">
+        <p class="article-lead">На сайте у моего персонажа было 23 973 здоровья. В игре я открыл окно характеристик и увидел 24 653. Можно было, конечно, закрыть его обратно. Разница в 680 единиц для одетого персонажа на восьмидесятом уровне невелика. Меня смутило, как хорошо она делилась на десять.</p>
+
+        <p>С выносливостью получилось ещё интереснее. В игре 1 787, в <a href="https://elgracia.ru/armory">Оружейной</a> 1 719. Как раз 68 недостающих единиц. Где-то между персонажем и его страницей потерялась вещь. Я смотрел на шлем, кольца, камни, чары. На картинке всё было на месте.</p>
+
+        <p>Если вы играли в WoW, попробуйте вспомнить, какие ещё четыре предмета надеты на персонажа, хотя на нём самом их совершенно не видно.</p>
+
+        <h2>Четыре одинаковых предмета</h2>
+
+        <p>Сумки. Мы сделали улучшенные сумки, каждая даёт по 17 выносливости. Я настолько привык считать их местом для вещей, что в списке экипировки они оказались довольно неожиданной находкой.</p>
+
+        <figure class="eg-panel eg-bags">
+          <figcaption>Примерка в Оружейной</figcaption>
+          <div class="eg-icons"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 18V9h18v9M9 15h42l4 15v20l-5 5H10l-5-5V30Z M6 27l16 7m16 0 16-7M24 28h12v12H24Z"/></svg><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 18V9h18v9M9 15h42l4 15v20l-5 5H10l-5-5V30Z M6 27l16 7m16 0 16-7M24 28h12v12H24Z"/></svg><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 18V9h18v9M9 15h42l4 15v20l-5 5H10l-5-5V30Z M6 27l16 7m16 0 16-7M24 28h12v12H24Z"/></svg><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 18V9h18v9M9 15h42l4 15v20l-5 5H10l-5-5V30Z M6 27l16 7m16 0 16-7M24 28h12v12H24Z"/></svg></div><label>Сколько сумок учесть<input type="range" min="0" max="4" value="0"></label><div class="eg-metrics" aria-live="polite"><div><span>Выносливость</span><b>1719</b></div><div><span>Здоровье</span><b>23973</b></div><div><span>Не хватает</span><b>680</b></div></div>
+          <small>Сдвигайте ползунок. Каждая сумка в этом примере даёт 17 выносливости и 170 здоровья. В игре было 24 653 здоровья.</small>
+        </figure>
+
+        <p>Эльграция появилась в 2011 году. В прошлый раз я занимался ею с 2014-го до конца 2019-го. В профиле на этом сайте от тех лет остались несколько строк про Linux, базы данных и разбор аварийных дампов. А я, пожалуй, лучше всего помню, как быстро приходилось разбираться в C++, когда сервер падал и люди ждали, пока он поднимется.</p>
+
+        <p>Сейчас мы <a href="https://elgracia.ru/about">возвращаемся к Эльграции</a>. Пока идёт тестирование, у меня есть довольно редкая возможность побыть по очереди автором изменения, первым недовольным игроком и человеком, которому потом с этим жить на сервере. За ноябрь и декабрь я успел побывать во всех трёх ролях даже из-за сумок.</p>
+
+        <h2>Сколько раз приходится одевать одного персонажа</h2>
+
+        <p>Попробуйте написать одну функцию, которая вернёт всю экипировку. Для расчёта характеристик мне понадобятся сумки. Для среднего уровня предметов их придётся исключить. Для трёхмерной модели сумки тоже ни к чему, зато с нагрудником возникнет встречная проблема. У него может быть совсем другой внешний вид.</p>
+
+        <p>В Эльграции можно менять облик вещей. Выбранный облик привязан к ячейке экипировки и зависит от активной специализации. Сменили вещь, прежний облик с ней несовместим, и ядро вернуло ей родной вид. Если сайт попытается повторить все эти решения самостоятельно, рано или поздно у нас появится вторая реализация трансмогрификации. Причём отлаживать её придётся по жалобам на то, что шляпа опять не та.</p>
+
+        <p>Поэтому при сохранении персонажа ядро записывает и то, что в итоге видно. В браузере я собираю модель из общих частей по этому списку. В подсказке у предмета остаются его настоящие свойства, с камнями и чарами. В тесте на те самые четыре сумки есть отдельная проверка, что после их удаления средний уровень вещей остался прежним.</p>
+
+        <p>С характеристиками пришлось зайти дальше. Посчитать их на PHP по списку вещей заманчиво, пока не доберёшься до пассивных способностей и порядка применения бонусов. Я вынес расчёт в отдельный процесс на C++ с игровой логикой ядра. Он получает подготовленные данные персонажа и может отработать без подключения к миру, сети и базе. Для сравнения зафиксировал условия. Персонаж здоров, вне боя, в обычном облике, без временных усилений. Сравнивать страницу с друидом, который только что превратился в медведя, по-прежнему занятие неблагодарное.</p>
+
+        <p>У этого решения есть цена. При изменении игровых правил приходится пересматривать и версию расчётчика. Зато я могу дать двум сборкам одного и того же персонажа и положить результаты рядом. С живым игроком такой эксперимент проделать гораздо сложнее. Он уже успел переодеться и улетел по своим делам.</p>
+
+        <h2>Чья это вещь</h2>
+
+        <p>Есть и обратная задача. На <a href="https://elgracia.ru/start">странице начала игры</a> можно посмотреть, как устроен выбор специализации. На восьмидесятом уровне игрок выбирает ветку и, скажем, PvP. Сервер расставляет таланты, устанавливает символы и выдаёт комплект. Десять классов, по три ветки, два режима. Шестьдесят вариантов мы прогнали через Lua из собранного клиентского архива.</p>
+
+        <p>Трудное место в этой кнопке начинается со второго нажатия. Допустим, у меня уже есть два одинаковых кинжала. Один я получил от сервера, другой добыл сам. В первый я успел поставить дорогой камень. Какой из них можно взять для следующего комплекта? А если персонажу нужны оба?</p>
+
+        <p>Модуль запоминает выданный экземпляр по его уникальному номеру. Если вещь лежит в сумке, используем её снова, вместе с моими изменениями. Если я положил её в банк, придётся забрать. Когда для старого снаряжения не хватает места, часть вещей приходит по игровой почте. Запись о выдаче, смена вещей, письма, таланты и символы попадают в одну транзакцию. Иначе после неудачного сохранения пришлось бы выяснять, какая половина переодевания пережила перезапуск.</p>
+
+        <p>Когда я в декабре попробовал собрать всё, из чего состоит Эльграция, у меня получилось 20 репозиториев. В четырнадцати живут отдельные модули. В остальных шести — ядро, лаунчер, основной сайт, Кузница и два аддона. Часть модулей мы дорабатываем на базе открытых проектов. Некоторые изменения живут прямо в дереве ядра. Граница между ними становится особенно хорошо видна, когда ради одной кнопки в клиенте нужно гарантировать сохранность вещей на сервере.</p>
+
+        <p>Утром 29 декабря я заглянул в <a href="https://elgracia.ru/about#core-history-title">историю ElgraciaCore</a>. На тот момент в ней было 363 коммита нашей команды. Мы затронули 2 783 файла, добавили 2 236 752 строки и удалили 138 790. К одним и тем же файлам возвращались по нескольку раз. Вместе с повторами получилось 4 841 изменение файлов.</p>
+
+        <p>А если добавить лаунчер, оба сайта и два <a href="https://elgracia.ru/addons">аддона</a>, получим 594 коммита и 34 193 разных пути к файлам. Всего добавили 2 907 301 строку и удалили 197 386. Модули уже входят в историю ядра, второй раз я их не складывал. Зато в эту арифметику попали и данные, и результаты экспорта. Одна только Оружейная с её россыпью иконок и моделей быстро отучает оценивать труд программиста по числу файлов.</p>
+
+        <h2>Снимок, который можно показать</h2>
+
+        <p>Пока мы переодеваемся, кто-нибудь открывает Оружейную. Представьте, что картинка уже новая, а цифры ещё от предыдущего комплекта. Получим ровно ту же жалобу про здоровье, только искать пропавшие сумки на этот раз бесполезно.</p>
+
+        <p>Раз в час сборщик готовит профили для сайта. В Redis уже лежит предыдущая версия. Новая получает своё место, расчётчик заканчивает работу, сайт сверяет, для какого набора данных и по каким правилам получен результат. Только после этого переключается одна ссылка на готовый набор. Пока расчёт идёт, можно открыть старую страницу целиком и увидеть время её обновления.</p>
+
+        <p>Самое неудобное исключение тут связано с желанием человека убрать персонажа из общего доступа. Час ждать долго. Для проверки видимости есть отдельный индекс с шагом в пять минут. Его сайт проверяет перед чтением профиля. С той же частотой обновляются онлайн и рейтинги. Если очередной замер сорвался, на графике останется пробел. Ноль игроков на сервере означал бы совсем другую историю.</p>
+
+        <h2>Как реплей выдал будущее</h2>
+
+        <p>С <a href="https://elgracia.ru/statistics/battlegrounds">повторами полей боя</a> я поначалу сделал очень удобную для себя вещь. Вывел на карту все маршруты за матч. Сразу видно, где застревают боты, по какой дороге чаще идут к флагу, где собирается толпа. Потом попробовал посмотреть начало боя глазами игрока. Уже на старте было видно, куда побежит противник.</p>
+
+        <p>Для разбора матча целиком у меня осталась тепловая карта. У выбранного персонажа теперь тянется короткий след за последние тридцать секунд. В месте гибели линия обрывается. Пропущен кадр или две соседние позиции отстоят друг от друга хотя бы на 45 ярдов в трёхмерном пространстве — тоже обрыв. Иначе после воскрешения мы очень убедительно рисуем пробежку через гору на кладбище.</p>
+
+        <p>Мой любимый способ смотреть такой бой — начать с конца чьей-нибудь полоски здоровья. Нажатие на эпизод гибели возвращает на десять секунд назад. Видно, когда пошёл урон, сколько пришло лечения. За две секунды до гибели можно посмотреть, сколько противников выбрали персонажа целью и далеко ли ближайший живой лекарь. Теперь хочется спросить, почему тот не лечил. И вот здесь хорошо бы развернуть камеру. Между ними могла стоять стена.</p>
+
+        <h2>Три входа в один мир</h2>
+
+        <p>У игрока, который замер посреди поля, может быть и вполне земная проблема. В конце декабря я разбирался с подвисаниями. В списке миров у нас есть «Россия», «Россия-2» и «Германия». Можно войти через один узел, выбрать другой и найти там всех своих персонажей. Для клиента это разные строчки в знакомом меню. В ядре они ведут в один мир.</p>
+
+        <p>На двух российских входах за HAProxy работают отдельные обратные SSH-туннели. Основной идёт по IPv6, резервный по IPv4. На немецком участке подошло прямое TCP-соединение. Игроку для этого достаточно IPv4. Обычная проверка доступности порта здесь мало что говорит. Туннель может принять соединение и не дождаться ответа от игры. Поэтому прокси ждёт начало приветствия игрового мира.</p>
+
+        <figure class="eg-panel eg-route">
+          <figcaption>До первого ответа мира</figcaption>
+          <div class="eg-line"><span>Россия</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="41" height="6"/></svg><b>57,5</b></div><div class="eg-line"><span>Россия-2</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="41.3" height="6"/></svg><b>57,8</b></div><div class="eg-line"><span>Германия</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="93.7" height="6"/></svg><b>131,2</b></div>
+          <details><summary>Что произойдёт при отказе основного туннеля?</summary>
+            <p>На российских входах штатный интервал проверки основного пути составляет пять секунд. После первого отказа повторяем проверку через секунду. Второй отказ переводит новые соединения на резерв. При немедленных отказах обнаружение занимает примерно от одной до шести секунд, при ожидании ответа дольше. Для возврата нужны две удачные проверки. Уже открытое соединение перенести нельзя, при обрыве игрок заходит заново.</p>
+          </details>
+          <small>Медиана в миллисекундах от начала TCP-подключения до приветствия мира. Одна точка наблюдения, декабрь 2026 года. Игровой пинг измеряется иначе.</small>
+        </figure>
+
+        <p>Тут пригодилась старая привычка со времён дежурств. Когда замеряешь маршруты, чередуй их. Если потратить первые десять минут на один, а следующие десять на другой, можно принять закончившуюся фоновую загрузку за преимущество немецкой связи.</p>
+
+        <p>Я сделал по 180 попыток на маршрут через проводное подключение. В первых 120 на каждом российском входе случилось по одному тайм-ауту. Несколько скачков за секунду совпали на всех трёх направлениях. При этом на игровых SSH-соединениях счётчики повторных передач не выросли. В следующей серии я добавил замер до домашнего шлюза и посмотрел на исходящий трафик своего компьютера.</p>
+
+        <p>Всплески совпали с активной отдачей. Когда она была ниже 10 Мбит/с, прошли все 114 контрольных подключений. Точного места, где вставала очередь, я тогда не установил. Зато теперь, увидев в обсуждении фразу «у меня лагает Германия», я знаю, какой график хочу видеть рядом с графиком сервера.</p>
+
+        <h2>Что делает лаунчер, пока его никто не видит</h2>
+
+        <p>На том же компьютере живёт ещё одна наша программа. Лаунчер я написал на Rust. Одна из самых приятных цифр за декабрь получилась при сравнении двух установок клиента. У тринадцати архивов MPQ различались контрольные суммы. Мы распаковали их и сравнили содержимое. У восьми различия свелись к служебным записям. Занесли в список допустимых ровно эти проверенные варианты. Минус десять с лишним гигабайт повторного скачивания.</p>
+
+        <p>В одном из оставшихся архивов отличалась одна реплика, которую произносит противник, когда вступает в бой. Ради неё хватило 101 312 байт докачки. На все пять архивов вышло 388 МБ вместо 6,3 ГБ. Лаунчер проверяет исходный файл, отдельно полученную разницу и полный собранный архив. Действующий файл заменяется последним.</p>
+
+        <p>А потом я посмотрел, сколько процессорного времени занимает лаунчер, когда вообще ничего не качает.</p>
+
+        <figure class="eg-panel eg-tray">
+          <figcaption>Минута в трее</figcaption>
+          <div class="eg-metrics" aria-live="polite"><div><span>0.2.30</span><b>50,531 с</b></div><div><span>Кандидат</span><b>0,375 с</b></div><div><span>Повтор</span><b>0,344 с</b></div></div>
+          <small>Процессорное время за 60 секунд в Windows после самообновления. В каждом прогоне пропущены первые шесть секунд. Загрузки и раздача выключены, манифест локальный.</small>
+        </figure>
+
+        <p>Долгое время эту ошибку можно было пропускать, честно проверяя свёрнутое окно. При сворачивании на панель задач счётчик стоял. При скрытии в трей цикл обработки событий продолжал опрашивать систему в ожидании перерисовки. У Windows не было особых причин перерисовывать невидимое окно.</p>
+
+        <p>Попробовали просто ждать. В контрольном опыте в очереди остались непрочитанными одиннадцать сообщений из двенадцати. Очень экономная программа, с которой почти невозможно связаться. В итоге обработку сообщений и меню трея перенесли в отдельный этап <code>App::logic</code>. Рисование теперь спокойно можно пропустить. Заодно обнаружилось, что открытое окно установки за десять секунд 596 раз строило один и тот же план файлов. После привязки к изменению состава файлов и манифеста хватило одного раза.</p>
+
+        <p>В отдельном испытании выпущенная версия сама обновилась из трея до 0.2.31 за 14,6 секунды. Окно так и не появилось поверх остальных. Для <a href="https://elgracia.ru/news/launcher">лаунчера</a> это, пожалуй, и есть хороший финал рабочего дня.</p>
+
+        <h2>Что остаётся после исправления</h2>
+
+        <p>Если игрок пишет в <a href="https://forge.elgracia.ru/bugs">Кузницу</a> про недостающее здоровье, я хочу сохранить исходные слова игрока. Особенно если человек указал две цифры и приложил снимок. Стоит переписать заголовок под первую догадку разработчика, и через неделю все будут уверены, что с самого начала речь шла о сумках.</p>
+
+        <p>В нашем трекере задач есть отдельный датированный ответ игроку и внутренний комментарий с результатом проверки и всеми связанными изменениями. Открытые задачи из <a href="https://forge.elgracia.ru/roadmap">дорожной карты</a> попадают на основной сайт. При работе с нейросетью я попросил закрепить в процедуре закрытия задачи одну мелочь. Если исправление разошлось по нескольким проектам, ссылки нужно оставить на каждую часть. Через месяц мне пригодится и тот тест, который запрещает рисовать сумку на персонаже.</p>
+
+        <p>С лекарем из реплея всё оказалось сложнее. Я мог поставить бой на паузу, открыть код и узнать, кого он собирался лечить. Между этим решением и прибавкой на полоске здоровья успевало произойти столько всего, что в итоге мы завели отдельную историю исследований. Началась она с мага, которому до конца заклинания оставалась чуть больше половины секунды.</p>
+      </div>
+      <div class="article-language lang lang-en" lang="en">
+        <p class="article-lead">On the website my character had 23,973 health. I opened the character sheet in the game and saw 24,653. I could, of course, have closed it again. A gap of 680 points is hardly worth worrying about on a well-equipped level 80 character. What bothered me was how neatly it divided by ten.</p>
+
+        <p>Stamina was even more interesting. I had 1,787 in the game and 1,719 in the <a href="https://elgracia.ru/armory">Armory</a>. Exactly 68 points missing. Somewhere between my character and the profile page, a piece of gear had gone astray. I checked the helm, the rings, the gems, the enchants. In the picture everything was there.</p>
+
+        <p>If you’ve played WoW, see if you can remember which four other items your character has equipped even though you can’t see a single one of them on the character.</p>
+
+        <h2>Four of a kind</h2>
+
+        <p>Bags. We’d made some upgraded bags, each worth 17 Stamina. I was so used to thinking of bags as somewhere to put gear that it came as a bit of a surprise to find them on the equipment list.</p>
+
+        <figure class="eg-panel eg-bags">
+          <figcaption>Try the bags in the Armory</figcaption>
+          <div class="eg-icons"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 18V9h18v9M9 15h42l4 15v20l-5 5H10l-5-5V30Z M6 27l16 7m16 0 16-7M24 28h12v12H24Z"/></svg><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 18V9h18v9M9 15h42l4 15v20l-5 5H10l-5-5V30Z M6 27l16 7m16 0 16-7M24 28h12v12H24Z"/></svg><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 18V9h18v9M9 15h42l4 15v20l-5 5H10l-5-5V30Z M6 27l16 7m16 0 16-7M24 28h12v12H24Z"/></svg><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 18V9h18v9M9 15h42l4 15v20l-5 5H10l-5-5V30Z M6 27l16 7m16 0 16-7M24 28h12v12H24Z"/></svg></div><label>Bags included<input type="range" min="0" max="4" value="0"></label><div class="eg-metrics" aria-live="polite"><div><span>Stamina</span><b>1719</b></div><div><span>Health</span><b>23973</b></div><div><span>Missing</span><b>680</b></div></div>
+          <small>Move the slider. Each bag in this example adds 17 Stamina and 170 health. The in-game total was 24,653.</small>
+        </figure>
+
+        <p>Elgracia dates back to 2011. My previous stint on the project ran from 2014 to the end of 2019. A few lines about Linux, databases and crash dumps in my profile on this site are all that’s left of those years here. What I remember most vividly is how quickly you had to get to grips with C++ when the server went down and people were waiting for it to come back up.</p>
+
+        <p>Now we’re <a href="https://elgracia.ru/about">coming back to Elgracia</a>. While we’re testing, I get the rather rare opportunity to take turns being the person who made a change, the first player to complain about it and the person who then has to live with it on the server. Over November and December, the bags alone gave me a go at all three.</p>
+
+        <h2>How many times do you have to dress one character?</h2>
+
+        <p>Try writing a single function that returns everything a character has equipped. I need the bags to calculate stats. I have to leave them out of the average item level. The 3D model has no use for bags either, but the chest piece gives me the opposite problem. It might look like a completely different item.</p>
+
+        <p>In Elgracia you can change the appearance of your gear. The look is tied to an equipment slot and depends on your active specialisation. Swap in a piece that’s incompatible with the old look and the core restores the new item’s original appearance. If the website tries to make all those decisions for itself, sooner or later we’ll have a second implementation of transmogrification. And I’ll be debugging it from complaints that the hat’s wrong again.</p>
+
+        <p>So when the core saves a character, it also records what you can actually see. In the browser I use that list to assemble the model from shared parts. The item tooltip still shows the item’s actual stats, gems and enchants included. The test for those four bags has a separate check that removing them leaves the average item level unchanged.</p>
+
+        <p>For character stats I had to go a step further. Working them out in PHP from a list of items sounds tempting until you get to passive abilities and the order in which bonuses apply. I moved the calculation into a separate C++ process that uses the game logic from the core. It takes a prepared set of character data and can run offline, with no connection to the game world or the database. I fixed the conditions for comparisons. The character is at full health, out of combat, in normal form and free of temporary buffs. Comparing the page with a druid who’s just turned into a bear is still a thankless task.</p>
+
+        <p>There’s a price to pay. Whenever the rules change in the game, I have to review which version of the calculator we’re running. In return, I can feed the same character to two builds and put the results side by side. Try doing that with a live player. They’ve already changed gear and flown off to get on with their day.</p>
+
+        <h2>Whose dagger is it?</h2>
+
+        <p>Sometimes the job runs in the other direction. The <a href="https://elgracia.ru/start">getting started guide</a> shows how you choose a specialisation. At level 80 you pick a talent tree and, say, PvP. The server assigns your talent points, equips your glyphs and gives you a set of gear. Ten classes, three trees apiece, two modes. We ran all sixty combinations through the Lua code from the packaged client archive.</p>
+
+        <p>The tricky part of that button is what happens the second time you press it. Say I already have two identical daggers. The server gave me one and I earned the other myself. I’ve put an expensive gem in the first one. Which dagger can the server use for my next set? What if my character needs both?</p>
+
+        <p>The module keeps track of the exact item it issued by its unique ID. If it’s in my bag, we reuse it, complete with my modifications. If I’ve put it in the bank, I’ll have to go and get it. If there’s too little room for the old gear, some of it arrives by in-game mail. The record of what we issued, the equipment changes, the mail, the talents and the glyphs all go into a single transaction. Otherwise, after a failed save, we’d have to work out which half of the outfit change had survived the restart.</p>
+
+        <p>When I took stock in December, I counted 20 repositories for the main product. Fourteen were for individual modules. The other six covered the core, the launcher, the main site, Forge and two add-ons. Some of our modules build on open-source projects. Some changes go straight into the core source tree. You get a particularly good sense of where the boundary lies when a single button in the client means you have to guarantee the safety of someone’s belongings on the server.</p>
+
+        <p>On the morning of 29 December I opened the <a href="https://elgracia.ru/about#core-history-title">ElgraciaCore history</a>. The team history shown there covered 363 commits and 2,783 files, with 2,236,752 lines added and 138,790 deleted. Count a file again each time we touched it and you get 4,841 file changes.</p>
+
+        <p>Add the launcher, both websites and two <a href="https://elgracia.ru/addons">add-ons</a> and the figures come to 594 commits, 34,193 distinct file paths, 2,907,301 lines added and 197,386 deleted. The core history already includes the modules so I counted them once. Those totals include data and generated exports. The Armory alone, with its collection of icons and models, soon cures you of judging a programmer’s work by the number of files.</p>
+
+        <h2>A snapshot fit to publish</h2>
+
+        <p>While we’re changing gear, someone opens the Armory. Imagine the picture already shows the new set but the numbers still belong to the old one. We’ll get exactly the same complaint about missing health, and this time we can spend all day looking for missing bags.</p>
+
+        <p>Once an hour a background job prepares character profiles for the site. Redis already holds the previous version. The new one gets its own space, the calculator finishes its work and the site checks which data and which set of rules produced the result. Only then do we switch a single pointer to the finished dataset. While the calculations are running, you can still open the previous version of the page in full and see when it was updated.</p>
+
+        <p>The awkward exception is when someone wants to take their character off public view. An hour is a long time to wait. We keep a separate visibility index that’s refreshed every five minutes. The site checks it before reading the profile. Player counts and rankings update at the same interval. If we miss a reading, we leave a gap in the graph. Zero players online would tell quite a different story.</p>
+
+        <h2>The replay that gave away the ending</h2>
+
+        <p>When I first worked on <a href="https://elgracia.ru/statistics/battlegrounds">battleground replays</a>, I built something I found enormously useful. I plotted everyone’s route for the entire match on the map. At a glance I could see where bots got stuck, which road they favoured on the way to the flag and where crowds gathered. Then I tried watching the opening of a match through a player’s eyes. Right there at the start I could see where the enemy was going to run.</p>
+
+        <p>I kept a heat map for looking at the match as a whole. The selected character now leaves a short trail covering the past thirty seconds. The line breaks where the character dies. It also breaks if a frame is missing or if two consecutive positions are at least 45 yards apart in three dimensions. Otherwise, when someone comes back to life, we draw a very convincing run straight through a mountain to the graveyard.</p>
+
+        <p>My favourite way to watch a match is to start where somebody’s health bar runs out. Click on a death and you go back ten seconds. You can see when the damage started coming in and how much healing got through. Two seconds before the character died, how many opponents had them targeted? How far away was the nearest living healer on their team? By now I’m itching to ask why the healer didn’t heal them. This is where I’d quite like to turn the camera round. There might have been a wall between them.</p>
+
+        <h2>Three ways into one world</h2>
+
+        <p>A player frozen in the middle of a field might have a fairly mundane problem. In late December I was investigating intermittent freezes. Our realm list has entries for Russia, Russia 2 and Germany. You can log in through one, switch to another and find all your characters there. The client gives you separate entries in a familiar menu. In the core they all lead to the same world.</p>
+
+        <p>Each Russian entry point has its own reverse SSH tunnels behind HAProxy. The primary tunnel runs over IPv6 and the backup over IPv4. A direct TCP connection worked well for the German leg. All the player needs is IPv4. A routine port check tells you very little here. A tunnel can accept a connection and never get a reply from the game. So the proxy waits for the opening bytes of the world server’s greeting.</p>
+
+        <figure class="eg-panel eg-route">
+          <figcaption>Time to the first world response</figcaption>
+          <div class="eg-line"><span>Russia</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="41" height="6"/></svg><b>57.5</b></div><div class="eg-line"><span>Russia 2</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="41.3" height="6"/></svg><b>57.8</b></div><div class="eg-line"><span>Germany</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="93.7" height="6"/></svg><b>131.2</b></div>
+          <details><summary>What happens if the primary tunnel fails?</summary>
+            <p>The primary path on each Russian route is normally checked every five seconds. A failed check triggers a retry after one second. A second failure switches new connections to the backup. Detection takes roughly one to six seconds for immediate failures and longer for timeouts. Two successful checks restore the primary path. Existing connections cannot migrate. Anyone disconnected has to log back in.</p>
+          </details>
+          <small>Median milliseconds from starting TCP to receiving the world greeting. One vantage point, December 2026. In-game latency is a separate measurement.</small>
+        </figure>
+
+        <p>An old habit from my days on call came in handy here. When you measure routes, alternate between them. Spend ten minutes on one and the next ten on another and you might give the German connection credit for a background download finishing.</p>
+
+        <p>I made 180 attempts per route over a wired connection. In the first 120, each Russian entry point timed out once. Several spikes of over a second hit all three routes at the same time. Meanwhile, the retransmission counters on the game’s SSH connections hadn’t budged. In the next round I added a measurement to my home gateway and took a look at the outgoing traffic on my computer.</p>
+
+        <p>The spikes coincided with heavy uploads. When the upload rate was below 10 Mbit/s, all 114 test connections went through. I never pinned down exactly where the queue was building up that day. But now whenever someone says ‘Germany’s lagging for me’, I know which graph I’d like to see alongside the server’s.</p>
+
+        <h2>What the launcher gets up to when nobody’s looking</h2>
+
+        <p>Another piece of our software lives on that same computer. I wrote the launcher in Rust. One of December’s most satisfying figures came out of a comparison of two client installations. Thirteen MPQ archives had different checksums. We unpacked them and compared the contents. In eight of them the only differences were in the archive metadata. We added those exact, verified variants to the list we accept. That saved over ten gigabytes of repeat downloads.</p>
+
+        <p>In one of the remaining archives, the only difference was a single voice line an enemy delivers as it enters combat. The download to fix that came to 101,312 bytes. Across all five archives we got it down to 388 MB from 6.3 GB. The launcher checks the original file, the downloaded delta and the entire rebuilt archive. Replacing the file in use is the very last step.</p>
+
+        <p>Then I took a look at how much CPU time the launcher was using when it wasn’t downloading anything at all.</p>
+
+        <figure class="eg-panel eg-tray">
+          <figcaption>One minute in the system tray</figcaption>
+          <div class="eg-metrics" aria-live="polite"><div><span>0.2.30</span><b>50.531 s</b></div><div><span>Candidate</span><b>0.375 s</b></div><div><span>Repeat</span><b>0.344 s</b></div></div>
+          <small>CPU time over 60 seconds on Windows after a self-update. The first six seconds of each run were excluded. Downloads and sharing were disabled, using a local manifest.</small>
+        </figure>
+
+        <p>You could have missed this bug for ages while diligently testing the minimised window. Minimise it to the taskbar and the counter stood still. Hide it in the system tray and the event loop kept polling the system, waiting for a repaint. Windows had very little reason to repaint an invisible window.</p>
+
+        <p>We tried simply waiting. In a controlled test, eleven out of twelve messages sat unread in the queue. An admirably economical program, almost impossible to get hold of. In the end we moved message handling and the tray menu into a separate stage, <code>App::logic</code>. Now we can safely skip drawing. Along the way we found that, left open for ten seconds, the installer window built exactly the same file plan 596 times. We tied the calculation to changes in the file list and the manifest. A single pass now did the job.</p>
+
+        <p>In a separate test the released launcher updated itself to 0.2.31 from the tray in 14.6 seconds. Its window never popped up over anything else. For a <a href="https://elgracia.ru/news/launcher">launcher</a>, I’d call that a good end to a day’s work.</p>
+
+        <h2>What survives the fix</h2>
+
+        <p>If someone reports missing health in <a href="https://forge.elgracia.ru/bugs">Forge</a>, I want to keep the player’s original words. Especially if they’ve given us two numbers and a screenshot. Rewrite the title around the developer’s first hunch and a week later everyone will be convinced it was about bags all along.</p>
+
+        <p>We keep a separate, dated reply to the player and an internal comment with the results of our checks and links to all the changes involved. Open plans from the <a href="https://forge.elgracia.ru/roadmap">roadmap</a> feed through to the main site. While working with an AI assistant I asked it to put one small detail into the procedure for closing an issue. If a fix spans several projects, leave a link to every part of it. A month from now I’ll even want to find the test that stops us drawing a bag on a character.</p>
+
+        <p>The healer in the replay turned out to be a trickier case. I could pause the match, open the code and find out who the healer meant to heal. So much could happen between that decision and the health bar ticking up that we ended up keeping a separate record of our investigations. It began with a mage who had just over half a second left on a cast.</p>
+      </div>
+    </article>
+    <section class="eg-more">
+      <h2><span class="lang lang-ru">Ещё об Эльграции</span><span class="lang lang-en">More on Elgracia</span></h2>
+      <a class="lang lang-ru" href="/articles/elgracia-bots/">Почему маг в Elgracia передумал за 34 миллисекунды? <span aria-hidden="true">→</span></a>
+      <a class="lang lang-en" href="/en/articles/elgracia-bots/">Why an Elgracia mage changed his mind in 34 milliseconds <span aria-hidden="true">→</span></a>
+      <a class="lang lang-ru" href="/articles/elgracia-maps/">Почему в Изумрудном Сне трава росла по линейке? <span aria-hidden="true">→</span></a>
+      <a class="lang lang-en" href="/en/articles/elgracia-maps/">Why grass grew in a straight line in the Emerald Dream <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand lang lang-ru" href="/"><span class="brand-mark">H</span><span>HA<span class="brand-e">E</span>NIKEN<span class="brand-dot">.</span></span></a>
+    <a class="brand lang lang-en" href="/en/"><span class="brand-mark">H</span><span>HA<span class="brand-e">E</span>NIKEN<span class="brand-dot">.</span></span></a>
+    <p>© <span data-year>2026</span> Sergey Haeniken</p>
+    <p><span class="lang lang-ru">Санкт-Петербург</span><span class="lang lang-en">Saint Petersburg</span></p>
+  </footer>
+  <button class="return-to-top" type="button" data-return-to-top data-label-ru="Наверх" data-label-en="Back to top" aria-label="Наверх">
+    <span class="energia-buran" aria-hidden="true">
+      <i class="energia-core"><b class="energia-band"></b><b class="energia-mark">ЭНЕРГИЯ</b></i>
+      <i class="energia-booster energia-booster-back-left"></i><i class="energia-booster energia-booster-back-right"></i>
+      <i class="energia-booster energia-booster-left"></i><i class="energia-booster energia-booster-right"></i>
+      <i class="energia-nozzles"></i><i class="buran-orbiter"><b class="buran-tile-line"></b><b class="buran-mark">Б</b><b class="buran-tail"></b></i>
+      <i class="energia-exhaust-glow"></i><i class="energia-plume energia-plume-outer"></i><i class="energia-plume energia-plume-core"></i>
+    </span>
+  </button>
+  <script src="/script.min.js?v=20260803a" defer></script>
+  <script src="/articles/elgracia/series.min.js?v=20261229a" defer></script>
+  <script src="/telemetry.min.js?v=20260803b" defer></script>
+</body>
+</html>

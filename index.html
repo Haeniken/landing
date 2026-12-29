@@ -31,7 +31,7 @@
   <meta name="twitter:image:alt" content="Sergey Haeniken — DevOps / DevSecOps / SRE">
   <title>Sergey Haeniken — DevOps / DevSecOps / SRE</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.min.css?v=20261016b">
+  <link rel="stylesheet" href="/styles.min.css?v=20261229a">
   <noscript><link rel="stylesheet" href="/rocket.min.css?v=20260728d"></noscript>
   <script type="application/ld+json">
   {
@@ -40,7 +40,7 @@
     "@id": "https://haeniken.com/#profile-page",
     "url": "https://haeniken.com/",
     "inLanguage": "ru",
-    "dateModified": "2026-07-28T13:32:05+03:00",
+    "dateModified": "2026-12-29T11:21:00+03:00",
     "mainEntity": {
       "@type": "Person",
       "@id": "https://haeniken.com/#sergey-haeniken",
@@ -193,6 +193,19 @@
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Elgracia",
+        "url": "https://elgracia.ru/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Windows",
+        "contributor": {"@type": "Person", "name": "Sergey Haeniken"},
+        "subjectOf": [
+          {"@type": "TechArticle", "url": "https://haeniken.com/articles/elgracia/"},
+          {"@type": "TechArticle", "url": "https://haeniken.com/articles/elgracia-bots/"},
+          {"@type": "TechArticle", "url": "https://haeniken.com/articles/elgracia-maps/"}
+        ]
+      },
       {
         "@type": "SoftwareSourceCode",
         "name": "GitOps Traefik Panel",
@@ -536,6 +549,28 @@
               <a class="lang lang-en" href="/en/articles/astrodome/">Astrodome <span aria-hidden="true">→</span></a>
               <a href="https://astrosferum.com/" target="_blank" rel="noreferrer">astrosferum.com <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/Haeniken/bot_astrosferum" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card project-featured reveal" id="elgracia">
+          <div class="project-top"><span>C++ / RUST / GAME AI</span><span><span class="lang lang-ru">ТЕСТИРОВАНИЕ</span><span class="lang lang-en">TESTING</span></span></div>
+          <div class="project-code">
+            <img src="/assets/elgracia/town-640.webp" srcset="/assets/elgracia/town-640.webp 640w, /assets/elgracia/town-1280.webp 1280w" sizes="(max-width: 650px) 90vw, 36vw" alt="Пруд и мосты у дворца в Заречье" loading="lazy" decoding="async" width="640" height="360">
+          </div>
+          <div>
+            <h3>Elgracia</h3>
+            <p><span class="lang lang-ru">Возвращаюсь к серверу WoW, которым занимался до 2019 года. В новой Эльграции я работаю над ядром и поведением ботов, делаю лаунчер, Оружейную и повторы боёв, строю город в Изумрудном Сне. В трёх статьях рассказываю, что получилось и где пришлось начинать заново.</span><span class="lang lang-en">I’m back working on the WoW server I helped run until 2019. I work on the core and bot behaviour, build the launcher, Armory and replays, and design a city in the Emerald Dream. Three stories about what worked and where we had to start over.</span></p>
+            <div class="project-links">
+              <a class="lang lang-ru" href="/articles/elgracia/">Лаунчер и сайты <span aria-hidden="true">→</span></a>
+              <a class="lang lang-en" href="/en/articles/elgracia/">Launcher and sites <span aria-hidden="true">→</span></a>
+              <a class="lang lang-ru" href="/articles/elgracia-bots/">Ядро и ИИ ботов <span aria-hidden="true">→</span></a>
+              <a class="lang lang-en" href="/en/articles/elgracia-bots/">Core and game AI <span aria-hidden="true">→</span></a>
+              <a class="lang lang-ru" href="/articles/elgracia-maps/">Карты и текстуры <span aria-hidden="true">→</span></a>
+              <a class="lang lang-en" href="/en/articles/elgracia-maps/">Maps and textures <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="project-links">
+              <a href="https://elgracia.ru/" target="_blank" rel="noreferrer">elgracia.ru <span aria-hidden="true">↗</span></a>
+              <a href="https://forge.elgracia.ru/" target="_blank" rel="noreferrer"><span class="lang lang-ru">Кузница</span><span class="lang lang-en">Forge</span> <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>

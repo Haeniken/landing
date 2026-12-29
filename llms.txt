@@ -11,6 +11,12 @@
 
 - [Publications in Russian](https://haeniken.com/articles/): index of technical articles.
 - [Publications in English](https://haeniken.com/en/articles/): English publication index.
+- [Elgracia · Where did 680 health go in the Elgracia Armory? (Russian)](https://haeniken.com/articles/elgracia/) — Four bags, three routes to one realm and a launcher that never slept. How we connected a WoW character to the Elgracia Armory, battleground replays and Forge.
+- [Elgracia · Where did 680 health go in the Elgracia Armory? (English)](https://haeniken.com/en/articles/elgracia/) — Four bags, three routes to one realm and a launcher that never slept. How we connected a WoW character to the Elgracia Armory, battleground replays and Forge.
+- [Elgracia · Why an Elgracia mage changed his mind in 34 milliseconds (Russian)](https://haeniken.com/articles/elgracia-bots/) — What a failed attempt to train a neural network in WoW duels taught me about game AI, battleground replays and checking our own conclusions with Codex.
+- [Elgracia · Why an Elgracia mage changed his mind in 34 milliseconds (English)](https://haeniken.com/en/articles/elgracia-bots/) — What a failed attempt to train a neural network in WoW duels taught me about game AI, battleground replays and checking our own conclusions with Codex.
+- [Elgracia · Why grass grew in a straight line in the Emerald Dream (Russian)](https://haeniken.com/articles/elgracia-maps/) — Building Zarechye in Elgracia, tracking a stripe through the grass, lettering WoW maps in Russian and turning debugging experience into tools and skills for AI agents.
+- [Elgracia · Why grass grew in a straight line in the Emerald Dream (English)](https://haeniken.com/en/articles/elgracia-maps/) — Building Zarechye in Elgracia, tracking a stripe through the grass, lettering WoW maps in Russian and turning debugging experience into tools and skills for AI agents.
 - [BGP and BFD in a small production network](https://haeniken.com/articles/network-ha/): Russian practical article about primary WireGuard, backup IPsec, FRR path selection, BFD, monitoring and an operational runbook.
 - [BGP and BFD in a small production network — English](https://haeniken.com/en/articles/network-ha/): English version of the resilient-network article.
 - [Engineering decision map: from 504 to a slow SQL query](https://haeniken.com/articles/incident-504/): Russian incident-analysis article tracing a gateway timeout through Nginx, Apache, PHP session locking and MariaDB query planning.
