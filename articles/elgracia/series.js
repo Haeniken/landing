@@ -2,6 +2,19 @@
 (() => {
   const language = document.documentElement.lang;
   const article = document.querySelector(`.article-language.lang-${language}`);
+  // Keep the floating return button clear of controls on narrow screens.
+  const rocket = document.querySelector("[data-return-to-top]");
+  if (rocket && "IntersectionObserver" in window) {
+    const visible = new Set();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      rocket.classList.toggle("eg-over-panel", visible.size > 0);
+    });
+    for (const panel of article.querySelectorAll(".eg-panel, .eg-puzzle")) observer.observe(panel);
+  }
   const numbers = new Intl.NumberFormat(language);
   const metrics = (panel, values) => {
     panel.querySelectorAll(".eg-metrics b").forEach((value, i) => {
@@ -83,7 +96,7 @@
         frames.push(row.slice(2).map((value, i) => value ?? previous[i]));
       }
       const time = find('input[type="range"]');
-      const join = find('input[type="checkbox"]');
+      const join = find('input[type="checkbox"]:not(.eg-show-labels)');
       const player = find("select");
       const [back, play, forward] = replay.querySelectorAll(".eg-transport button");
       const readings = replay.querySelectorAll(".eg-readings b");
@@ -93,6 +106,11 @@
       // Coordinates are tenths of a yard. North is up and east is right.
       const point = ([x, y]) => [1320 - y / 10, 1380 - x / 10];
       const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) / 10;
+      const labels = [...replay.querySelectorAll(".eg-battlemap span")];
+      const bases = Array.from(replay.querySelectorAll(".eg-bases g"), (base) => {
+        const { e: x, f: y } = base.transform.baseVal.getItem(0).matrix;
+        return { x, y };
+      });
       const units = frames[0].map((_, i) => {
         if (i) {
           const team = i < 15 ? t("Альянс", "Alliance") : t("Орда", "Horde");
@@ -130,7 +148,18 @@
         }
         const focus = find(".eg-focus");
         focus.setAttribute("visibility", "visible");
-        focus.setAttribute("transform", "translate(" + point(current) + ")");
+        const [px, py] = point(current);
+        focus.setAttribute("transform", "translate(" + [px, py] + ")");
+        // A label can move above its base to keep the tracked player in view.
+        // Leave the Smithy room between the two northern and two southern bases.
+        const [stables, smithy, farm, mill, mine] = bases.map(({ x, y }) =>
+          Math.abs(px - x) < 133 && py - y > 26 && py - y < 138
+        );
+        const middle = smithy || mill;
+        const above = [stables || middle, middle, farm, mill, mine || middle];
+        labels.forEach((label, i) => {
+          label.classList.toggle("eg-above", above[i]);
+        });
         focus.classList.toggle("eg-fallen", !current[3]);
         let track = "", gaps = "", jump = 0;
         for (let s = Math.max(1, now - 29); s <= now; s++) {

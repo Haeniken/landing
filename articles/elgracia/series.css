@@ -32,6 +32,7 @@
 .eg-page .technical-article h2 { font-size: clamp(30px, 4vw, 51px); line-height: 1.06; text-wrap: balance; }
 .eg-page .technical-article a { color: #08666f; text-decoration: underline; text-underline-offset: .18em; }
 .eg-panel, .eg-puzzle {
+  color-scheme: dark;
   background: var(--ink);
   color: #e8f4f3;
   padding: clamp(20px, 4vw, 44px);
@@ -112,18 +113,38 @@ html[data-language="ru"] .eg-more a.lang-ru, html[data-language="en"] .eg-more a
 }
 
 .eg-score, .eg-readings, .eg-scenes, .eg-transport { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
-.eg-score { margin-bottom: 12px; font-size: 15px; font-weight: 700; color: var(--cyan); }
-.eg-score span + span { color: var(--orange); }
+.eg-score { margin-bottom: 12px; font-size: 16px; font-weight: 700; color: #94edf0; }
+.eg-score span + span { color: #ff9981; }
 .eg-field { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: center; }
-.eg-field svg { width: 100%; display: block; border: 1px solid #335165; }
+.eg-battlemap { position: relative; min-width: 0; border: 1px solid #335165; container-type: inline-size; }
+.eg-battlemap svg { width: 100%; display: block; }
+/* Native labels stay legible when mobile browsers recolour SVG strokes. */
+.eg-battlemap span {
+  position: absolute; transform: translateX(-50%); white-space: nowrap;
+  color: #f5fbff; background: #071523; border: 1px solid #486278; border-radius: 4px;
+  padding: 2px 6px; font-size: 13px; font-size: clamp(12px, 4cqi, 14px);
+  font-weight: 650; line-height: 1.25; pointer-events: none;
+}
+.eg-field:has(.eg-show-labels:not(:checked)) .eg-battlemap span { display: none; }
+.eg-replay .eg-console label + label { margin-top: 10px; }
+.eg-battlemap .eg-stables { left: 18.75%; top: 36.5%; }
+.eg-battlemap .eg-smithy { left: 42.66%; top: 62.9%; }
+.eg-battlemap .eg-farm { left: 69.69%; top: 86.67%; }
+.eg-battlemap .eg-mill { left: 26.72%; top: 79.72%; }
+.eg-battlemap .eg-mine { left: 73.75%; top: 39.3%; }
+.eg-battlemap .eg-above { transform: translate(-50%, -100%) translateY(-15cqi); }
+@media (max-width: 1000px) {
+  .eg-page .return-to-top.eg-over-panel:not(:focus-visible):not(.is-launching) {
+    visibility: hidden; opacity: 0; pointer-events: none;
+  }
+}
 .eg-bases { fill: #d7efff; stroke: #8db4bb; }
 .eg-bases circle { fill: #73d5da0a; stroke-width: 2; stroke-dasharray: 4 5; }
-.eg-bases text { text-anchor: middle; font-weight: 600; font-size: 24px; stroke: var(--ink); stroke-width: 6; paint-order: stroke; }
 .eg-units { stroke: var(--ink); stroke-width: 2; }
 .eg-focus, .eg-track, .eg-jump { fill: none; stroke: white; stroke-width: 5; stroke-linecap: round; }
 .eg-jump { stroke: #ffc078; stroke-dasharray: 8 12; }
 .eg-fallen circle + circle { fill: var(--ink); stroke-width: 3; }
-.eg-clock { margin: 0 0 12px; color: #b6c4ce; font-size: 14px; }
+.eg-clock { margin: 0 0 12px; color: #d3e2ed; font-size: 14px; }
 .eg-clock b { font-size: 28px; color: white; }
 .eg-console { min-width: 0; }
 .eg-replay .eg-console input[type="range"] { margin: 0; }
@@ -134,7 +155,7 @@ html[data-language="ru"] .eg-more a.lang-ru, html[data-language="en"] .eg-more a
 }
 .eg-replay button:hover { border-color: var(--cyan); }
 .eg-transport button { flex: 1; }
-.eg-transport button:nth-child(2) { background: var(--cyan); color: var(--ink); }
+.eg-transport button:nth-child(2) { background: #0a6069; border-color: #58bbc2; color: #fff; }
 .eg-readings { margin: 18px 0 10px; font-size: 13px; color: #c4d2d7; }
 .eg-readings b { display: block; font-size: 19px; color: var(--cyan); }
 .eg-verdict { font-size: 14px; min-height: 4.5em; color: #ffcb99; }
@@ -142,7 +163,7 @@ html[data-language="ru"] .eg-more a.lang-ru, html[data-language="en"] .eg-more a
 .eg-scenes button { flex: 1 1 auto; }
 @media (max-width: 760px) {
   .eg-field { grid-template-columns: 1fr; gap: 16px; }
-  .eg-field svg { max-width: 380px; margin: auto; }
+  .eg-battlemap { width: 100%; max-width: 380px; margin: auto; }
   .eg-clock { float: right; margin: 0; }
   .eg-clock b { font-size: inherit; }
   .eg-scenes { display: grid; grid-template-columns: 1fr 1fr; }

@@ -36,7 +36,7 @@
   <title>Куда делись 680 здоровья в Оружейной Elgracia? — Sergey Haeniken</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/articles.min.css?v=20261229a">
-  <link rel="stylesheet" href="/articles/elgracia/series.min.css?v=20261229b">
+  <link rel="stylesheet" href="/articles/elgracia/series.min.css?v=20261229c">
   <noscript><link rel="stylesheet" href="/rocket.min.css?v=20260728d"></noscript>
   <script type="application/ld+json">
   {
@@ -158,19 +158,26 @@
           <figcaption>350 ярдов за секунду</figcaption>
           <div class="eg-score"><span>Альянс <b>0</b></span><span>Орда <b>0</b></span></div>
           <div class="eg-field">
-            <svg viewBox="0 0 640 720" aria-hidden="true">
-              <defs>
-                <pattern id="grid-ru" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#264052" stroke-width="1.5"/></pattern>
-                <radialGradient id="glow-ru"><stop offset="0" stop-color="#214554"/><stop offset="1" stop-color="#0b1c2b"/></radialGradient>
-              </defs>
-              <rect width="640" height="720" fill="url(#glow-ru)"/>
-              <rect width="640" height="720" fill="url(#grid-ru)"/>
-              <g class="eg-bases"><g transform="translate(120 213)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Конюшня</text></g><g transform="translate(273 403)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Кузница</text></g><g transform="translate(446 574)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Ферма</text></g><g transform="translate(171 524)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Лесопилка</text></g><g transform="translate(472 233)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Шахта</text></g></g>
-              <g class="eg-units"></g>
-              <path class="eg-track"/>
-              <path class="eg-jump"/>
-              <g class="eg-focus" visibility="hidden"><circle r="20"/><circle r="7"/></g>
-            </svg>
+            <div class="eg-battlemap" aria-hidden="true">
+              <svg viewBox="0 0 640 720" aria-hidden="true">
+                <defs>
+                  <pattern id="grid-ru" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#264052" stroke-width="1.5"/></pattern>
+                  <radialGradient id="glow-ru"><stop offset="0" stop-color="#214554"/><stop offset="1" stop-color="#0b1c2b"/></radialGradient>
+                </defs>
+                <rect width="640" height="720" fill="url(#glow-ru)"/>
+                <rect width="640" height="720" fill="url(#grid-ru)"/>
+                <g class="eg-bases"><g transform="translate(120 213)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/></g><g transform="translate(273 403)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/></g><g transform="translate(446 574)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/></g><g transform="translate(171 524)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/></g><g transform="translate(472 233)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/></g></g>
+                <g class="eg-units"></g>
+                <path class="eg-track"/>
+                <path class="eg-jump"/>
+                <g class="eg-focus" visibility="hidden"><circle r="20"/><circle r="7"/></g>
+              </svg>
+              <span class="eg-stables">Конюшня</span>
+              <span class="eg-smithy">Кузница</span>
+              <span class="eg-farm">Ферма</span>
+              <span class="eg-mill">Лесопилка</span>
+              <span class="eg-mine">Шахта</span>
+            </div>
             <div class="eg-console">
               <div class="eg-clock"><b>02:30</b><span> / 21:25</span></div>
               <label>Время боя<input type="range" min="0" max="1285" value="150" disabled></label>
@@ -179,6 +186,7 @@
               </div>
               <label>За кем следить<select disabled><option>Воин · Альянс 01</option></select></label>
               <label><input type="checkbox" checked disabled> Соединять все точки</label>
+              <label><input class="eg-show-labels" type="checkbox" checked> Названия на карте</label>
               <div class="eg-readings"><span>Здоровье <b>0%</b></span><span>За секунду <b>350.1</b></span></div>
               <div class="eg-verdict" role="status">Загружаю запись…</div>
             </div>
@@ -274,19 +282,26 @@
           <figcaption>350 yards in a second</figcaption>
           <div class="eg-score"><span>Alliance <b>0</b></span><span>Horde <b>0</b></span></div>
           <div class="eg-field">
-            <svg viewBox="0 0 640 720" aria-hidden="true">
-              <defs>
-                <pattern id="grid-en" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#264052" stroke-width="1.5"/></pattern>
-                <radialGradient id="glow-en"><stop offset="0" stop-color="#214554"/><stop offset="1" stop-color="#0b1c2b"/></radialGradient>
-              </defs>
-              <rect width="640" height="720" fill="url(#glow-en)"/>
-              <rect width="640" height="720" fill="url(#grid-en)"/>
-              <g class="eg-bases"><g transform="translate(120 213)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Stables</text></g><g transform="translate(273 403)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Blacksmith</text></g><g transform="translate(446 574)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Farm</text></g><g transform="translate(171 524)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Lumber Mill</text></g><g transform="translate(472 233)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/><text y="71">Gold Mine</text></g></g>
-              <g class="eg-units"></g>
-              <path class="eg-track"/>
-              <path class="eg-jump"/>
-              <g class="eg-focus" visibility="hidden"><circle r="20"/><circle r="7"/></g>
-            </svg>
+            <div class="eg-battlemap" aria-hidden="true">
+              <svg viewBox="0 0 640 720" aria-hidden="true">
+                <defs>
+                  <pattern id="grid-en" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#264052" stroke-width="1.5"/></pattern>
+                  <radialGradient id="glow-en"><stop offset="0" stop-color="#214554"/><stop offset="1" stop-color="#0b1c2b"/></radialGradient>
+                </defs>
+                <rect width="640" height="720" fill="url(#glow-en)"/>
+                <rect width="640" height="720" fill="url(#grid-en)"/>
+                <g class="eg-bases"><g transform="translate(120 213)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/></g><g transform="translate(273 403)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/></g><g transform="translate(446 574)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/></g><g transform="translate(171 524)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/></g><g transform="translate(472 233)"><circle r="40"/><path d="M-9 0 0 -9 9 0 0 9Z"/></g></g>
+                <g class="eg-units"></g>
+                <path class="eg-track"/>
+                <path class="eg-jump"/>
+                <g class="eg-focus" visibility="hidden"><circle r="20"/><circle r="7"/></g>
+              </svg>
+              <span class="eg-stables">Stables</span>
+              <span class="eg-smithy">Blacksmith</span>
+              <span class="eg-farm">Farm</span>
+              <span class="eg-mill">Lumber Mill</span>
+              <span class="eg-mine">Gold Mine</span>
+            </div>
             <div class="eg-console">
               <div class="eg-clock"><b>02:30</b><span> / 21:25</span></div>
               <label>Match time<input type="range" min="0" max="1285" value="150" disabled></label>
@@ -295,6 +310,7 @@
               </div>
               <label>Follow<select disabled><option>Warrior · Alliance 01</option></select></label>
               <label><input type="checkbox" checked disabled> Join every position</label>
+              <label><input class="eg-show-labels" type="checkbox" checked> Map labels</label>
               <div class="eg-readings"><span>Health <b>0%</b></span><span>Last second <b>350.1</b></span></div>
               <div class="eg-verdict" role="status">Loading recording…</div>
             </div>
@@ -357,7 +373,7 @@
     </span>
   </button>
   <script src="/script.min.js?v=20260803a" defer></script>
-  <script src="/articles/elgracia/series.min.js?v=20261229b" defer></script>
+  <script src="/articles/elgracia/series.min.js?v=20261229c" defer></script>
   <script src="/telemetry.min.js?v=20260803b" defer></script>
 </body>
 </html>
